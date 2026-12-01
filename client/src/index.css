@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+:root {
+  --bg-canvas: #f7f5f0;
+  --bg-surface: #efece5;
+  --bg-elevated: #faf9f5;
+  --text-primary: #1c1b18;
+  --text-secondary: #525049;
+  --text-muted: #6a665c;
+  --border-hairline: rgba(28, 27, 24, 0.12);
+  --border-strong: rgba(28, 27, 24, 0.24);
+  --accent: #2d6a4f;
+  --accent-rgb: 45, 106, 79;
+  --on-accent: #faf9f5;
+  /* Accent darkened/lightened toward the text color so it stays legible when used as text */
+  --accent-ink: color-mix(in srgb, var(--accent) 68%, var(--text-primary));
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.dark {
+  --bg-canvas: #111315;
+  --bg-surface: #171a1e;
+  --bg-elevated: #1e2228;
+  --text-primary: #f2f4f8;
+  --text-secondary: #b6bcc6;
+  --text-muted: #828a96;
+  --border-hairline: rgba(242, 244, 248, 0.11);
+  --border-strong: rgba(242, 244, 248, 0.24);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: auto;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    transition: background-color 420ms var(--ease-editorial), color 420ms var(--ease-editorial);
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: rgba(var(--accent-rgb), 0.22);
+    color: var(--text-primary);
+  }
+}
+
+/* Editorial typography helpers */
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.tabular-meta {
+  font-variant-numeric: tabular-nums;
+}
+
+.editorial-dropcap::first-letter {
+  font-family: var(--font-serif);
+  float: left;
+  font-size: 4.1rem;
+  line-height: 0.82;
+  padding-top: 0.25rem;
+  padding-right: 0.7rem;
+  padding-bottom: 0.15rem;
+  color: var(--accent-ink);
+  font-weight: 500;
+}
+
+/* Custom editorial scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* Hide native scrollbar on horizontal month strip while keeping swipe */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Lenis required styles */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Desktop custom cursor support */
+@media (min-width: 1024px) and (pointer: fine) {
+  body.has-editorial-cursor,
+  body.has-editorial-cursor a,
+  body.has-editorial-cursor button,
+  body.has-editorial-cursor [data-cursor] {
+    cursor: none;
+  }
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
