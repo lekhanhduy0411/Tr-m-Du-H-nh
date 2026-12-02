@@ -1,6 +1,6 @@
 export const DICTIONARY = {
   vi: {
-    brand: 'DẢI ĐẤT',
+    brand: 'TRẠM DU HÀNH',
     brandSub: 'Không Gian Di Sản 64 Vùng Miền',
     menuOpen: 'MỤC LỤC',
     menuClose: 'ĐÓNG',
@@ -35,23 +35,31 @@ export const DICTIONARY = {
     introEyebrow: 'CHAPTER I // LỜI TỰ SỰ',
     introTitle: 'Dấu ấn ngàn năm giữa *sương mù*',
     introP1:
-      'Khi màn đêm buông xuống trên dải đất hình chữ S, những lớp ồn ã thường nhật lắng lại, để lộ kiến trúc cổ xưa, mặt nước tĩnh lặng và hương trầm thoang thoảng trong không gian.',
+      'Khi màn đêm buông xuống trên mảnh đất hình chữ S, những lớp ồn ã thường nhật lắng lại, để lộ kiến trúc cổ xưa, mặt nước tĩnh lặng và hương trầm thoang thoảng trong không gian.',
     introP2:
       'Từ đỉnh đèo Tây Bắc mây phủ đến miệt vườn sông nước Cửu Long và hai quần đảo Hoàng Sa, Trường Sa ngoài khơi — mỗi vùng đất là một căn phòng triển lãm của ánh sáng, chất liệu bản địa và ký ức nhiều thế kỷ.',
     introDetailCaption: 'Cận cảnh chất liệu & ánh sáng di sản',
     introArchCaption: 'Không gian kiến trúc cổ trong giờ chạng vạng',
 
     // Section 3: Vietnam64AtlasSection
-    mapEyebrow: 'CHAPTER II // BẢN ĐỒ 64 VÙNG MIỀN',
-    mapTitle: 'Hành trình qua *64 vùng miền* Việt Nam',
+    mapEyebrow: 'CHAPTER II // 64 VÙNG ĐẤT DI SẢN & BIỂN ĐẢO',
+    mapTitle: 'Hành trình qua *64 vùng đất* di sản & biển đảo',
     mapSubtitle:
-      'Lọc theo 7 vùng địa lý – văn hóa hoặc tìm mã 01/64 – 64/64 để soi chiếu ánh sáng ngày – đêm, lắng nghe thanh âm bản địa và đóng góp góc nhìn.',
+      'Hệ phân lớp 64 Vùng Đất Di Sản & Biển Đảo ghi nhận giá trị văn hóa – lịch sử từng miền đất, với 2–3 ảnh thực địa, ánh sáng ngày – đêm và thanh âm bản địa.',
     mapAllRegions: 'Tất cả 64',
     mapSearchPlaceholder: 'Tìm tên tỉnh hoặc mã (vd: Huế, 54/64, Hoàng Sa...)',
-    mapSovereignty: 'Đủ 63 tỉnh thành & 64/64 Quần đảo Hoàng Sa – Trường Sa',
+    mapSovereignty: '64 Vùng Đất Di Sản · Hoàng Sa (TP. Đà Nẵng) & Trường Sa (Khánh Hòa)',
     mapDetailedBadge: 'Có hồ sơ chi tiết',
     mapRegionArchiveBadge: 'Lưu trữ vùng miền',
-    mapDayNightLabel: 'Đối chiếu Ngày & Đêm',
+    mapDayNightLabel: 'So sánh Ngày & Đêm',
+    mapGalleryTabLabel: 'Thư viện 3 ảnh',
+    mapPhotoCreditPrefix: 'Nguồn ảnh',
+    mapGoldenMomentLabel: 'Khoảnh khắc Vàng',
+    mapBestSeasonLabel: 'Mùa đẹp nhất',
+    mapExperienceLabel: 'Trải nghiệm tinh túy',
+    mapCuisineLabel: 'Hương vị bản địa',
+    mapProvinceChildrenTitle: 'Điểm đến tiêu biểu trực thuộc',
+    mapFeaturedBadge: 'Hồ sơ chuyên sâu',
     mapSoundLabel: 'Âm thanh đặc trưng vùng miền',
     mapOpenDetail: 'Mở hồ sơ khám phá',
     mapSignatureLabel: 'Dấu ấn cảnh quan tiêu biểu',
@@ -67,6 +75,9 @@ export const DICTIONARY = {
     // Section 4: HorizontalChapterGallery
     galleryEyebrow: 'CHAPTER III // TUYỂN TẬP CẢM XÚC & MÙA',
     galleryTitle: 'Những *chương* ánh sáng & ký ức',
+    galleryScopeFeatured: 'Hồ sơ chuyên sâu',
+    galleryScopeAll: 'Tất cả điểm đến',
+    galleryAllProvinces: 'Tất cả 64 tỉnh/thành',
     filterAll: 'Tất cả',
     filterByMonth: 'Theo tháng',
     filterMonthPrefix: 'Tháng',
@@ -88,7 +99,7 @@ export const DICTIONARY = {
     footerIndexTitle: 'Danh Lục Di Sản',
     footerLinksTitle: 'Không Gian',
     footerBackTop: 'Trở về cổng mở',
-    footerRights: 'Ấn bản triển lãm phi thương mại · Dải Đất — 64 Vùng Miền Việt Nam',
+    footerRights: 'Ấn bản triển lãm phi thương mại · Trạm Du Hành — 64 Vùng Miền Việt Nam',
 
     // Day / Night Slider
     dayLabel: 'Ban ngày',
@@ -143,7 +154,7 @@ export const DICTIONARY = {
     postcardTag: 'Bưu thiếp sơn mài 4:5 · 1200 × 1500px',
     postcardTitlePrefix: 'Đóng dấu Triện & lưu giữ',
     postcardDesc:
-      'Dàn trang tự động trên nền sơn mài đen viền kép vàng đồng kèm tọa độ GPS, trích dẫn điện ảnh và Con dấu Triện đỏ son DẢI ĐẤT.',
+      'Dàn trang tự động trên nền sơn mài đen viền kép vàng đồng kèm tọa độ GPS, trích dẫn điện ảnh và Con dấu Triện đỏ son TRẠM DU HÀNH.',
     postcardCorsNote:
       'Ảnh ngoài bị giới hạn CORS — hệ thống tự động kết xuất ấn bản sơn mài viền vàng đồng & dấu Triện đỏ son.',
     postcardDownload: 'Đóng dấu Triện & Tải PNG',
@@ -171,7 +182,7 @@ export const DICTIONARY = {
   },
 
   en: {
-    brand: 'DẢI ĐẤT',
+    brand: 'TRẠM DU HÀNH',
     brandSub: 'Vietnam 64 Regions Exhibition',
     menuOpen: 'INDEX',
     menuClose: 'CLOSE',
@@ -209,16 +220,24 @@ export const DICTIONARY = {
     introDetailCaption: 'Archival study of local texture & craft',
     introArchCaption: 'Heritage architecture in quiet dusk',
 
-    mapEyebrow: 'CHAPTER II // 64-REGION ATLAS',
-    mapTitle: 'Exploring *64 regions* across Vietnam',
+    mapEyebrow: 'CHAPTER II // 64 HERITAGE LANDS & SEA ISLANDS',
+    mapTitle: 'Exploring *64 heritage lands* & sea islands',
     mapSubtitle:
-      'Filter across 7 cultural regions or search codes 01/64–64/64 to inspect day & night light, hear regional soundscapes, and share local notes.',
+      'Celebrating the cultural and historical heritage of 64 lands and archipelagos across 7 regions—each with verified field photography, day–night studies, and regional soundscapes.',
     mapAllRegions: 'All 64',
     mapSearchPlaceholder: 'Search province or code (e.g. Huế, 54/64, Hoàng Sa...)',
-    mapSovereignty: 'All 63 Provinces & 64/64 Hoàng Sa – Trường Sa Archipelagos',
+    mapSovereignty: '64 Heritage Lands · Hoàng Sa (Đà Nẵng) & Trường Sa (Khánh Hòa)',
     mapDetailedBadge: 'Full Dossier Available',
     mapRegionArchiveBadge: 'Regional Registry',
     mapDayNightLabel: 'Day & Night Study',
+    mapGalleryTabLabel: '3-Photo Gallery',
+    mapPhotoCreditPrefix: 'Credit',
+    mapGoldenMomentLabel: 'Golden Moment',
+    mapBestSeasonLabel: 'Best Season',
+    mapExperienceLabel: 'Signature Experience',
+    mapCuisineLabel: 'Signature Cuisine',
+    mapProvinceChildrenTitle: 'Curated Landmarks in Province',
+    mapFeaturedBadge: 'Featured Dossier',
     mapSoundLabel: 'Regional Soundscape',
     mapOpenDetail: 'Open full dossier',
     mapSignatureLabel: 'Signature Landscape',
@@ -233,6 +252,9 @@ export const DICTIONARY = {
 
     galleryEyebrow: 'CHAPTER III // MOOD & SEASON COLLECTION',
     galleryTitle: 'Chapters of *light* & memory',
+    galleryScopeFeatured: 'Featured Dossiers',
+    galleryScopeAll: 'All Landmarks',
+    galleryAllProvinces: 'All 64 Provinces',
     filterAll: 'All',
     filterByMonth: 'By month',
     filterMonthPrefix: 'Month',
@@ -253,7 +275,7 @@ export const DICTIONARY = {
     footerIndexTitle: 'Heritage Archive',
     footerLinksTitle: 'Exhibition',
     footerBackTop: 'Return to threshold',
-    footerRights: 'Non-commercial digital exhibition · Dải Đất — 64 Regions of Vietnam',
+    footerRights: 'Non-commercial digital exhibition · Trạm Du Hành — 64 Regions of Vietnam',
 
     dayLabel: 'Daylight',
     nightLabel: 'Nocturne',
@@ -304,7 +326,7 @@ export const DICTIONARY = {
     postcardTag: '4:5 Lacquer Postcard · 1200 × 1500px',
     postcardTitlePrefix: 'Stamp the seal & keep',
     postcardDesc:
-      'Typeset on obsidian lacquer with double antique-brass borders, GPS coordinates, quote, and a vermilion DẢI ĐẤT seal stamp.',
+      'Typeset on obsidian lacquer with double antique-brass borders, GPS coordinates, quote, and a vermilion TRẠM DU HÀNH seal stamp.',
     postcardCorsNote:
       'External image CORS restricted — rendered as an archival lacquer print with brass frame & vermilion seal.',
     postcardDownload: 'Stamp Seal & Export PNG',

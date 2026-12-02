@@ -1,17 +1,22 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Check,
   Download,
+  Images,
+  Layers,
   Lock,
   LogOut,
   Plus,
   Save,
+  Search,
   Trash2,
   Upload,
+  X,
 } from 'lucide-react';
 import { useDestinations } from '../context/DestinationsContext';
 import { useTheme } from '../context/ThemeContext';
 import {
+  CATEGORY_OPTIONS,
   MOOD_OPTIONS,
   MONTH_LABELS,
   REGION_OPTIONS,
@@ -29,6 +34,7 @@ import {
 import CurtainTransition from '../components/CurtainTransition';
 import DestinationCard from '../components/DestinationCard';
 import VietnamAtlas from '../components/VietnamAtlas';
+import RegionImagesVault from '../components/admin/RegionImagesVault';
 
 const ADMIN_SESSION_KEY = 'editorial-admin-pin';
 
@@ -45,31 +51,48 @@ function slugifyVietnamese(str) {
     .replace(/(^-|-$)+/g, '');
 }
 
-function createEmptyForm() {
+function createEmptyForm(defaultProvince = null) {
+  const localCover =
+    defaultProvince?.coverImage ||
+    defaultProvince?.images?.[0]?.url ||
+    '/images/ao-ba-om-day.jpg';
+  const localNight =
+    defaultProvince?.images?.[1]?.url ||
+    defaultProvince?.coverImage ||
+    '/images/ao-ba-om-night.jpg';
+
   return {
     _id: null,
     slug: '',
     name: '',
-    location: '',
-    region: 'Trung',
-    provinceCode: '',
-    culturalRegion: 'mien-trung',
-    coordinates: '16°00\'00"N 108°00\'00"E',
-    mapPosition: { x: 46, y: 48 },
-    accentColor: '#2D6A4F',
-    bestSeason: 'Mùa xuân & đầu hạ (Tháng 2 – Tháng 5)',
+    provinceSlug: defaultProvince?.slug || '',
+    provinceName: defaultProvince?.name || '',
+    category: 'Di sản',
+    location: defaultProvince?.name || '',
+    region: defaultProvince?.region || 'Trung',
+    provinceCode: defaultProvince?.code || '',
+    culturalRegion: defaultProvince?.culturalRegion || 'mien-trung',
+    isFeatured: false,
+    coordinates: defaultProvince?.coordinates || '16°00\'00"N 108°00\'00"E',
+    mapPosition: defaultProvince?.mapPosition
+      ? { x: defaultProvince.mapPosition.x ?? 46, y: defaultProvince.mapPosition.y ?? 48 }
+      : { x: 46, y: 48 },
+    accentColor: '#C9A66B',
+    bestSeason: defaultProvince?.bestSeason || 'Mùa xuân & đầu hạ (Tháng 2 – Tháng 5)',
     bestMonths: [2, 3, 4, 5],
     moods: ['Sông nước & Thiên nhiên'],
-    soundscapeType: 'forest',
-    heroImage: '/images/ao-ba-om-day.jpg',
-    dayImage: '/images/ao-ba-om-day.jpg',
-    nightImage: '/images/ao-ba-om-night.jpg',
+    soundscapeType: defaultProvince?.soundscapeType || 'heritage',
+    heroImage: localCover,
+    dayImage: localCover,
+    nightImage: localNight,
     quote: '',
     summary: '',
     story: [''],
-    gallery: [{ url: '', caption: '', cameraSpec: '' }],
+    gallery: [{ url: localCover, caption: '', cameraSpec: '', credit: 'Lưu trữ Trạm Du Hành' }],
     localTips: [{ title: '', detail: '' }],
-    goldenMoment: { time: '', title: '', climateNote: '' },
+    landmarks: [],
+    signatureExperience: '',
+    goldenMoment: { time: '', title: '', description: '', climateNote: '' },
     threeExperiences: { scenery: '', culture: '', cuisine: '' },
     nearbyDestinations: [],
   };
@@ -80,10 +103,14 @@ function mapDestinationToForm(dest) {
     _id: dest._id || dest.slug,
     slug: dest.slug || '',
     name: dest.name || '',
+    provinceSlug: dest.provinceSlug || '',
+    provinceName: dest.provinceName || '',
+    category: dest.category || 'Di sản',
     location: dest.location || '',
     region: dest.region || 'Trung',
     provinceCode: dest.provinceCode || '',
     culturalRegion: dest.culturalRegion || 'mien-trung',
+    isFeatured: Boolean(dest.isFeatured),
     coordinates: dest.coordinates || '',
     mapPosition: {
       x: dest.mapPosition?.x ?? 50,
@@ -106,8 +133,9 @@ function mapDestinationToForm(dest) {
             url: g.url || '',
             caption: g.caption || '',
             cameraSpec: g.cameraSpec || '',
+            credit: g.credit || '',
           }))
-        : [{ url: '', caption: '', cameraSpec: '' }],
+        : [{ url: '', caption: '', cameraSpec: '', credit: '' }],
     localTips:
       Array.isArray(dest.localTips) && dest.localTips.length
         ? dest.localTips.map((t) => ({
@@ -115,9 +143,12 @@ function mapDestinationToForm(dest) {
             detail: t.detail || '',
           }))
         : [{ title: '', detail: '' }],
+    landmarks: Array.isArray(dest.landmarks) ? dest.landmarks.map((l) => ({ ...l })) : [],
+    signatureExperience: dest.signatureExperience || '',
     goldenMoment: {
       time: dest.goldenMoment?.time || '',
-      title: dest.goldenMoment?.title || '',
+      title: dest.goldenMoment?.title || dest.goldenMoment?.description || '',
+      description: dest.goldenMoment?.description || dest.goldenMoment?.title || '',
       climateNote: dest.goldenMoment?.climateNote || '',
     },
     threeExperiences: {
@@ -132,7 +163,7 @@ function mapDestinationToForm(dest) {
 }
 
 export default function Admin() {
-  const { destinations, refreshDestinations, isFallback } = useDestinations();
+  const { provinces, destinations, refreshDestinations, isFallback } = useDestinations();
   const { setAccentColor, resetAccentColor } = useTheme();
 
   const [pin, setPin] = useState(() => {
@@ -148,12 +179,50 @@ export default function Admin() {
   const [authBusy, setAuthBusy] = useState(false);
 
   const [selectedSlug, setSelectedSlug] = useState(null);
-  const [form, setForm] = useState(createEmptyForm);
+  const [activeTab, setActiveTab] = useState('dossiers'); // 'dossiers' | 'images64'
+  const [listFilter, setListFilter] = useState('all'); // 'all' | 'featured' | 'regional'
+  const [provinceFilter, setProvinceFilter] = useState('all'); // 'all' | province.slug
+  const [listQuery, setListQuery] = useState('');
+  const [form, setForm] = useState(() => createEmptyForm());
   const [saving, setSaving] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [statusMsg, setStatusMsg] = useState({ type: '', text: '' });
 
   const fileInputRef = useRef(null);
+
+  const featuredCount = useMemo(
+    () => destinations.filter((d) => d.isFeatured === true).length,
+    [destinations]
+  );
+
+  const provinceCountMap = useMemo(() => {
+    const map = new Map();
+    destinations.forEach((d) => {
+      if (d.provinceSlug) {
+        map.set(d.provinceSlug, (map.get(d.provinceSlug) || 0) + 1);
+      }
+    });
+    return map;
+  }, [destinations]);
+
+  const selectedProvinceObj = useMemo(
+    () => provinces.find((p) => p.slug === form.provinceSlug) || null,
+    [provinces, form.provinceSlug]
+  );
+
+  const filteredAdminDestinations = useMemo(() => {
+    const q = slugifyVietnamese(listQuery).replace(/-/g, ' ');
+    return destinations.filter((dest) => {
+      if (provinceFilter !== 'all' && dest.provinceSlug !== provinceFilter) return false;
+      if (listFilter === 'featured' && !dest.isFeatured) return false;
+      if (listFilter === 'regional' && dest.isFeatured) return false;
+      if (!q) return true;
+      const hay = slugifyVietnamese(
+        `${dest.name} ${dest.provinceName || ''} ${dest.provinceSlug || ''} ${dest.category || ''} ${dest.location} ${dest.provinceCode || ''} ${dest.slug}`
+      ).replace(/-/g, ' ');
+      return hay.includes(q);
+    });
+  }, [destinations, provinceFilter, listFilter, listQuery]);
 
   // Sync live preview accent color to page CSS accent while editing
   useEffect(() => {
@@ -225,9 +294,48 @@ export default function Admin() {
   };
 
   const handleCreateNew = () => {
+    const presetProvince =
+      provinceFilter !== 'all'
+        ? provinces.find((p) => p.slug === provinceFilter) || null
+        : null;
     setSelectedSlug('__new__');
-    setForm(createEmptyForm());
+    setForm(createEmptyForm(presetProvince));
     setStatusMsg({ type: '', text: '' });
+  };
+
+  const handleProvinceChange = (newSlug) => {
+    const prov = provinces.find((p) => p.slug === newSlug);
+    setForm((prev) => {
+      if (!prov) {
+        return { ...prev, provinceSlug: '', provinceName: '' };
+      }
+      const isCreating = selectedSlug === '__new__';
+      const provCover = prov.coverImage || prov.images?.[0]?.url || prev.heroImage;
+      const provNight = prov.images?.[1]?.url || provCover;
+
+      return {
+        ...prev,
+        provinceSlug: prov.slug,
+        provinceName: prov.name,
+        provinceCode: prov.code || prev.provinceCode,
+        region: prov.region || prev.region,
+        culturalRegion: prov.culturalRegion || prev.culturalRegion,
+        ...(isCreating
+          ? {
+              location: prev.location && prev.location !== prev.provinceName ? prev.location : prov.name,
+              coordinates: prov.coordinates || prev.coordinates,
+              mapPosition: prov.mapPosition
+                ? { x: prov.mapPosition.x ?? 50, y: prov.mapPosition.y ?? 50 }
+                : prev.mapPosition,
+              soundscapeType: prov.soundscapeType || prev.soundscapeType,
+              bestSeason: prov.bestSeason || prev.bestSeason,
+              heroImage: provCover,
+              dayImage: provCover,
+              nightImage: provNight,
+            }
+          : {}),
+      };
+    });
   };
 
   const updateField = (field, value) => {
@@ -262,15 +370,25 @@ export default function Admin() {
 
   const handleSave = async (e) => {
     e.preventDefault();
+    if (!form.provinceSlug) {
+      showStatus('error', 'Vui lòng chọn Tỉnh/Thành trực thuộc (provinceSlug) trước khi lưu.');
+      return;
+    }
+
     setSaving(true);
     try {
+      const parentProvince = provinces.find((p) => p.slug === form.provinceSlug);
       const payload = {
         slug: form.slug.trim() || slugifyVietnamese(form.name),
         name: form.name.trim(),
+        provinceSlug: form.provinceSlug.trim(),
+        provinceName: (form.provinceName || parentProvince?.name || '').trim(),
+        category: form.category || 'Di sản',
         location: form.location.trim(),
         region: form.region,
-        provinceCode: (form.provinceCode || '').trim(),
-        culturalRegion: form.culturalRegion || 'mien-trung',
+        provinceCode: (form.provinceCode || parentProvince?.code || '').trim(),
+        culturalRegion: form.culturalRegion || parentProvince?.culturalRegion || 'mien-trung',
+        isFeatured: Boolean(form.isFeatured),
         coordinates: form.coordinates.trim(),
         mapPosition: {
           x: Number(form.mapPosition.x) || 50,
@@ -291,7 +409,8 @@ export default function Admin() {
           .map((g) => ({
             url: g.url.trim(),
             caption: g.caption.trim(),
-            cameraSpec: g.cameraSpec.trim(),
+            cameraSpec: (g.cameraSpec || '').trim(),
+            credit: (g.credit || '').trim(),
           }))
           .filter((g) => g.url && g.caption),
         localTips: form.localTips
@@ -300,9 +419,12 @@ export default function Admin() {
             detail: t.detail.trim(),
           }))
           .filter((t) => t.title && t.detail),
+        landmarks: Array.isArray(form.landmarks) ? form.landmarks : [],
+        signatureExperience: (form.signatureExperience || '').trim(),
         goldenMoment: {
           time: (form.goldenMoment?.time || '').trim(),
           title: (form.goldenMoment?.title || '').trim(),
+          description: (form.goldenMoment?.title || form.goldenMoment?.description || '').trim(),
           climateNote: (form.goldenMoment?.climateNote || '').trim(),
         },
         threeExperiences: {
@@ -404,7 +526,7 @@ export default function Admin() {
               <Lock className="h-5 w-5" strokeWidth={1.5} />
             </div>
 
-            <p className="text-xs text-[var(--text-muted)]">Phòng biên tập · Dải Đất</p>
+            <p className="text-xs text-[var(--text-muted)]">Phòng biên tập · Trạm Du Hành</p>
             <h1 className="font-editorial mt-1 text-3xl font-medium text-[var(--text-primary)]">
               Xác thực mã PIN quản trị
             </h1>
@@ -458,7 +580,7 @@ export default function Admin() {
         {/* Top Toolbar */}
         <div className="flex flex-col justify-between gap-4 border-b border-[var(--border-hairline)] pb-6 lg:flex-row lg:items-end">
           <div>
-            <p className="label-mono text-[#C9A66B]">NOIR HERITAGE // EDITORIAL STUDIO</p>
+            <p className="label-mono text-[#C9A66B]">TRẠM DU HÀNH // EDITORIAL STUDIO</p>
             <h1 className="font-editorial mt-2 text-3xl font-normal text-[var(--text-primary)] sm:text-4xl">
               Hồ sơ Địa danh Việt Nam
             </h1>
@@ -532,40 +654,203 @@ export default function Admin() {
           </div>
         )}
 
-        {/* Existing destination strip selector */}
-        <div className="mt-6 flex flex-wrap gap-2 border-b border-[var(--border-hairline)] pb-6">
-          {destinations.map((dest) => {
-            const active = selectedSlug === dest.slug;
-            return (
-              <button
-                key={dest.slug}
-                type="button"
-                onClick={() => handleSelectExisting(dest)}
-                className={`flex min-h-[44px] items-center gap-2 border px-3.5 text-xs transition-colors ${
-                  active
-                    ? 'border-[var(--accent)] bg-[var(--bg-surface)] font-medium text-[var(--text-primary)]'
-                    : 'border-[var(--border-hairline)] text-[var(--text-secondary)] hover:border-[var(--border-strong)]'
-                }`}
+        {/* Workspace Mode Tabs: Featured Dossiers vs 64-Region Image Vault */}
+        <div
+          role="tablist"
+          aria-label="Khu vực quản trị"
+          className="mt-6 flex flex-wrap items-center gap-2 border-b border-[var(--border-hairline)] pb-4"
+        >
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === 'dossiers'}
+            onClick={() => setActiveTab('dossiers')}
+            className={`inline-flex min-h-[44px] items-center gap-2 border px-4 text-xs tracking-[0.12em] uppercase transition-colors ${
+              activeTab === 'dossiers'
+                ? 'border-[#C9A66B] bg-[#C9A66B] font-medium text-[#0B0A09]'
+                : 'border-[var(--border-hairline)] text-[var(--text-secondary)] hover:border-[#C9A66B] hover:text-[#EDE8DF]'
+            }`}
+          >
+            <Layers className="h-4 w-4" strokeWidth={1.5} />
+            <span>Hồ sơ Chi tiết ({destinations.length})</span>
+          </button>
+
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === 'images64'}
+            onClick={() => setActiveTab('images64')}
+            className={`inline-flex min-h-[44px] items-center gap-2 border px-4 text-xs tracking-[0.12em] uppercase transition-colors ${
+              activeTab === 'images64'
+                ? 'border-[#C9A66B] bg-[#C9A66B] font-medium text-[#0B0A09]'
+                : 'border-[var(--border-hairline)] text-[var(--text-secondary)] hover:border-[#C9A66B] hover:text-[#EDE8DF]'
+            }`}
+          >
+            <Images className="h-4 w-4" strokeWidth={1.5} />
+            <span>Kho ảnh 64 Vùng Miền</span>
+          </button>
+        </div>
+
+        {activeTab === 'images64' ? (
+          <RegionImagesVault onStatus={showStatus} />
+        ) : (
+          <>
+        {/* Existing destination strip selector (2-Tier: filter by 64 Provinces + Featured + Search) */}
+        <div className="mt-6 space-y-3 border-b border-[var(--border-hairline)] pb-6">
+          <div className="flex flex-col justify-between gap-3 lg:flex-row lg:items-center">
+            <div className="flex flex-wrap items-center gap-1.5">
+              {[
+                { id: 'all', label: `Tất cả (${destinations.length})` },
+                { id: 'featured', label: `Chuyên sâu (${featuredCount})` },
+                { id: 'regional', label: `Điểm tiêu biểu (${destinations.length - featuredCount})` },
+              ].map((opt) => (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => setListFilter(opt.id)}
+                  className={`min-h-[38px] border px-3 text-xs transition-colors ${
+                    listFilter === opt.id
+                      ? 'border-[#C9A66B] bg-[#161412] text-[#C9A66B]'
+                      : 'border-[var(--border-hairline)] text-[var(--text-muted)] hover:text-[#EDE8DF]'
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
+
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+              <select
+                value={provinceFilter}
+                onChange={(e) => setProvinceFilter(e.target.value)}
+                aria-label="Lọc danh sách theo Tỉnh/Thành"
+                className="min-h-[38px] w-full border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 text-xs text-[#EDE8DF] focus:border-[#C9A66B] focus:outline-none sm:w-64"
               >
-                <span
-                  className="h-2 w-2 rounded-full"
-                  style={{ backgroundColor: dest.accentColor }}
+                <option value="all">Tất cả 64 Tỉnh/Thành ({destinations.length})</option>
+                {provinces.map((prov) => (
+                  <option key={prov.slug} value={prov.slug}>
+                    {prov.code} — {prov.name} ({provinceCountMap.get(prov.slug) || 0})
+                  </option>
+                ))}
+              </select>
+
+              <div className="relative w-full sm:w-60">
+                <Search
+                  className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-[#C9A66B]/70"
+                  strokeWidth={1.5}
                 />
-                <span>{dest.name}</span>
-              </button>
-            );
-          })}
+                <input
+                  type="text"
+                  value={listQuery}
+                  onChange={(e) => setListQuery(e.target.value)}
+                  placeholder="Tìm tên điểm đến / tỉnh..."
+                  className="min-h-[38px] w-full border border-[var(--border-hairline)] bg-[var(--bg-canvas)] pr-8 pl-9 text-xs text-[#EDE8DF] focus:border-[#C9A66B] focus:outline-none"
+                />
+                {listQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setListQuery('')}
+                    aria-label="Xóa lọc"
+                    className="absolute top-1/2 right-2.5 -translate-y-1/2 text-[var(--text-muted)] hover:text-[#EDE8DF]"
+                  >
+                    <X className="h-3.5 w-3.5" />
+                  </button>
+                )}
+              </div>
+            </div>
+          </div>
+
+          <div
+            data-lenis-prevent
+            className="noir-thin-scroll flex max-h-[188px] flex-wrap gap-2 overflow-y-auto pr-2"
+          >
+            {filteredAdminDestinations.map((dest) => {
+              const active = selectedSlug === dest.slug;
+              return (
+                <button
+                  key={dest.slug}
+                  type="button"
+                  onClick={() => handleSelectExisting(dest)}
+                  className={`flex min-h-[40px] items-center gap-2 border px-3 text-xs transition-colors ${
+                    active
+                      ? 'border-[var(--accent)] bg-[var(--bg-surface)] font-medium text-[var(--text-primary)]'
+                      : 'border-[var(--border-hairline)] text-[var(--text-secondary)] hover:border-[var(--border-strong)]'
+                  }`}
+                >
+                  <span
+                    className="h-2 w-2 shrink-0 rounded-full"
+                    style={{ backgroundColor: dest.isFeatured ? '#C9A66B' : dest.accentColor }}
+                  />
+                  <span>{dest.name}</span>
+                  {dest.provinceName && (
+                    <span className="text-[10px] text-[var(--text-muted)]">
+                      · {dest.provinceName}
+                    </span>
+                  )}
+                  {dest.isFeatured && (
+                    <span className="bg-[#C9A66B]/20 px-1.5 py-0.5 text-[9px] tracking-[0.08em] text-[#C9A66B] uppercase">
+                      Chuyên sâu
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+            {filteredAdminDestinations.length === 0 && (
+              <p className="py-3 text-xs text-[var(--text-muted)]">
+                Không có địa danh trùng khớp bộ lọc hiện tại.
+              </p>
+            )}
+          </div>
         </div>
 
         {/* SPLIT-SCREEN WORKSPACE: Editor Form (Left 7 cols) + Live Card Preview (Right 5 cols) */}
         <div className="mt-8 grid grid-cols-1 items-start gap-10 xl:grid-cols-12">
           {/* EDITOR FORM */}
           <form onSubmit={handleSave} className="space-y-8 xl:col-span-7">
-            {/* 1. Core identity */}
+            {/* 1. Core identity & 2-Tier Province Relationship */}
             <fieldset className="space-y-4 border border-[var(--border-hairline)] bg-[var(--bg-elevated)] p-6">
               <legend className="px-2 text-xs font-medium text-[var(--text-primary)]">
-                Thông tin cơ bản & Sắc độ địa danh
+                Thông tin cơ bản & Liên kết Tỉnh/Thành (1–Nhiều)
               </legend>
+
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                <div className="sm:col-span-2">
+                  <label className="mb-1.5 block text-xs font-medium text-[#C9A66B]">
+                    Thuộc Tỉnh/Thành (provinceSlug) *
+                  </label>
+                  <select
+                    required
+                    value={form.provinceSlug}
+                    onChange={(e) => handleProvinceChange(e.target.value)}
+                    className="min-h-[44px] w-full border border-[#C9A66B]/50 bg-[var(--bg-canvas)] px-3 text-sm text-[#EDE8DF] focus:border-[#C9A66B] focus:outline-none"
+                  >
+                    <option value="">-- Chọn 1 trong 64 Tỉnh/Thành & Biển đảo --</option>
+                    {provinces.map((prov) => (
+                      <option key={prov.slug} value={prov.slug}>
+                        {prov.code} — {prov.name} ({prov.slug})
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label className="mb-1.5 block text-xs text-[var(--text-secondary)]">
+                    Phân loại (category) *
+                  </label>
+                  <select
+                    required
+                    value={form.category}
+                    onChange={(e) => updateField('category', e.target.value)}
+                    className="min-h-[44px] w-full border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 text-sm focus:border-[var(--accent)] focus:outline-none"
+                  >
+                    {CATEGORY_OPTIONS.map((cat) => (
+                      <option key={cat} value={cat}>
+                        {cat}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
@@ -659,6 +944,18 @@ export default function Admin() {
                   </select>
                 </div>
               </div>
+
+              <label className="flex cursor-pointer items-center gap-3 border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-xs text-[var(--text-secondary)]">
+                <input
+                  type="checkbox"
+                  checked={Boolean(form.isFeatured)}
+                  onChange={(e) => updateField('isFeatured', e.target.checked)}
+                  className="h-4 w-4 accent-[#C9A66B]"
+                />
+                <span>
+                  Gắn nhãn <strong className="font-medium text-[#C9A66B]">Hồ sơ chuyên sâu (isFeatured)</strong> — ưu tiên xuất hiện trên Hero &amp; Tuyển tập mặc định Trang Chủ
+                </span>
+              </label>
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
@@ -857,8 +1154,34 @@ export default function Admin() {
             {/* 3. Images & Editorial Text */}
             <fieldset className="space-y-4 border border-[var(--border-hairline)] bg-[var(--bg-elevated)] p-6">
               <legend className="px-2 text-xs font-medium text-[var(--text-primary)]">
-                Hình ảnh & Nội dung kể chuyện
+                Hình ảnh cục bộ & Nội dung kể chuyện
               </legend>
+
+              <div className="border-l-2 border-[#C9A66B]/60 bg-[var(--bg-canvas)] px-3.5 py-2.5 text-[11px] leading-relaxed text-[var(--text-secondary)]">
+                Hỗ trợ đường dẫn ảnh cục bộ không lỗi CORS trong{' '}
+                <code className="text-[#C9A66B]">/images/...</code> và{' '}
+                <code className="text-[#C9A66B]">/images/regions/...</code>.
+                {selectedProvinceObj?.images?.length > 0 && (
+                  <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                    <span className="text-[10px] text-[var(--text-muted)]">
+                      Chọn nhanh ảnh của {selectedProvinceObj.name}:
+                    </span>
+                    {selectedProvinceObj.images.map((img, idx) => (
+                      <button
+                        key={`${img.url}-${idx}`}
+                        type="button"
+                        onClick={() => {
+                          updateField('heroImage', img.url);
+                          updateField('dayImage', img.url);
+                        }}
+                        className="border border-[var(--border-hairline)] px-2 py-0.5 font-mono text-[10px] text-[#EDE8DF] transition-colors hover:border-[#C9A66B] hover:text-[#C9A66B]"
+                      >
+                        Ảnh {idx + 1} (Ngày/Hero)
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                 <div>
@@ -1289,6 +1612,8 @@ export default function Admin() {
             </div>
           </aside>
         </div>
+          </>
+        )}
       </div>
     </CurtainTransition>
   );

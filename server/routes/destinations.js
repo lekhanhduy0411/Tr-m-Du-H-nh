@@ -2,16 +2,18 @@ import express from 'express';
 import mongoose from 'mongoose';
 import Destination, {
   CULTURAL_REGIONS,
+  DESTINATION_CATEGORIES,
   MOODS,
   REGIONS,
   SOUNDSCAPE_TYPES,
 } from '../models/Destination.js';
+import Province from '../models/Province.js';
 import adminAuth from '../middleware/adminAuth.js';
-import { SEED_DESTINATIONS } from '../seed.js';
+import { SEED_DESTINATIONS, SEED_PROVINCES } from '../seed.js';
 
 const router = express.Router();
 
-// Local in-memory store used ONLY when MONGODB_URI is not configured in local dev
+// Local in-memory store used ONLY when MONGODB_URI is not connected
 let memoryStore = SEED_DESTINATIONS.map((item, idx) => ({
   ...item,
   _id: `local-${idx + 1}`,
@@ -19,14 +21,46 @@ let memoryStore = SEED_DESTINATIONS.map((item, idx) => ({
   updatedAt: new Date().toISOString(),
 }));
 
+export function getMemoryDestinations() {
+  return memoryStore;
+}
+
 const isDbConnected = () => mongoose.connection.readyState === 1;
 
-function sanitizeDestinationPayload(body) {
+function normalizeText(str) {
+  return String(str || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/đ/g, 'd')
+    .replace(/Đ/g, 'D')
+    .toLowerCase()
+    .trim();
+}
+
+function escapeRegex(str) {
+  return String(str || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+async function resolveParentProvince(provinceSlug) {
+  const cleanSlug = String(provinceSlug || '')
+    .trim()
+    .toLowerCase();
+  if (!cleanSlug) return null;
+
+  if (!isDbConnected()) {
+    return SEED_PROVINCES.find((p) => p.slug === cleanSlug) || null;
+  }
+  const dbMatch = await Province.findOne({ slug: cleanSlug }).lean();
+  if (dbMatch) return dbMatch;
+  return SEED_PROVINCES.find((p) => p.slug === cleanSlug) || null;
+}
+
+function sanitizeDestinationPayload(body, parentProvince = null) {
   const slug = String(body.slug || '')
     .trim()
     .toLowerCase();
-  const mapX = Number(body.mapPosition?.x ?? 50);
-  const mapY = Number(body.mapPosition?.y ?? 50);
+  const mapX = Number(body.mapPosition?.x ?? parentProvince?.mapPosition?.x ?? 50);
+  const mapY = Number(body.mapPosition?.y ?? parentProvince?.mapPosition?.y ?? 50);
 
   const bestMonths = Array.isArray(body.bestMonths)
     ? body.bestMonths
@@ -48,6 +82,7 @@ function sanitizeDestinationPayload(body) {
           url: String(g?.url || '').trim(),
           caption: String(g?.caption || '').trim(),
           cameraSpec: String(g?.cameraSpec || '').trim(),
+          credit: String(g?.credit || '').trim(),
         }))
         .filter((g) => g.url && g.caption)
     : [];
@@ -61,9 +96,19 @@ function sanitizeDestinationPayload(body) {
         .filter((t) => t.title && t.detail)
     : [];
 
+  const landmarks = Array.isArray(body.landmarks)
+    ? body.landmarks
+        .map((lm) => ({
+          name: String(lm?.name || '').trim(),
+          searchQuery: String(lm?.searchQuery || '').trim(),
+        }))
+        .filter((lm) => lm.name)
+    : [];
+
   const goldenMoment = {
     time: String(body.goldenMoment?.time || '').trim(),
-    title: String(body.goldenMoment?.title || '').trim(),
+    title: String(body.goldenMoment?.title || body.goldenMoment?.description || '').trim(),
+    description: String(body.goldenMoment?.description || body.goldenMoment?.title || '').trim(),
     climateNote: String(body.goldenMoment?.climateNote || '').trim(),
   };
 
@@ -87,39 +132,52 @@ function sanitizeDestinationPayload(body) {
         .filter((n) => n.name)
     : [];
 
+  const provinceSlug = parentProvince?.slug || String(body.provinceSlug || '').trim().toLowerCase();
+  const provinceName = parentProvince?.name || String(body.provinceName || '').trim();
+  const provinceCode = String(body.provinceCode || parentProvince?.code || '').trim();
+  const region = REGIONS.includes(body.region)
+    ? body.region
+    : parentProvince?.region || 'Trung';
   const culturalRegion = CULTURAL_REGIONS.includes(body.culturalRegion)
     ? body.culturalRegion
-    : '';
+    : parentProvince?.culturalRegion || '';
+  const category = DESTINATION_CATEGORIES.includes(body.category) ? body.category : 'Di sản';
 
   return {
     slug,
     name: String(body.name || '').trim(),
-    location: String(body.location || '').trim(),
-    region: REGIONS.includes(body.region) ? body.region : 'Trung',
-    provinceCode: String(body.provinceCode || '').trim(),
+    provinceSlug,
+    provinceName,
+    provinceCode,
+    category,
+    isFeatured: Boolean(body.isFeatured),
+    location: String(body.location || provinceName || '').trim(),
+    region,
     culturalRegion,
-    coordinates: String(body.coordinates || '').trim(),
+    coordinates: String(body.coordinates || parentProvince?.coordinates || '').trim(),
     mapPosition: {
       x: Math.min(100, Math.max(0, Number.isFinite(mapX) ? mapX : 50)),
       y: Math.min(100, Math.max(0, Number.isFinite(mapY) ? mapY : 50)),
     },
     accentColor: /^#([0-9A-Fa-f]{3}|[0-9A-Fa-f]{6})$/.test(String(body.accentColor || ''))
       ? String(body.accentColor)
-      : '#2D6A4F',
-    bestSeason: String(body.bestSeason || '').trim(),
+      : '#C9A66B',
+    bestSeason: String(body.bestSeason || parentProvince?.bestSeason || '').trim(),
     bestMonths: [...new Set(bestMonths)].sort((a, b) => a - b),
     moods: [...new Set(moods)],
     soundscapeType: SOUNDSCAPE_TYPES.includes(body.soundscapeType)
       ? body.soundscapeType
-      : 'forest',
-    heroImage: String(body.heroImage || '').trim(),
-    dayImage: String(body.dayImage || '').trim(),
-    nightImage: String(body.nightImage || '').trim(),
+      : parentProvince?.soundscapeType || 'heritage',
+    heroImage: String(body.heroImage || parentProvince?.coverImage || '').trim(),
+    dayImage: String(body.dayImage || body.heroImage || parentProvince?.coverImage || '').trim(),
+    nightImage: String(body.nightImage || body.heroImage || parentProvince?.coverImage || '').trim(),
     quote: String(body.quote || '').trim(),
     summary: String(body.summary || '').trim(),
     story,
     gallery,
     localTips,
+    landmarks,
+    signatureExperience: String(body.signatureExperience || '').trim(),
     goldenMoment,
     threeExperiences,
     nearbyDestinations,
@@ -127,14 +185,24 @@ function sanitizeDestinationPayload(body) {
 }
 
 // Public: GET /api/destinations
+// Supports ?provinceSlug=..., ?featured=true|false, ?region=..., ?mood=..., ?month=..., ?category=..., ?search=...
 router.get('/', async (req, res, next) => {
   try {
-    const { region, mood, month } = req.query;
+    const { region, mood, month, featured, provinceSlug, category, search } = req.query;
 
     if (!isDbConnected()) {
       let list = [...memoryStore];
+      if (provinceSlug) {
+        const cleanProv = String(provinceSlug).trim().toLowerCase();
+        list = list.filter((d) => d.provinceSlug === cleanProv);
+      }
+      if (featured === 'true') list = list.filter((d) => Boolean(d.isFeatured));
+      if (featured === 'false') list = list.filter((d) => !d.isFeatured);
       if (region && REGIONS.includes(region)) {
         list = list.filter((d) => d.region === region);
+      }
+      if (category && DESTINATION_CATEGORIES.includes(category)) {
+        list = list.filter((d) => d.category === category);
       }
       if (mood && MOODS.includes(mood)) {
         list = list.filter((d) => d.moods.includes(mood));
@@ -145,11 +213,22 @@ router.get('/', async (req, res, next) => {
           list = list.filter((d) => d.bestMonths.includes(mNum));
         }
       }
+      if (search && String(search).trim()) {
+        const q = normalizeText(search);
+        list = list.filter((d) =>
+          normalizeText(`${d.name} ${d.provinceName} ${d.location} ${d.category} ${d.summary}`).includes(q)
+        );
+      }
+      list.sort((a, b) => Number(Boolean(b.isFeatured)) - Number(Boolean(a.isFeatured)));
       return res.json(list);
     }
 
     const filter = {};
+    if (provinceSlug) filter.provinceSlug = String(provinceSlug).trim().toLowerCase();
+    if (featured === 'true') filter.isFeatured = true;
+    if (featured === 'false') filter.isFeatured = false;
     if (region && REGIONS.includes(region)) filter.region = region;
+    if (category && DESTINATION_CATEGORIES.includes(category)) filter.category = category;
     if (mood && MOODS.includes(mood)) filter.moods = mood;
     if (month) {
       const mNum = Number(month);
@@ -157,8 +236,21 @@ router.get('/', async (req, res, next) => {
         filter.bestMonths = mNum;
       }
     }
+    if (search && String(search).trim()) {
+      const rx = new RegExp(escapeRegex(String(search).trim()), 'i');
+      filter.$or = [
+        { name: rx },
+        { provinceName: rx },
+        { provinceCode: rx },
+        { location: rx },
+        { category: rx },
+        { summary: rx },
+      ];
+    }
 
-    const destinations = await Destination.find(filter).sort({ createdAt: 1 }).lean();
+    const destinations = await Destination.find(filter)
+      .sort({ isFeatured: -1, provinceCode: 1, createdAt: 1 })
+      .lean();
     return res.json(destinations);
   } catch (err) {
     return next(err);
@@ -179,10 +271,19 @@ router.post('/import', adminAuth, async (req, res, next) => {
     }
 
     const mode = req.query.mode === 'replace' ? 'replace' : 'upsert';
-    const sanitized = items.map(sanitizeDestinationPayload).filter((d) => d.slug && d.name);
+    const sanitized = [];
+    for (const raw of items) {
+      const parent = await resolveParentProvince(raw?.provinceSlug);
+      const doc = sanitizeDestinationPayload(raw, parent);
+      if (doc.slug && doc.name && doc.provinceSlug) {
+        sanitized.push(doc);
+      }
+    }
 
     if (sanitized.length === 0) {
-      return res.status(400).json({ error: 'Không có bản ghi hợp lệ (thiếu slug hoặc name).' });
+      return res
+        .status(400)
+        .json({ error: 'Không có bản ghi hợp lệ (thiếu slug, name hoặc provinceSlug).' });
     }
 
     if (!isDbConnected()) {
@@ -223,13 +324,16 @@ router.post('/import', adminAuth, async (req, res, next) => {
       await Destination.deleteMany({});
       await Destination.insertMany(sanitized);
     } else {
-      for (const item of sanitized) {
-        await Destination.findOneAndUpdate(
-          { slug: item.slug },
-          { $set: item },
-          { upsert: true, new: true, runValidators: true }
-        );
-      }
+      await Destination.bulkWrite(
+        sanitized.map((item) => ({
+          updateOne: {
+            filter: { slug: item.slug },
+            update: { $set: item },
+            upsert: true,
+          },
+        })),
+        { ordered: false }
+      );
     }
 
     const total = await Destination.countDocuments();
@@ -270,10 +374,17 @@ router.get('/:slug', async (req, res, next) => {
   }
 });
 
-// Protected: POST /api/destinations
+// Protected: POST /api/destinations (Requires valid provinceSlug belonging to 1 of 64 provinces)
 router.post('/', adminAuth, async (req, res, next) => {
   try {
-    const payload = sanitizeDestinationPayload(req.body);
+    const parentProvince = await resolveParentProvince(req.body?.provinceSlug);
+    if (!parentProvince) {
+      return res.status(400).json({
+        error: 'Vui lòng chọn Tỉnh/Thành trực thuộc (provinceSlug) hợp lệ trong 64 vùng miền.',
+      });
+    }
+
+    const payload = sanitizeDestinationPayload(req.body, parentProvince);
     if (!payload.slug || !payload.name || !payload.location) {
       return res.status(400).json({ error: 'Vui lòng nhập đầy đủ slug, tên địa danh và vị trí.' });
     }
@@ -302,11 +413,18 @@ router.post('/', adminAuth, async (req, res, next) => {
   }
 });
 
-// Protected: PUT /api/destinations/:id
+// Protected: PUT /api/destinations/:id (Requires valid provinceSlug)
 router.put('/:id', adminAuth, async (req, res, next) => {
   try {
     const { id } = req.params;
-    const payload = sanitizeDestinationPayload(req.body);
+    const parentProvince = await resolveParentProvince(req.body?.provinceSlug);
+    if (!parentProvince) {
+      return res.status(400).json({
+        error: 'Vui lòng chọn Tỉnh/Thành trực thuộc (provinceSlug) hợp lệ trong 64 vùng miền.',
+      });
+    }
+
+    const payload = sanitizeDestinationPayload(req.body, parentProvince);
 
     if (!isDbConnected()) {
       const idx = memoryStore.findIndex((d) => d._id === id || d.slug === id);

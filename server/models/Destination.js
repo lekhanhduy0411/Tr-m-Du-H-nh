@@ -12,6 +12,8 @@ export const CULTURAL_REGIONS = [
   'bien-dao',
 ];
 
+export const DESTINATION_CATEGORIES = ['Di sản', 'Thiên nhiên', 'Văn hóa', 'Biển đảo'];
+
 export const MOODS = [
   'Kiến trúc cổ kính',
   'Sông nước & Thiên nhiên',
@@ -36,6 +38,7 @@ const galleryItemSchema = new mongoose.Schema(
     url: { type: String, required: true, trim: true },
     caption: { type: String, required: true, trim: true },
     cameraSpec: { type: String, default: '', trim: true },
+    credit: { type: String, default: '', trim: true },
   },
   { _id: false }
 );
@@ -48,10 +51,19 @@ const localTipSchema = new mongoose.Schema(
   { _id: false }
 );
 
+const landmarkSchema = new mongoose.Schema(
+  {
+    name: { type: String, required: true, trim: true },
+    searchQuery: { type: String, default: '', trim: true },
+  },
+  { _id: false }
+);
+
 const goldenMomentSchema = new mongoose.Schema(
   {
     time: { type: String, default: '', trim: true },
     title: { type: String, default: '', trim: true },
+    description: { type: String, default: '', trim: true },
     climateNote: { type: String, default: '', trim: true },
   },
   { _id: false }
@@ -88,14 +100,40 @@ const destinationSchema = new mongoose.Schema(
       index: true,
     },
     name: { type: String, required: true, trim: true },
+
+    // Mandatory 1-N parent linkage to Province.slug
+    provinceSlug: {
+      type: String,
+      required: true,
+      trim: true,
+      lowercase: true,
+      index: true,
+    },
+    provinceName: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+    provinceCode: { type: String, default: '', trim: true, index: true },
+
+    category: {
+      type: String,
+      enum: DESTINATION_CATEGORIES,
+      default: 'Di sản',
+      index: true,
+    },
+    isFeatured: {
+      type: Boolean,
+      default: false,
+      index: true,
+    },
+
     location: { type: String, required: true, trim: true },
     region: {
       type: String,
       enum: REGIONS,
       required: true,
     },
-    // Optional 64-region metadata (backwards-compatible defaults)
-    provinceCode: { type: String, default: '', trim: true },
     culturalRegion: {
       type: String,
       enum: ['', ...CULTURAL_REGIONS],
@@ -109,7 +147,7 @@ const destinationSchema = new mongoose.Schema(
     accentColor: {
       type: String,
       required: true,
-      default: '#2D6A4F',
+      default: '#C9A66B',
       match: /^#([0-9A-Fa-f]{3}|[0-9A-Fa-f]{6})$/,
     },
     bestSeason: { type: String, required: true, trim: true },
@@ -136,7 +174,7 @@ const destinationSchema = new mongoose.Schema(
       type: String,
       enum: SOUNDSCAPE_TYPES,
       required: true,
-      default: 'forest',
+      default: 'heritage',
     },
     heroImage: { type: String, required: true, trim: true },
     dayImage: { type: String, required: true, trim: true },
@@ -155,9 +193,18 @@ const destinationSchema = new mongoose.Schema(
       type: [localTipSchema],
       default: [],
     },
+    landmarks: {
+      type: [landmarkSchema],
+      default: [],
+    },
+    signatureExperience: {
+      type: String,
+      default: '',
+      trim: true,
+    },
     goldenMoment: {
       type: goldenMomentSchema,
-      default: () => ({ time: '', title: '', climateNote: '' }),
+      default: () => ({ time: '', title: '', description: '', climateNote: '' }),
     },
     threeExperiences: {
       type: threeExperiencesSchema,
@@ -173,6 +220,6 @@ const destinationSchema = new mongoose.Schema(
   }
 );
 
-const Destination = mongoose.model('Destination', destinationSchema);
+const Destination = mongoose.models.Destination || mongoose.model('Destination', destinationSchema);
 
 export default Destination;

@@ -28,13 +28,14 @@ function normalizeSearch(str) {
 //   independently scrollable Roman-numbered list (max-h-[64vh], ultra-thin brass scrollbar).
 // - Right: Large 3:4 portrait preview wrapped in HoiVanCornerFrame, section links, Journal & Admin.
 export default function FullscreenMenu({ open, onClose }) {
-  const { destinations } = useDestinations();
+  const { destinations, featuredDestinations } = useDestinations();
   const { savedCount, setDrawerOpen } = useJournal();
   const { t } = useLanguage();
   const { playMicroSfx } = useSound();
   const navigate = useNavigate();
   const location = useLocation();
 
+  const [menuScope, setMenuScope] = useState('all'); // 'all' | 'featured'
   const [query, setQuery] = useState('');
   const [previewSlug, setPreviewSlug] = useState(null);
 
@@ -54,9 +55,13 @@ export default function FullscreenMenu({ open, onClose }) {
     };
   }, [open, onClose]);
 
+  const hasExtendedCatalog = destinations.length > featuredDestinations.length;
+  const activeSourceList =
+    menuScope === 'featured' && hasExtendedCatalog ? featuredDestinations : destinations;
+
   const indexedDestinations = useMemo(
-    () => destinations.map((dest, idx) => ({ dest, romanNum: toRoman(idx + 1) })),
-    [destinations]
+    () => activeSourceList.map((dest, idx) => ({ dest, romanNum: toRoman(idx + 1) })),
+    [activeSourceList]
   );
 
   const filteredDestinations = useMemo(() => {
@@ -143,13 +148,41 @@ export default function FullscreenMenu({ open, onClose }) {
               <div className="flex min-w-0 flex-col lg:col-span-7 lg:border-r lg:border-[var(--border-brass)] lg:pr-10">
                 <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
                   <p className="label-mono text-[#C9A66B]">
-                    {t.menuHeritageHeading} — {String(destinations.length).padStart(2, '0')}
+                    {t.menuHeritageHeading} — {String(activeSourceList.length).padStart(2, '0')}
                   </p>
-                  {query.trim() && (
-                    <span className="tabular-meta text-[11px] tracking-[0.16em] text-[#968E82]">
-                      {filteredDestinations.length} / {destinations.length}
-                    </span>
-                  )}
+                  <div className="flex items-center gap-2">
+                    {hasExtendedCatalog && (
+                      <div className="inline-flex border border-[var(--border-brass)] bg-[#161412]/80 p-0.5 text-[10px]">
+                        <button
+                          type="button"
+                          onClick={() => setMenuScope('all')}
+                          className={`px-2.5 py-1 tracking-[0.12em] uppercase transition-colors ${
+                            menuScope === 'all'
+                              ? 'bg-[#C9A66B] font-medium text-[#0B0A09]'
+                              : 'text-[#968E82] hover:text-[#EDE8DF]'
+                          }`}
+                        >
+                          {t.filterAll} ({destinations.length})
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setMenuScope('featured')}
+                          className={`px-2.5 py-1 tracking-[0.12em] uppercase transition-colors ${
+                            menuScope === 'featured'
+                              ? 'bg-[#C9A66B] font-medium text-[#0B0A09]'
+                              : 'text-[#968E82] hover:text-[#EDE8DF]'
+                          }`}
+                        >
+                          {t.galleryScopeFeatured} ({String(featuredDestinations.length).padStart(2, '0')})
+                        </button>
+                      </div>
+                    )}
+                    {query.trim() && (
+                      <span className="tabular-meta text-[11px] tracking-[0.16em] text-[#968E82]">
+                        {filteredDestinations.length} / {activeSourceList.length}
+                      </span>
+                    )}
+                  </div>
                 </div>
 
                 {/* Quick Filter Input (auto-appears when > 6 destinations exist) */}

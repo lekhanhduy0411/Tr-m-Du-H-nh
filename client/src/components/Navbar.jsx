@@ -5,7 +5,7 @@ import { useSound } from '../context/SoundContext';
 
 // 3-Anchor Minimalist Noir Heritage Navbar (h-20, z-40):
 // Left: VI / EN switcher + quiet Web Audio waveform toggle (OFF by default)
-// Center: DẢI ĐẤT wordmark | Right: MỤC LỤC / INDEX + 2 antique-brass lines.
+// Center: TRẠM DU HÀNH wordmark | Right: MỤC LỤC / INDEX + 2 antique-brass lines.
 export default function Navbar({ menuOpen, onToggleMenu }) {
   const { lang, setLang, t } = useLanguage();
   const { enabled: soundEnabled, toggleSound, playMicroSfx } = useSound();
@@ -34,7 +34,7 @@ export default function Navbar({ menuOpen, onToggleMenu }) {
           : 'border-b border-transparent bg-gradient-to-b from-[#0B0A09]/75 to-transparent'
       }`}
     >
-      <div className="mx-auto grid h-full max-w-7xl grid-cols-3 items-center px-6 md:px-12">
+      <div className="mx-auto grid h-full max-w-7xl grid-cols-[1fr_auto_1fr] items-center gap-2 px-4 sm:px-6 md:px-12">
         {/* Left Anchor: VI / EN + Subtle Sound Waveform Toggle */}
         <div className="flex items-center gap-3 sm:gap-5">
           <div
@@ -95,14 +95,14 @@ export default function Navbar({ menuOpen, onToggleMenu }) {
           </button>
         </div>
 
-        {/* Center Anchor: DẢI ĐẤT Wordmark */}
+        {/* Center Anchor: TRẠM DU HÀNH Wordmark */}
         <div className="flex justify-center">
           <Link
             to="/"
             onClick={() => {
               if (menuOpen) onToggleMenu(false);
             }}
-            className="font-editorial inline-flex min-h-[44px] items-center text-base font-normal tracking-[0.24em] text-[#EDE8DF] uppercase transition-colors hover:text-[#C9A66B] sm:text-lg"
+            className="font-editorial inline-flex min-h-[44px] items-center whitespace-nowrap text-xs font-normal tracking-[0.18em] text-[#EDE8DF] uppercase transition-colors hover:text-[#C9A66B] sm:text-base sm:tracking-[0.22em] md:text-lg"
           >
             {t.brand}
           </Link>

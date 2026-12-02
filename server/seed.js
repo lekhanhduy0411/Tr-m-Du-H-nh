@@ -1,12 +1,24 @@
 import dotenv from 'dotenv';
+import fs from 'node:fs/promises';
 import mongoose from 'mongoose';
-import path from 'path';
-import { fileURLToPath } from 'url';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import Destination from './models/Destination.js';
+import Province from './models/Province.js';
+import {
+  EXTRA_PROVINCE_DESTINATIONS,
+  FOURTH_LANDMARK_EXTRAS,
+  PROVINCE_SIGNATURE_CUISINE,
+  PROVINCE_SLUG_OVERRIDES,
+} from './data/provinceExtras.js';
 
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+dotenv.config({ path: path.resolve(__dirname, '.env') });
 dotenv.config();
 
-export const SEED_DESTINATIONS = [
+const FEATURED_SEED_DESTINATIONS = [
   {
     slug: 'ao-ba-om-tra-vinh',
     name: 'Ao Bà Om',
@@ -206,7 +218,7 @@ export const SEED_DESTINATIONS = [
   {
     slug: 'co-do-hue',
     name: 'Cố đô Huế',
-    location: 'Thành phố Huế, Thừa Thiên Huế',
+    location: 'Thành phố Huế',
     region: 'Trung',
     provinceCode: '31/64',
     culturalRegion: 'mien-trung',
@@ -597,40 +609,552 @@ export const SEED_DESTINATIONS = [
   },
 ];
 
-export async function seedIfEmpty() {
-  const count = await Destination.countDocuments();
-  if (count === 0) {
-    await Destination.insertMany(SEED_DESTINATIONS);
-    console.log(`[Seed] Đã tự động nạp ${SEED_DESTINATIONS.length} địa danh mẫu vào MongoDB.`);
-    return { seeded: true, count: SEED_DESTINATIONS.length };
+const CULTURAL_TO_MACRO_REGION = {
+  'tay-bac': 'Bắc',
+  'dong-bac': 'Bắc',
+  dbsh: 'Bắc',
+  'mien-trung': 'Trung',
+  'tay-nguyen': 'Trung',
+  'nam-bo': 'Nam',
+  'bien-dao': 'Trung',
+};
+
+const CULTURAL_ACCENT_COLOR = {
+  'tay-bac': '#C49A45',
+  'dong-bac': '#1D4E89',
+  dbsh: '#8C3B2B',
+  'mien-trung': '#9B2226',
+  'tay-nguyen': '#B85A3A',
+  'nam-bo': '#2D6A4F',
+  'bien-dao': '#1D4E89',
+};
+
+const CULTURAL_MOODS = {
+  'tay-bac': ['Sông nước & Thiên nhiên', 'Săn hoàng hôn'],
+  'dong-bac': ['Sông nước & Thiên nhiên', 'Tìm sự tĩnh lặng'],
+  dbsh: ['Kiến trúc cổ kính', 'Tìm sự tĩnh lặng'],
+  'mien-trung': ['Kiến trúc cổ kính', 'Săn hoàng hôn'],
+  'tay-nguyen': ['Sông nước & Thiên nhiên', 'Tìm sự tĩnh lặng'],
+  'nam-bo': ['Sông nước & Thiên nhiên', 'Tìm sự tĩnh lặng'],
+  'bien-dao': ['Sông nước & Thiên nhiên', 'Săn hoàng hôn'],
+};
+
+const CULTURAL_LABEL_VI = {
+  'tay-bac': 'Tây Bắc',
+  'dong-bac': 'Đông Bắc',
+  dbsh: 'Đồng bằng Sông Hồng',
+  'mien-trung': 'Miền Trung',
+  'tay-nguyen': 'Tây Nguyên',
+  'nam-bo': 'Nam Bộ',
+  'bien-dao': 'Biển Đảo Việt Nam',
+};
+
+function slugifyVietnamese(str) {
+  return String(str || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/đ/g, 'd')
+    .replace(/Đ/g, 'D')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/(^-|-$)+/g, '');
+}
+
+function parseBestMonths(seasonText) {
+  const txt = String(seasonText || '');
+  if (/quanh năm/i.test(txt)) {
+    return [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
   }
-  return { seeded: false, count };
+  const set = new Set();
+  // Match ranges like "Tháng 10 – Tháng 3" or "Tháng 5–6"
+  const rangeRe = /tháng\s*(\d{1,2})\s*[–\-—]\s*(?:tháng\s*)?(\d{1,2})/gi;
+  let m;
+  while ((m = rangeRe.exec(txt)) !== null) {
+    const start = Number(m[1]);
+    const end = Number(m[2]);
+    if (start >= 1 && start <= 12 && end >= 1 && end <= 12) {
+      let cur = start;
+      for (let guard = 0; guard < 12; guard++) {
+        set.add(cur);
+        if (cur === end) break;
+        cur = (cur % 12) + 1;
+      }
+    }
+  }
+  // Also match standalone "Tháng 3"
+  const singleRe = /tháng\s*(\d{1,2})/gi;
+  while ((m = singleRe.exec(txt)) !== null) {
+    const num = Number(m[1]);
+    if (num >= 1 && num <= 12) set.add(num);
+  }
+  if (set.size === 0) return [2, 3, 4, 9, 10, 11];
+  return [...set].sort((a, b) => a - b);
+}
+
+function inferCategory(name, culturalRegion, soundType) {
+  const txt = String(name || '').toLowerCase();
+  if (
+    culturalRegion === 'bien-dao' ||
+    /đảo|biển|vịnh|hải đăng|mũi điện|mũi đôi|eo gió|cù lao chàm|côn đảo|phú quốc|lý sơn|cát bà|cô tô|nam du|ba động|nhà giàn/i.test(
+      txt
+    )
+  ) {
+    return 'Biển đảo';
+  }
+  if (
+    /chùa|đền|tháp|thành|lăng|đại nội|cố đô|văn miếu|phố cổ|nhà thờ|tòa thánh|nhà cổ|di tích|cầu hiền lương|địa đạo|thánh địa|bưu điện|dinh độc lập/i.test(
+      txt
+    )
+  ) {
+    return 'Di sản';
+  }
+  if (/làng|chợ nổi|bản |nhà rông|cồng chiêng|gốm|sơn mài|bảo tàng|suối giàng|cồn sơn/i.test(txt)) {
+    return 'Văn hóa';
+  }
+  if (soundType === 'island') return 'Biển đảo';
+  if (soundType === 'heritage') return 'Di sản';
+  return 'Thiên nhiên';
+}
+
+function getProvinceSlug(region) {
+  return PROVINCE_SLUG_OVERRIDES[region.code] || slugifyVietnamese(region.name);
+}
+
+function buildProvinceDoc(region, images, atlasViewBox) {
+  const vbW = atlasViewBox?.width || 360;
+  const vbH = atlasViewBox?.height || 460;
+  const slug = getProvinceSlug(region);
+  const safeImages = Array.isArray(images) && images.length > 0 ? images : [];
+  const coverImage = safeImages[0]?.url || '/images/co-do-hue-day.jpg';
+  const regionLabel = CULTURAL_LABEL_VI[region.culturalRegion] || 'Việt Nam';
+  const landmarkList = (region.landmarks || []).map((l) => l.name).filter(Boolean).join(' · ');
+
+  const overview =
+    region.code === '64/64'
+      ? 'Đơn vị biểu trưng chủ quyền Biển Đảo thiêng liêng của Tổ quốc, bao gồm Quần đảo Hoàng Sa (thuộc Thành phố Đà Nẵng) và Quần đảo Trường Sa (thuộc tỉnh Khánh Hòa) giữa Biển Đông.'
+      : `${region.name} thuộc không gian ${regionLabel}, nổi bật với ${landmarkList}. ${region.signatureExperience || ''}`.trim();
+
+  return {
+    slug,
+    code: region.code,
+    name: region.name,
+    region: CULTURAL_TO_MACRO_REGION[region.culturalRegion] || 'Trung',
+    culturalRegion: region.culturalRegion,
+    coordinates: region.coordinates,
+    mapPosition: {
+      x: Number(Math.min(100, Math.max(0, (region.mapPos.x / vbW) * 100)).toFixed(1)),
+      y: Number(Math.min(100, Math.max(0, (region.mapPos.y / vbH) * 100)).toFixed(1)),
+    },
+    soundscapeType: region.soundType || 'heritage',
+    overview,
+    bestSeason: region.bestSeason || 'Tháng 2 – Tháng 5 & Tháng 9 – Tháng 11',
+    signatureCuisine:
+      PROVINCE_SIGNATURE_CUISINE[region.code] || `Đặc sản và hương vị bản địa ${region.name}`,
+    signatureExperience: region.signatureExperience || '',
+    goldenMoment: {
+      time: region.goldenMoment?.time || '',
+      description: region.goldenMoment?.description || '',
+    },
+    coverImage,
+    images: safeImages.slice(0, 3).map((img) => ({
+      url: img.url,
+      caption: img.caption || `${region.name}`,
+      credit: img.credit || 'Wikimedia Commons',
+    })),
+  };
+}
+
+function buildChildDestinationDoc({
+  name,
+  category,
+  provinceDoc,
+  region,
+  images,
+  imgIndex = 0,
+  overrides = {},
+  usedSlugs,
+}) {
+  const safeImages = Array.isArray(images) && images.length > 0 ? images : [];
+  const lead = safeImages[imgIndex % safeImages.length] || safeImages[0];
+  const secondary = safeImages[(imgIndex + 1) % safeImages.length] || lead;
+
+  let baseSlug = slugifyVietnamese(name);
+  if (!baseSlug || usedSlugs.has(baseSlug)) {
+    baseSlug = `${baseSlug || 'diem-den'}-${provinceDoc.slug}`;
+  }
+  let finalSlug = baseSlug;
+  let suffix = 2;
+  while (usedSlugs.has(finalSlug)) {
+    finalSlug = `${baseSlug}-${suffix++}`;
+  }
+  usedSlugs.add(finalSlug);
+
+  const resolvedCategory = category || inferCategory(name, region.culturalRegion, region.soundType);
+  const goldenTime = overrides.goldenMoment?.time || region.goldenMoment?.time || '05:45 – 07:00';
+  const goldenTitle =
+    overrides.goldenMoment?.title ||
+    region.goldenMoment?.description ||
+    `Khoảnh khắc ánh sáng đẹp nhất tại ${name} (${provinceDoc.name})`;
+  const climateNote =
+    overrides.goldenMoment?.climateNote || overrides.bestSeason || provinceDoc.bestSeason;
+
+  const quote =
+    overrides.quote ||
+    `${name} — dấu ấn ${resolvedCategory.toLowerCase()} lắng đọng giữa không gian ${provinceDoc.name}.`;
+  const summary =
+    overrides.summary ||
+    `${name} là điểm dừng chân tiêu biểu của ${provinceDoc.name}. ${region.signatureExperience || ''}`.trim();
+
+  // Rotate local province images so each child landmark displays its own lead angle first
+  const orderedGallery = safeImages.length
+    ? [
+        ...safeImages.slice(imgIndex % safeImages.length),
+        ...safeImages.slice(0, imgIndex % safeImages.length),
+      ].map((img, i) => ({
+        url: img.url,
+        caption: i === 0 ? `${name} — ${provinceDoc.name}` : img.caption || `${name} — ${provinceDoc.name}`,
+        cameraSpec: img.credit || 'Trạm Du Hành Local Archive',
+        credit: img.credit || 'Wikimedia Commons',
+      }))
+    : [
+        {
+          url: provinceDoc.coverImage,
+          caption: `${name} — ${provinceDoc.name}`,
+          cameraSpec: 'Trạm Du Hành Local Archive',
+          credit: 'Trạm Du Hành',
+        },
+      ];
+
+  return {
+    slug: finalSlug,
+    name,
+    provinceSlug: provinceDoc.slug,
+    provinceName: provinceDoc.name,
+    provinceCode: provinceDoc.code,
+    category: resolvedCategory,
+    isFeatured: false,
+    location: overrides.location || `${provinceDoc.name}, ${CULTURAL_LABEL_VI[region.culturalRegion] || 'Việt Nam'}`,
+    region: provinceDoc.region,
+    culturalRegion: provinceDoc.culturalRegion,
+    coordinates: overrides.coordinates || provinceDoc.coordinates,
+    mapPosition: provinceDoc.mapPosition,
+    accentColor: CULTURAL_ACCENT_COLOR[region.culturalRegion] || '#C9A66B',
+    bestSeason: overrides.bestSeason || provinceDoc.bestSeason,
+    bestMonths: parseBestMonths(overrides.bestSeason || provinceDoc.bestSeason),
+    moods: CULTURAL_MOODS[region.culturalRegion] || ['Sông nước & Thiên nhiên'],
+    soundscapeType: provinceDoc.soundscapeType,
+    heroImage: lead?.url || provinceDoc.coverImage,
+    dayImage: lead?.url || provinceDoc.coverImage,
+    nightImage: secondary?.url || lead?.url || provinceDoc.coverImage,
+    quote,
+    summary,
+    story: [
+      `${name} tọa lạc tại ${provinceDoc.name} (${provinceDoc.code}), là một trong những điểm đến ${resolvedCategory.toLowerCase()} giàu bản sắc nhất của vùng ${CULTURAL_LABEL_VI[region.culturalRegion] || 'Việt Nam'}.`,
+      `${region.signatureExperience || goldenTitle} Thời điểm thuận lợi nhất để chiêm ngưỡng trọn vẹn sắc độ ánh sáng nơi đây là ${overrides.bestSeason || provinceDoc.bestSeason}.`,
+    ],
+    gallery: orderedGallery,
+    localTips: [
+      {
+        title: `Khung giờ ánh sáng đẹp (${goldenTime})`,
+        detail: goldenTitle,
+      },
+      {
+        title: 'Ẩm thực & nhịp sống bản địa',
+        detail: `Kết hợp hành trình cùng hương vị địa phương: ${provinceDoc.signatureCuisine}.`,
+      },
+    ],
+    landmarks: (region.landmarks || []).map((lm) => ({
+      name: lm.name,
+      searchQuery: lm.searchQuery || '',
+    })),
+    signatureExperience: region.signatureExperience || '',
+    goldenMoment: {
+      time: goldenTime,
+      title: goldenTitle,
+      description: goldenTitle,
+      climateNote,
+    },
+    threeExperiences: {
+      scenery: goldenTitle,
+      culture: region.signatureExperience || `Khám phá nhịp sống văn hóa bản địa quanh ${name}.`,
+      cuisine: provinceDoc.signatureCuisine,
+    },
+    nearbyDestinations: [],
+  };
+}
+
+async function buildTwoTierSeedData() {
+  let regions64 = [];
+  let imagesMap = {};
+  let atlasViewBox = { width: 360, height: 460 };
+
+  try {
+    const regionsPath = path.resolve(__dirname, '../client/src/data/vietnam64Regions.js');
+    const imagesPath = path.resolve(__dirname, '../client/src/data/vietnam64Images.json');
+    const [regionsMod, rawImages] = await Promise.all([
+      import(pathToFileURL(regionsPath).href),
+      fs.readFile(imagesPath, 'utf8'),
+    ]);
+    regions64 = Array.isArray(regionsMod.VIETNAM_64_REGIONS) ? regionsMod.VIETNAM_64_REGIONS : [];
+    atlasViewBox = regionsMod.ATLAS_VIEWBOX || atlasViewBox;
+    imagesMap = JSON.parse(rawImages);
+  } catch (err) {
+    console.warn(
+      `[Seed] Không thể đọc client/src/data/vietnam64Regions.js (${err.message}) — dùng 6 hồ sơ chuyên sâu.`
+    );
+  }
+
+  // 1. Build all 64 Province records (Parent tier)
+  const provinces = regions64.map((reg) =>
+    buildProvinceDoc(reg, imagesMap[reg.code] || reg.images, atlasViewBox)
+  );
+  const provinceByCode = new Map(provinces.map((p) => [p.code, p]));
+  const regionByCode = new Map(regions64.map((r) => [r.code, r]));
+
+  const usedSlugs = new Set();
+  const featuredProvinces = new Set();
+
+  // 2. Preserve the 6 deep featured dossiers (isFeatured: true) with their 18 original /images/* assets
+  const featuredDocs = FEATURED_SEED_DESTINATIONS.map((doc) => {
+    const parent = provinceByCode.get(doc.provinceCode);
+    const region = regionByCode.get(doc.provinceCode);
+    const provinceSlug = parent?.slug || slugifyVietnamese(doc.location);
+    const provinceName = parent?.name || doc.location;
+    featuredProvinces.add(provinceSlug);
+    usedSlugs.add(doc.slug);
+
+    return {
+      ...doc,
+      provinceSlug,
+      provinceName,
+      category: inferCategory(doc.name, doc.culturalRegion, doc.soundscapeType),
+      isFeatured: true,
+      landmarks: region?.landmarks || [],
+      signatureExperience: region?.signatureExperience || doc.threeExperiences?.culture || '',
+      goldenMoment: {
+        time: doc.goldenMoment?.time || region?.goldenMoment?.time || '',
+        title: doc.goldenMoment?.title || region?.goldenMoment?.description || '',
+        description:
+          doc.goldenMoment?.description ||
+          doc.goldenMoment?.title ||
+          region?.goldenMoment?.description ||
+          '',
+        climateNote: doc.goldenMoment?.climateNote || doc.bestSeason || '',
+      },
+    };
+  });
+
+  // 3. Build child landmarks (3–4 authentic destinations per province across all 64 provinces)
+  const childDocs = [];
+
+  for (const region of regions64) {
+    const provinceDoc = provinceByCode.get(region.code);
+    if (!provinceDoc) continue;
+    const imgs = imagesMap[region.code] || region.images || [];
+
+    // 5 Featured provinces: add their explicit complementary landmarks so each has 4 authentic destinations
+    if (featuredProvinces.has(provinceDoc.slug)) {
+      const extras = EXTRA_PROVINCE_DESTINATIONS[provinceDoc.slug] || [];
+      extras.forEach((extra, idx) => {
+        childDocs.push(
+          buildChildDestinationDoc({
+            name: extra.name,
+            category: extra.category,
+            provinceDoc,
+            region,
+            images: imgs,
+            imgIndex: extra.imgIndex ?? idx,
+            overrides: extra,
+            usedSlugs,
+          })
+        );
+      });
+      continue;
+    }
+
+    // 59 remaining provinces: generate 3 destinations from region.landmarks + optional 4th iconic landmark
+    const baseLandmarks = Array.isArray(region.landmarks) ? region.landmarks : [];
+    baseLandmarks.forEach((lm, idx) => {
+      childDocs.push(
+        buildChildDestinationDoc({
+          name: lm.name,
+          provinceDoc,
+          region,
+          images: imgs,
+          imgIndex: idx,
+          usedSlugs,
+        })
+      );
+    });
+
+    const fourth = FOURTH_LANDMARK_EXTRAS[provinceDoc.slug];
+    if (fourth) {
+      childDocs.push(
+        buildChildDestinationDoc({
+          name: fourth.name,
+          category: fourth.category,
+          provinceDoc,
+          region,
+          images: imgs,
+          imgIndex: 2,
+          usedSlugs,
+        })
+      );
+    }
+  }
+
+  return {
+    provinces,
+    destinations: [...featuredDocs, ...childDocs],
+  };
+}
+
+const TWO_TIER_DATA = await buildTwoTierSeedData();
+export const SEED_PROVINCES = TWO_TIER_DATA.provinces;
+export const SEED_DESTINATIONS = TWO_TIER_DATA.destinations;
+
+/**
+ * Upserts all 64 Provinces + all 210+ Destinations using bulkWrite + upsert: true.
+ * Preserves custom records added later via /admin; only cleans pre-migration records without provinceSlug.
+ */
+export async function syncTwoTierBulkWrite() {
+  const provinceOps = SEED_PROVINCES.map((doc) => ({
+    updateOne: {
+      filter: { slug: doc.slug },
+      update: { $set: doc },
+      upsert: true,
+    },
+  }));
+
+  const destinationOps = SEED_DESTINATIONS.map((doc) => ({
+    updateOne: {
+      filter: { slug: doc.slug },
+      update: { $set: doc },
+      upsert: true,
+    },
+  }));
+
+  const provResult = provinceOps.length
+    ? await Province.bulkWrite(provinceOps, { ordered: false })
+    : { matchedCount: 0, modifiedCount: 0, upsertedCount: 0 };
+
+  // Remove only legacy pre-2-tier province-level placeholders lacking provinceSlug (never touches /admin docs)
+  const legacyCleanup = await Destination.deleteMany({
+    $or: [{ provinceSlug: { $exists: false } }, { provinceSlug: '' }],
+  });
+
+  const destResult = destinationOps.length
+    ? await Destination.bulkWrite(destinationOps, { ordered: false })
+    : { matchedCount: 0, modifiedCount: 0, upsertedCount: 0 };
+
+  const [totalProvinces, totalDestinations, featuredDestinations] = await Promise.all([
+    Province.countDocuments(),
+    Destination.countDocuments(),
+    Destination.countDocuments({ isFeatured: true }),
+  ]);
+
+  return {
+    provinces: {
+      seeded: SEED_PROVINCES.length,
+      matched: provResult.matchedCount ?? 0,
+      modified: provResult.modifiedCount ?? 0,
+      upserted: provResult.upsertedCount ?? 0,
+      totalInDb: totalProvinces,
+    },
+    destinations: {
+      seeded: SEED_DESTINATIONS.length,
+      matched: destResult.matchedCount ?? 0,
+      modified: destResult.modifiedCount ?? 0,
+      upserted: destResult.upsertedCount ?? 0,
+      legacyCleaned: legacyCleanup.deletedCount ?? 0,
+      totalInDb: totalDestinations,
+      featuredInDb: featuredDestinations,
+    },
+  };
+}
+
+// Backward-compatible alias used by downloadAndSyncRegions.mjs
+export async function syncDestinationsBulkWrite() {
+  const res = await syncTwoTierBulkWrite();
+  return {
+    totalSeeded: res.destinations.seeded,
+    matchedCount: res.destinations.matched,
+    modifiedCount: res.destinations.modified,
+    upsertedCount: res.destinations.upserted,
+    totalInDb: res.destinations.totalInDb,
+  };
+}
+
+// Called on server boot: fills any missing provinces/destinations via $setOnInsert without overwriting /admin edits
+export async function seedIfEmpty() {
+  const [provCount, destCount] = await Promise.all([
+    Province.countDocuments(),
+    Destination.countDocuments(),
+  ]);
+
+  let seeded = false;
+  if (provCount < SEED_PROVINCES.length && SEED_PROVINCES.length > 0) {
+    await Province.bulkWrite(
+      SEED_PROVINCES.map((doc) => ({
+        updateOne: { filter: { slug: doc.slug }, update: { $setOnInsert: doc }, upsert: true },
+      })),
+      { ordered: false }
+    );
+    seeded = true;
+  }
+
+  if (destCount < SEED_DESTINATIONS.length && SEED_DESTINATIONS.length > 0) {
+    await Destination.bulkWrite(
+      SEED_DESTINATIONS.map((doc) => ({
+        updateOne: { filter: { slug: doc.slug }, update: { $setOnInsert: doc }, upsert: true },
+      })),
+      { ordered: false }
+    );
+    seeded = true;
+  }
+
+  const finalProv = await Province.countDocuments();
+  const finalDest = await Destination.countDocuments();
+  if (seeded) {
+    console.log(
+      `[Seed] Đồng bộ khởi động: ${finalProv} tỉnh/thành & ${finalDest} điểm đến trong MongoDB.`
+    );
+  }
+  return { seeded, provinces: finalProv, destinations: finalDest };
 }
 
 async function runCliSeed() {
   const uri = process.env.MONGODB_URI;
   if (!uri) {
-    console.error('[Seed] Thiếu biến môi trường MONGODB_URI trong .env');
+    console.error('[Seed] Thiếu biến môi trường MONGODB_URI trong server/.env');
     process.exit(1);
   }
 
   try {
-    await mongoose.connect(uri);
-    console.log('[Seed] Đã kết nối MongoDB Atlas.');
+    await mongoose.connect(uri, { serverSelectionTimeoutMS: 15000 });
+    const dbName = mongoose.connection.name;
+    console.log(`[Seed] Đã kết nối MongoDB Atlas (database: ${dbName}).`);
 
-    let upserted = 0;
-    for (const item of SEED_DESTINATIONS) {
-      await Destination.findOneAndUpdate(
-        { slug: item.slug },
-        { $set: item },
-        { upsert: true, new: true, runValidators: true }
-      );
-      upserted += 1;
+    const summary = await syncTwoTierBulkWrite();
+
+    console.log('════════════════════════════════════════════════════════');
+    console.log(`[Seed] HOÀN TẤT ĐỒNG BỘ KIẾN TRÚC 2 TẦNG (${dbName}):`);
+    console.log(
+      `  1. Collection provinces:    ${summary.provinces.totalInDb}/64 (matched: ${summary.provinces.matched}, upserted: ${summary.provinces.upserted})`
+    );
+    console.log(
+      `  2. Collection destinations: ${summary.destinations.totalInDb} điểm đến (matched: ${summary.destinations.matched}, upserted: ${summary.destinations.upserted})`
+    );
+    console.log(`     • Hồ sơ chuyên sâu (isFeatured: true):  ${summary.destinations.featuredInDb}`);
+    console.log(
+      `     • Điểm đến tiêu biểu (isFeatured: false): ${summary.destinations.totalInDb - summary.destinations.featuredInDb}`
+    );
+    if (summary.destinations.legacyCleaned > 0) {
+      console.log(`     • Đã dọn bản ghi cũ chưa có provinceSlug: ${summary.destinations.legacyCleaned}`);
     }
-
-    console.log(`[Seed] Hoàn tất đồng bộ ${upserted} địa danh Việt Nam.`);
+    console.log('════════════════════════════════════════════════════════');
   } catch (err) {
-    console.error('[Seed] Lỗi khi nạp dữ liệu:', err.message);
+    console.error('[Seed] Lỗi khi đồng bộ dữ liệu:', err.message);
     process.exitCode = 1;
   } finally {
     await mongoose.disconnect();

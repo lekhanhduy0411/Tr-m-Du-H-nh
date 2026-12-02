@@ -10,9 +10,17 @@ import Vietnam64AtlasSection from '../components/home/Vietnam64AtlasSection';
 import HorizontalChapterGallery from '../components/home/HorizontalChapterGallery';
 import NoirFooter from '../components/home/NoirFooter';
 
-// 5-Chapter Noir Heritage Scrollytelling Homepage (64 Regions of Vietnam)
+// 5-Chapter Noir Heritage Scrollytelling Homepage (2-Tier 64 Provinces -> Landmarks synced with MongoDB Atlas)
 export default function Home() {
-  const { destinations, isFallback, notice, dismissNotice, refreshDestinations } = useDestinations();
+  const {
+    provinces,
+    destinations,
+    featuredDestinations,
+    isFallback,
+    notice,
+    dismissNotice,
+    refreshDestinations,
+  } = useDestinations();
   const { resetAccentColor } = useTheme();
   const { t } = useLanguage();
 
@@ -23,8 +31,8 @@ export default function Home() {
   return (
     <CurtainTransition>
       <div className="min-h-screen bg-[#0B0A09]">
-        {/* Section 1: The Threshold (100svh) */}
-        <NoirHero destinations={destinations} />
+        {/* Section 1: The Threshold (100svh — curated isFeatured dossiers) */}
+        <NoirHero destinations={featuredDestinations} />
 
         {/* Subtle Render Cold-Start / Fallback Notice */}
         {isFallback && notice && (
@@ -53,17 +61,21 @@ export default function Home() {
           </div>
         )}
 
-        {/* Section 2: Prologue & Wanderlust Reflection (ThuyBa + CoTu + Trien + HoiVan + Dual Parallax) */}
-        <EditorialIntro destinations={destinations} />
+        {/* Section 2: Prologue & Wanderlust Reflection */}
+        <EditorialIntro destinations={featuredDestinations} />
 
-        {/* Section 3: 64-Region Interactive Heritage Atlas + Local Contribution Modal */}
-        <Vietnam64AtlasSection destinations={destinations} />
+        {/* Section 3: 64 Heritage Lands & Sea Islands Interactive Atlas (2-Tier Province -> 3-4 Landmarks) */}
+        <Vietnam64AtlasSection provinces={provinces} destinations={destinations} />
 
-        {/* Section 4: Mood & 12-Month Collection (Pinned Horizontal Scroll on Desktop) */}
-        <HorizontalChapterGallery destinations={destinations} />
+        {/* Section 4: Mood & 12-Month Collection (defaults to Featured, filterable by Province or All) */}
+        <HorizontalChapterGallery
+          provinces={provinces}
+          destinations={destinations}
+          featuredDestinations={featuredDestinations}
+        />
 
         {/* Section 5: Resonance & Epilogue */}
-        <NoirFooter destinations={destinations} />
+        <NoirFooter destinations={featuredDestinations} />
       </div>
     </CurtainTransition>
   );

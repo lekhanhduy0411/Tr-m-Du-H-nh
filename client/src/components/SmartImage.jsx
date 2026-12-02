@@ -86,7 +86,7 @@ export default function SmartImage({
             className="pointer-events-none absolute inset-3 border border-[rgba(212,175,118,0.2)]"
           />
           <div className="relative flex items-center justify-between text-[10px] tracking-[0.2em] text-[#C9A66B] uppercase">
-            <span className="tabular-meta">DẢI ĐẤT // NOIR ARCHIVE</span>
+            <span className="tabular-meta">TRẠM DU HÀNH // NOIR ARCHIVE</span>
             <span className="h-px w-8 bg-[#C9A66B]/40" />
           </div>
           <div className="relative">

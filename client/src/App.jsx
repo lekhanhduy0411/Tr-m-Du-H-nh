@@ -54,6 +54,7 @@ function AppShell() {
         <AnimatePresence mode="wait" onExitComplete={handleExitComplete}>
           <Routes location={location} key={location.pathname}>
             <Route path="/" element={<Home />} />
+            <Route path="/destination/:slug" element={<DestinationDetail />} />
             <Route path="/dia-danh/:slug" element={<DestinationDetail />} />
             <Route path="/admin" element={<Admin />} />
             <Route path="*" element={<Home />} />

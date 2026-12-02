@@ -100,7 +100,12 @@ export default function VietnamAtlas({
       if (d.provinceCode) set.add(d.provinceCode);
     });
     regions64.forEach((r) => {
-      if (r.linkedSlug && destinations.some((d) => d.slug === r.linkedSlug)) {
+      const slugs = Array.isArray(r.linkedSlugs) && r.linkedSlugs.length
+        ? r.linkedSlugs
+        : r.linkedSlug
+          ? [r.linkedSlug]
+          : [];
+      if (slugs.some((s) => destinations.some((d) => d.slug === s))) {
         set.add(r.code);
       }
     });

@@ -15,6 +15,7 @@ export default defineConfig({
           vendor: ['react', 'react-dom', 'react-router-dom'],
           motion: ['framer-motion', 'lenis'],
           icons: ['lucide-react'],
+          regions: ['./src/data/vietnam64Regions.js', './src/data/vietnam64Images.json'],
         },
       },
     },

@@ -1,5 +1,14 @@
-// Complete 64-Unit Geographic & Cultural Registry of Vietnam (63 Provinces/Cities + Hoàng Sa & Trường Sa)
-// Calibrated to VietnamAtlas antique nautical chart SVG viewBox="0 0 360 460"
+import vietnam64Images from './vietnam64Images.json' with { type: 'json' };
+
+/**
+ * Hệ phân lớp: "64 Vùng Đất Di Sản & Biển Đảo"
+ * Ghi nhận giá trị cảnh quan, văn hóa – lịch sử của 63 vùng đất đất liền (bao gồm Thành phố Huế)
+ * cùng đơn vị 64/64 biểu trưng chủ quyền Biển Đảo (Quần đảo Hoàng Sa thuộc TP. Đà Nẵng &
+ * Quần đảo Trường Sa thuộc tỉnh Khánh Hòa).
+ * Tọa độ `mapPos` đã hiệu chỉnh toán học 100% khớp hải đồ Cubic Bézier viewBox="0 0 360 460".
+ */
+export const HERITAGE_SYSTEM_TITLE = '64 Vùng Đất Di Sản & Biển Đảo';
+export const HERITAGE_SYSTEM_TITLE_EN = '64 Heritage Lands & Sea Islands';
 export const ATLAS_VIEWBOX = { width: 360, height: 460 };
 
 export const CULTURAL_REGION_LIST = [
@@ -9,7 +18,12 @@ export const CULTURAL_REGION_LIST = [
   { id: 'mien-trung', labelVi: 'Miền Trung', labelEn: 'Central Vietnam', soundType: 'heritage' },
   { id: 'tay-nguyen', labelVi: 'Tây Nguyên', labelEn: 'Central Highlands', soundType: 'mountain' },
   { id: 'nam-bo', labelVi: 'Nam Bộ', labelEn: 'Southern Vietnam', soundType: 'river' },
-  { id: 'bien-dao', labelVi: 'Biển Đảo — Hoàng Sa & Trường Sa', labelEn: 'Islands — Hoàng Sa & Trường Sa', soundType: 'island' },
+  {
+    id: 'bien-dao',
+    labelVi: 'Biển Đảo — Hoàng Sa & Trường Sa',
+    labelEn: 'Islands — Hoàng Sa & Trường Sa',
+    soundType: 'island',
+  },
 ];
 
 export const CULTURAL_REGION_MAP = Object.fromEntries(
@@ -25,8 +39,7 @@ export function inferCulturalRegion(destination) {
   return 'mien-trung';
 }
 
-
-export const VIETNAM_64_REGIONS = [
+const RAW_64_REGIONS = [
   // ── 1. TÂY BẮC (01–06) ──
   {
     code: '01/64',
@@ -34,9 +47,19 @@ export const VIETNAM_64_REGIONS = [
     culturalRegion: 'tay-bac',
     coordinates: '21°23′N 103°01′E',
     mapPos: { x: 50.3, y: 84 },
-    signatureLandmark: 'Đèo Pha Đin, cánh đồng Mường Thanh & hoa ban trắng tháng Ba',
     soundType: 'mountain',
-    linkedSlug: null,
+    linkedSlugs: [],
+    landmarks: [
+      { name: 'Đèo Pha Đin', searchQuery: 'Pha Din Pass Dien Bien' },
+      { name: 'Cánh đồng Mường Thanh', searchQuery: 'Dien Bien Phu valley landscape' },
+      { name: 'Đồi A1 & Di tích Điện Biên Phủ', searchQuery: 'Dien Bien Phu monument' },
+    ],
+    goldenMoment: {
+      time: '06:00 – 07:15',
+      description: 'Biển mây trắng tràn qua đỉnh đèo Pha Đin khi nắng sớm chạm thung lũng Mường Thanh.',
+    },
+    bestSeason: 'Tháng 3 (mùa hoa ban trắng) & Tháng 9 – Tháng 11',
+    signatureExperience: 'Ngắm hoa ban nở dọc triền núi và lắng nghe tiếng khèn Thái giữa chạng vạng Mường Thanh.',
   },
   {
     code: '02/64',
@@ -44,9 +67,19 @@ export const VIETNAM_64_REGIONS = [
     culturalRegion: 'tay-bac',
     coordinates: '22°29′N 103°58′E',
     mapPos: { x: 71.6, y: 56.3 },
-    signatureLandmark: 'Thung lũng Mường Hoa, Y Tý săn mây & nóc nhà Fansipan',
     soundType: 'mountain',
-    linkedSlug: null,
+    linkedSlugs: [],
+    landmarks: [
+      { name: 'Thung lũng Mường Hoa Sa Pa', searchQuery: 'Muong Hoa valley Sapa rice terraces' },
+      { name: 'Đỉnh Fansipan Hoàng Liên Sơn', searchQuery: 'Fansipan mountain Sapa clouds' },
+      { name: 'Bản Cát Cát & Y Tý', searchQuery: 'Sapa Vietnam mountains terraces' },
+    ],
+    goldenMoment: {
+      time: '05:45 – 07:00',
+      description: 'Sương mù dâng quanh dãy Hoàng Liên Sơn, để lộ từng tầng ruộng bậc thang Mường Hoa.',
+    },
+    bestSeason: 'Tháng 3 – Tháng 5 & Tháng 9 – Tháng 11',
+    signatureExperience: 'Tản bộ trong màn sương chiều Sa Pa và ngắm biển mây phủ kín thung lũng Y Tý.',
   },
   {
     code: '03/64',
@@ -54,9 +87,19 @@ export const VIETNAM_64_REGIONS = [
     culturalRegion: 'tay-bac',
     coordinates: '22°23′N 103°28′E',
     mapPos: { x: 60.4, y: 58.8 },
-    signatureLandmark: 'Đỉnh đèo Ô Quy Hồ, cao nguyên Sìn Hồ & bản Sin Suối Hồ',
     soundType: 'mountain',
-    linkedSlug: null,
+    linkedSlugs: [],
+    landmarks: [
+      { name: 'Đèo Ô Quy Hồ', searchQuery: 'O Quy Ho pass Tram Ton' },
+      { name: 'Cao nguyên Sìn Hồ', searchQuery: 'Lai Chau Vietnam mountains landscape' },
+      { name: 'Đỉnh Pu Ta Leng & Tam Đường', searchQuery: 'Lai Chau rice terraces mountain' },
+    ],
+    goldenMoment: {
+      time: '17:00 – 18:00',
+      description: 'Hoàng hôn đỏ rực rọi thẳng xuống biển mây cuồn cuộn trên đỉnh đèo Ô Quy Hồ.',
+    },
+    bestSeason: 'Tháng 9 – Tháng 4 năm sau',
+    signatureExperience: 'Đứng trên cổng trời Ô Quy Hồ đón gió đại ngàn và ghé phiên chợ cao nguyên Sìn Hồ.',
   },
   {
     code: '04/64',
@@ -64,9 +107,19 @@ export const VIETNAM_64_REGIONS = [
     culturalRegion: 'tay-bac',
     coordinates: '21°19′N 103°55′E',
     mapPos: { x: 70.5, y: 85.7 },
-    signatureLandmark: 'Sống lưng khủng long Tà Xùa & mùa hoa mận cao nguyên Mộc Châu',
     soundType: 'mountain',
-    linkedSlug: null,
+    linkedSlugs: [],
+    landmarks: [
+      { name: 'Đồi chè cao nguyên Mộc Châu', searchQuery: 'Moc Chau tea hills Son La' },
+      { name: 'Sống lưng khủng long Tà Xùa', searchQuery: 'Ta Xua cloud hunting Son La' },
+      { name: 'Thác Dải Yếm & thung lũng mận Nà Ka', searchQuery: 'Moc Chau plateau Vietnam landscape' },
+    ],
+    goldenMoment: {
+      time: '05:30 – 06:45',
+      description: 'Mây trắng vờn quanh sống núi Tà Xùa và sương sớm còn đọng trên những luống chè Mộc Châu.',
+    },
+    bestSeason: 'Tháng 1 – Tháng 2 (hoa mận) & Tháng 10 – Tháng 12',
+    signatureExperience: 'Săn mây sớm trên đỉnh Tà Xùa và dạo bước giữa thung lũng mận trắng cao nguyên Mộc Châu.',
   },
   {
     code: '05/64',
@@ -74,9 +127,19 @@ export const VIETNAM_64_REGIONS = [
     culturalRegion: 'tay-bac',
     coordinates: '20°49′N 105°20′E',
     mapPos: { x: 102.2, y: 98.3 },
-    signatureLandmark: 'Thung lũng Mai Châu bảng lảng khói lam & lòng hồ sông Đà',
     soundType: 'mountain',
-    linkedSlug: null,
+    linkedSlugs: [],
+    landmarks: [
+      { name: 'Thung lũng Mai Châu', searchQuery: 'Mai Chau valley Hoa Binh' },
+      { name: 'Lòng hồ sông Đà Thung Nai', searchQuery: 'Hoa Binh lake Da River' },
+      { name: 'Bản Lác nhà sàn Thái', searchQuery: 'Ban Lac Mai Chau stilt house' },
+    ],
+    goldenMoment: {
+      time: '16:45 – 17:45',
+      description: 'Khói lam chiều bay là đà trên mái nhà sàn Bản Lác giữa cánh đồng lúa Mai Châu.',
+    },
+    bestSeason: 'Tháng 3 – Tháng 5 & Tháng 9 – Tháng 11',
+    signatureExperience: 'Đạp xe chậm qua những bản làng người Thái ở Mai Châu và xuôi thuyền lòng hồ sông Đà.',
   },
   {
     code: '06/64',
@@ -84,9 +147,19 @@ export const VIETNAM_64_REGIONS = [
     culturalRegion: 'tay-bac',
     coordinates: '21°51′04″N 104°05′18″E',
     mapPos: { x: 74.3, y: 72.2 },
-    signatureLandmark: 'Ruộng bậc thang Mù Cang Chải, đèo Khau Phạ & chè Shan Tuyết Suối Giàng',
     soundType: 'mountain',
-    linkedSlug: 'mu-cang-chai',
+    linkedSlugs: ['mu-cang-chai'],
+    landmarks: [
+      { name: 'Ruộng bậc thang Mù Cang Chải', searchQuery: 'Mu Cang Chai rice terraces Yen Bai' },
+      { name: 'Đèo Khau Phạ & La Pán Tẩn', searchQuery: 'La Pan Tan Mu Cang Chai' },
+      { name: 'Hồ Thác Bà & Suối Giàng', searchQuery: 'Thac Ba lake Yen Bai' },
+    ],
+    goldenMoment: {
+      time: '16:20 – 17:35',
+      description: 'Nắng chiều xiên qua mâm xôi La Pán Tẩn biến tầng tầng ruộng bậc thang thành sóng vàng rực.',
+    },
+    bestSeason: 'Mùa nước đổ (Tháng 5–6) & Mùa lúa chín (Tháng 9–10)',
+    signatureExperience: 'Lặng ngắm hoàng hôn từ đồi Mâm Xôi và thưởng trà Shan Tuyết cổ thụ trên đỉnh Suối Giàng.',
   },
 
   // ── 2. ĐÔNG BẮC (07–15) ──
@@ -96,9 +169,19 @@ export const VIETNAM_64_REGIONS = [
     culturalRegion: 'dong-bac',
     coordinates: '22°49′N 104°59′E',
     mapPos: { x: 94.4, y: 47.9 },
-    signatureLandmark: 'Cao nguyên đá Đồng Văn, đèo Mã Pí Lèng & dòng Nho Quế xanh ngọc',
     soundType: 'mountain',
-    linkedSlug: null,
+    linkedSlugs: [],
+    landmarks: [
+      { name: 'Đèo Mã Pí Lèng & sông Nho Quế', searchQuery: 'Ma Pi Leng pass Nho Que river' },
+      { name: 'Cao nguyên đá Đồng Văn', searchQuery: 'Dong Van Karst Plateau Ha Giang' },
+      { name: 'Ruộng bậc thang Hoàng Su Phì', searchQuery: 'Hoang Su Phi rice terraces Ha Giang' },
+    ],
+    goldenMoment: {
+      time: '16:30 – 17:40',
+      description: 'Ánh chiều đổ xuống hẻm vực Tu Sản và dòng Nho Quế xanh ngọc dưới chân đèo Mã Pí Lèng.',
+    },
+    bestSeason: 'Tháng 9 – Tháng 11 (lúa chín & tam giác mạch) & Tháng 2–3',
+    signatureExperience: 'Chinh phục cung đèo Mã Pí Lèng và chạm vào bức tường trình đất trăm năm ở phố cổ Đồng Văn.',
   },
   {
     code: '08/64',
@@ -106,9 +189,19 @@ export const VIETNAM_64_REGIONS = [
     culturalRegion: 'dong-bac',
     coordinates: '22°40′N 106°15′E',
     mapPos: { x: 122.8, y: 51.7 },
-    signatureLandmark: 'Thác Bản Giốc hùng vĩ, núi Mắt Thần & suối Lê-nin trong xanh',
     soundType: 'mountain',
-    linkedSlug: null,
+    linkedSlugs: [],
+    landmarks: [
+      { name: 'Thác Bản Giốc', searchQuery: 'Ban Gioc waterfall Cao Bang' },
+      { name: 'Khu di tích Pác Bó – Suối Lê-nin', searchQuery: 'Pac Bo Cao Bang stream' },
+      { name: 'Núi Mắt Thần & đèo Mã Phục', searchQuery: 'Cao Bang Vietnam karst landscape' },
+    ],
+    goldenMoment: {
+      time: '07:00 – 08:30',
+      description: 'Nắng sớm xuyên qua màn bụi nước thác Bản Giốc tạo cầu vồng mỏng trên dòng Quây Sơn.',
+    },
+    bestSeason: 'Tháng 8 – Tháng 11',
+    signatureExperience: 'Ngồi bè tre tiến sát chân thác Bản Giốc và chiêm ngưỡng thảo nguyên núi Mắt Thần buổi sớm.',
   },
   {
     code: '09/64',
@@ -116,9 +209,19 @@ export const VIETNAM_64_REGIONS = [
     culturalRegion: 'dong-bac',
     coordinates: '22°08′N 105°50′E',
     mapPos: { x: 113.5, y: 65.1 },
-    signatureLandmark: 'Hồ Ba Bể tĩnh lặng giữa rừng nguyên sinh đá vôi Việt Bắc',
     soundType: 'mountain',
-    linkedSlug: null,
+    linkedSlugs: [],
+    landmarks: [
+      { name: 'Hồ Ba Bể', searchQuery: 'Ba Be Lake Bac Kan' },
+      { name: 'Động Puông & sông Năng', searchQuery: 'Ba Be National Park river' },
+      { name: 'Thác Đầu Đẳng & bản Pác Ngòi', searchQuery: 'Ba Be Lake boats Vietnam' },
+    ],
+    goldenMoment: {
+      time: '05:45 – 07:00',
+      description: 'Mặt hồ Ba Bể phẳng như gương đồng, sương bảng lảng quanh những vách núi đá vôi nguyên sinh.',
+    },
+    bestSeason: 'Tháng 2 – Tháng 5 & Tháng 9 – Tháng 11',
+    signatureExperience: 'Chèo thuyền độc mộc trên mặt hồ Ba Bể tĩnh lặng và nghe hát Then bên bếp lửa bản Pác Ngòi.',
   },
   {
     code: '10/64',
@@ -126,9 +229,19 @@ export const VIETNAM_64_REGIONS = [
     culturalRegion: 'dong-bac',
     coordinates: '21°51′N 106°45′E',
     mapPos: { x: 134, y: 72.3 },
-    signatureLandmark: 'Đỉnh Mẫu Sơn mù sương, thung lũng Bắc Sơn & Ải Chi Lăng',
     soundType: 'mountain',
-    linkedSlug: null,
+    linkedSlugs: [],
+    landmarks: [
+      { name: 'Thung lũng Bắc Sơn', searchQuery: 'Bac Son valley Lang Son' },
+      { name: 'Đỉnh Mẫu Sơn sương mù', searchQuery: 'Mau Son mountain Lang Son' },
+      { name: 'Động Tam Thanh & Thành nhà Mạc', searchQuery: 'Lang Son Vietnam landscape pagoda' },
+    ],
+    goldenMoment: {
+      time: '05:30 – 06:40',
+      description: 'Mây vờn trên những ngọn núi đá vôi hình bát úp bao quanh cánh đồng lúa Bắc Sơn.',
+    },
+    bestSeason: 'Tháng 7 & Tháng 11 (lúa chín Bắc Sơn)',
+    signatureExperience: 'Leo đỉnh Nà Lay ngắm toàn cảnh thung lũng Bắc Sơn rực sắc vàng và đón gió lạnh Mẫu Sơn.',
   },
   {
     code: '11/64',
@@ -136,9 +249,19 @@ export const VIETNAM_64_REGIONS = [
     culturalRegion: 'dong-bac',
     coordinates: '21°49′N 105°13′E',
     mapPos: { x: 99.6, y: 73.1 },
-    signatureLandmark: 'Lòng hồ sinh thái Na Hang – Lâm Bình & rừng cổ thụ Tân Trào',
     soundType: 'mountain',
-    linkedSlug: null,
+    linkedSlugs: [],
+    landmarks: [
+      { name: 'Lòng hồ sinh thái Na Hang – Lâm Bình', searchQuery: 'Na Hang lake Tuyen Quang' },
+      { name: 'Khu di tích lịch sử Tân Trào', searchQuery: 'Tan Trao Tuyen Quang' },
+      { name: 'Thác Khuổi Nhi & rừng nguyên sinh', searchQuery: 'Tuyen Quang Vietnam river mountain' },
+    ],
+    goldenMoment: {
+      time: '06:15 – 07:30',
+      description: 'Làn sương mỏng trôi trên mặt hồ Na Hang phản chiếu 99 ngọn núi đá vôi trùng điệp.',
+    },
+    bestSeason: 'Tháng 2 – Tháng 4 & Tháng 9 – Tháng 11',
+    signatureExperience: 'Xuôi thuyền trên lòng hồ Na Hang xanh ngọc và ghé thăm mái đình Hồng Thái cổ kính.',
   },
   {
     code: '12/64',
@@ -146,9 +269,19 @@ export const VIETNAM_64_REGIONS = [
     culturalRegion: 'dong-bac',
     coordinates: '21°35′N 105°50′E',
     mapPos: { x: 113.5, y: 79 },
-    signatureLandmark: 'Đồi chè Tân Cương sớm sương & hồ Núi Cốc trầm mặc',
     soundType: 'mountain',
-    linkedSlug: null,
+    linkedSlugs: [],
+    landmarks: [
+      { name: 'Đồi chè Tân Cương', searchQuery: 'Tan Cuong tea hills Thai Nguyen' },
+      { name: 'Hồ Núi Cốc', searchQuery: 'Nui Coc lake Thai Nguyen' },
+      { name: 'Bảo tàng Văn hóa các Dân tộc Việt Nam', searchQuery: 'Thai Nguyen tea plantation Vietnam' },
+    ],
+    goldenMoment: {
+      time: '06:00 – 07:20',
+      description: 'Sương sớm phủ mờ những triền chè Tân Cương xanh mướt tỏa hương cốm non trong gió nhẹ.',
+    },
+    bestSeason: 'Tháng 3 – Tháng 5 & Tháng 9 – Tháng 11',
+    signatureExperience: 'Tản bộ giữa đồi chè Tân Cương buổi sớm và thưởng ấm trà móc câu vừa sao tay.',
   },
   {
     code: '13/64',
@@ -156,9 +289,19 @@ export const VIETNAM_64_REGIONS = [
     culturalRegion: 'dong-bac',
     coordinates: '21°19′N 105°24′E',
     mapPos: { x: 103.2, y: 85.7 },
-    signatureLandmark: 'Đền Hùng trên núi Nghĩa Lĩnh & đồi chè Long Cốc mây phủ',
     soundType: 'mountain',
-    linkedSlug: null,
+    linkedSlugs: [],
+    landmarks: [
+      { name: 'Khu di tích Đền Hùng núi Nghĩa Lĩnh', searchQuery: 'Hung Temple Phu Tho' },
+      { name: 'Đồi chè Long Cốc', searchQuery: 'Long Coc tea hill Phu Tho' },
+      { name: 'Vườn quốc gia Xuân Sơn', searchQuery: 'Phu Tho Vietnam hills temple' },
+    ],
+    goldenMoment: {
+      time: '05:45 – 06:55',
+      description: 'Sương dày cuộn giữa hàng trăm bát úp xanh ngát của đồi chè Long Cốc lúc bình minh.',
+    },
+    bestSeason: 'Tháng 3 âm lịch (Giỗ Tổ) & Tháng 10 – Tháng 12',
+    signatureExperience: 'Bước lên bậc đá rêu phong núi Nghĩa Lĩnh và ngắm mây sớm ôm trọn đồi chè Long Cốc.',
   },
   {
     code: '14/64',
@@ -166,9 +309,19 @@ export const VIETNAM_64_REGIONS = [
     culturalRegion: 'dong-bac',
     coordinates: '20°54′36″N 107°11′02″E',
     mapPos: { x: 140, y: 90.9 },
-    signatureLandmark: 'Vịnh Hạ Long, Bái Tử Long thủy mặc & non thiêng Yên Tử',
     soundType: 'island',
-    linkedSlug: 'vinh-ha-long',
+    linkedSlugs: ['vinh-ha-long'],
+    landmarks: [
+      { name: 'Vịnh Hạ Long', searchQuery: 'Ha Long Bay limestone islands' },
+      { name: 'Non thiêng Yên Tử', searchQuery: 'Yen Tu mountain pagoda Quang Ninh' },
+      { name: 'Vịnh Bái Tử Long & Bình Liêu', searchQuery: 'Bai Tu Long Bay Quang Ninh' },
+    ],
+    goldenMoment: {
+      time: '17:15 – 18:10',
+      description: 'Hoàng hôn dát đồng trên mặt vịnh lặng gió, bóng đảo đá vôi xếp lớp như tranh thủy mặc.',
+    },
+    bestSeason: 'Tháng 10 – Tháng 4 năm sau',
+    signatureExperience: 'Ngủ đêm trên vịnh đá vôi giữa tĩnh lặng sóng nước và hành hương lên chùa Đồng Yên Tử.',
   },
   {
     code: '15/64',
@@ -176,9 +329,19 @@ export const VIETNAM_64_REGIONS = [
     culturalRegion: 'dong-bac',
     coordinates: '21°16′N 106°11′E',
     mapPos: { x: 122.3, y: 86.2 },
-    signatureLandmark: 'Chùa Vĩnh Nghiêm mộc bản cổ & Tây Yên Tử sườn Tây',
     soundType: 'heritage',
-    linkedSlug: null,
+    linkedSlugs: [],
+    landmarks: [
+      { name: 'Chùa Vĩnh Nghiêm mộc bản cổ', searchQuery: 'Vinh Nghiem pagoda Bac Giang' },
+      { name: 'Chùa Bổ Đà tường đất cổ', searchQuery: 'Bo Da pagoda Bac Giang' },
+      { name: 'Tây Yên Tử & cao nguyên Đồng Cao', searchQuery: 'Bac Giang pagoda temple Vietnam' },
+    ],
+    goldenMoment: {
+      time: '16:15 – 17:20',
+      description: 'Nắng xiên qua tường trình đất rêu phong chùa Bổ Đà và vườn tháp cổ tĩnh lặng.',
+    },
+    bestSeason: 'Tháng 1 – Tháng 4 & Tháng 9 – Tháng 11',
+    signatureExperience: 'Chiêm bái kho mộc bản kinh Phật chùa Vĩnh Nghiêm và dạo quanh vườn tháp cổ chùa Bổ Đà.',
   },
 
   // ── 3. ĐỒNG BẰNG SÔNG HỒNG (16–25) ──
@@ -188,9 +351,19 @@ export const VIETNAM_64_REGIONS = [
     culturalRegion: 'dbsh',
     coordinates: '21°02′N 105°51′E',
     mapPos: { x: 113.5, y: 93.1 },
-    signatureLandmark: 'Hoàng thành Thăng Long, Văn Miếu & phố cổ 36 phường thu vàng',
     soundType: 'heritage',
-    linkedSlug: null,
+    linkedSlugs: [],
+    landmarks: [
+      { name: 'Hồ Hoàn Kiếm & Tháp Rùa', searchQuery: 'Hoan Kiem Lake Turtle Tower Hanoi' },
+      { name: 'Văn Miếu – Quốc Tử Giám', searchQuery: 'Temple of Literature Hanoi' },
+      { name: 'Chùa Một Cột & Hoàng thành Thăng Long', searchQuery: 'One Pillar Pagoda Hanoi' },
+    ],
+    goldenMoment: {
+      time: '17:00 – 18:00',
+      description: 'Ánh chiều thu vàng sẫm đổ trên mặt Hồ Tây và sắc đèn cổ tỏa quanh Tháp Rùa.',
+    },
+    bestSeason: 'Tháng 9 – Tháng 11 (Thu Hà Nội) & Tháng 2 – Tháng 4',
+    signatureExperience: 'Dạo phố cổ 36 phường lúc chạng vạng và thưởng trà sen trong không gian trầm mặc Văn Miếu.',
   },
   {
     code: '17/64',
@@ -198,9 +371,19 @@ export const VIETNAM_64_REGIONS = [
     culturalRegion: 'dbsh',
     coordinates: '21°18′N 105°36′E',
     mapPos: { x: 108.8, y: 86.2 },
-    signatureLandmark: 'Thị trấn sương mù Tam Đảo & Thiền viện Trúc Lâm Tây Thiên',
     soundType: 'mountain',
-    linkedSlug: null,
+    linkedSlugs: [],
+    landmarks: [
+      { name: 'Thị trấn sương mù Tam Đảo', searchQuery: 'Tam Dao Vinh Phuc mountain' },
+      { name: 'Thiền viện Trúc Lâm Tây Thiên', searchQuery: 'Tay Thien Vinh Phuc temple' },
+      { name: 'Tháp Bình Sơn đất nung cổ', searchQuery: 'Binh Son tower Vinh Phuc' },
+    ],
+    goldenMoment: {
+      time: '16:40 – 17:45',
+      description: 'Mây chiều tràn qua nhà thờ đá Tam Đảo phủ lớp sương bạc mờ ảo lên sườn núi.',
+    },
+    bestSeason: 'Quanh năm (đẹp nhất Tháng 3 – Tháng 5 & Tháng 9 – Tháng 11)',
+    signatureExperience: 'Lắng nghe tiếng chuông thiền viện Tây Thiên giữa rừng trúc và ngắm sương rơi trên Tam Đảo.',
   },
   {
     code: '18/64',
@@ -208,9 +391,19 @@ export const VIETNAM_64_REGIONS = [
     culturalRegion: 'dbsh',
     coordinates: '21°11′N 106°04′E',
     mapPos: { x: 118, y: 89.7 },
-    signatureLandmark: 'Chùa Dâu, chùa Bút Tháp cổ tự & làn điệu Quan họ Kinh Bắc',
     soundType: 'heritage',
-    linkedSlug: null,
+    linkedSlugs: [],
+    landmarks: [
+      { name: 'Chùa Bút Tháp', searchQuery: 'But Thap pagoda Bac Ninh' },
+      { name: 'Chùa Dâu cổ tự', searchQuery: 'Dau pagoda Bac Ninh' },
+      { name: 'Đền Đô & làng tranh Đông Hồ', searchQuery: 'Do Temple Bac Ninh' },
+    ],
+    goldenMoment: {
+      time: '15:45 – 17:00',
+      description: 'Ánh nắng chiều nhuộm ấm ngọn tháp đá Báo Nghiêm và mái ngói mũi hài chùa Bút Tháp.',
+    },
+    bestSeason: 'Tháng 1 – Tháng 4 (mùa hội Lim) & Tháng 9 – Tháng 11',
+    signatureExperience: 'Ngắm tượng Quan Âm nghìn mắt nghìn tay chùa Bút Tháp và nghe canh hát Quan họ Kinh Bắc.',
   },
   {
     code: '19/64',
@@ -218,9 +411,19 @@ export const VIETNAM_64_REGIONS = [
     culturalRegion: 'dbsh',
     coordinates: '20°56′N 106°19′E',
     mapPos: { x: 124.3, y: 95.4 },
-    signatureLandmark: 'Khu di tích Côn Sơn – Kiếp Bạc giữa rừng thông cổ thụ',
     soundType: 'heritage',
-    linkedSlug: null,
+    linkedSlugs: [],
+    landmarks: [
+      { name: 'Khu di tích Côn Sơn', searchQuery: 'Con Son pagoda Hai Duong' },
+      { name: 'Đền Kiếp Bạc', searchQuery: 'Kiep Bac temple Hai Duong' },
+      { name: 'Văn Miếu Mao Điền & Đảo Cò Chi Lăng Nam', searchQuery: 'Hai Duong temple pagoda Vietnam' },
+    ],
+    goldenMoment: {
+      time: '06:30 – 08:00',
+      description: 'Hương thông Côn Sơn hòa cùng làn khói trầm sớm trên lối đá dẫn lên Bàn Cờ Tiên.',
+    },
+    bestSeason: 'Tháng 2 – Tháng 4 & Tháng 8 – Tháng 10',
+    signatureExperience: 'Tản bộ dưới rừng thông cổ thụ Côn Sơn và lắng nghe tiếng suối chảy qua nền cũ Nguyễn Trãi.',
   },
   {
     code: '20/64',
@@ -228,9 +431,19 @@ export const VIETNAM_64_REGIONS = [
     culturalRegion: 'dbsh',
     coordinates: '20°39′N 106°03′E',
     mapPos: { x: 118.8, y: 102.1 },
-    signatureLandmark: 'Quần thể Phố Hiến xưa, chùa Chuông & làng hương Cao Thôn',
     soundType: 'heritage',
-    linkedSlug: null,
+    linkedSlugs: [],
+    landmarks: [
+      { name: 'Chùa Chuông Phố Hiến', searchQuery: 'Chuong pagoda Hung Yen' },
+      { name: 'Văn Miếu Xích Đằng', searchQuery: 'Xich Dang Temple of Literature Hung Yen' },
+      { name: 'Đền Mẫu & Hồ Bán Nguyệt Phố Hiến', searchQuery: 'Pho Hien Hung Yen temple' },
+    ],
+    goldenMoment: {
+      time: '16:15 – 17:30',
+      description: 'Bóng đa cổ thụ Đền Mẫu soi xuống Hồ Bán Nguyệt trong ánh chiều trầm mặc Phố Hiến.',
+    },
+    bestSeason: 'Tháng 3 – Tháng 4 & Tháng 7 – Tháng 8 (mùa nhãn lồng)',
+    signatureExperience: 'Khám phá quần thể thương cảng Phố Hiến xưa và dạo qua làng hương xạ Cao Thôn.',
   },
   {
     code: '21/64',
@@ -238,9 +451,19 @@ export const VIETNAM_64_REGIONS = [
     culturalRegion: 'dbsh',
     coordinates: '20°32′N 105°55′E',
     mapPos: { x: 114.8, y: 106 },
-    signatureLandmark: 'Quần thể Tam Chúc soi bóng hồ lục nhạc & làng trống Đọi Tam',
     soundType: 'heritage',
-    linkedSlug: null,
+    linkedSlugs: [],
+    landmarks: [
+      { name: 'Quần thể chùa Tam Chúc', searchQuery: 'Tam Chuc pagoda Ha Nam' },
+      { name: 'Chùa Địa Tạng Phi Lai Tự', searchQuery: 'Dia Tang Phi Lai pagoda Ha Nam' },
+      { name: 'Kẽm Trống & Đền Trần Thương', searchQuery: 'Tam Chuc lake Ha Nam' },
+    ],
+    goldenMoment: {
+      time: '17:00 – 18:10',
+      description: 'Ánh đèn vàng tỏa sáng từ điện Tam Thế soi xuống mặt hồ Lục Nhạc mênh mông.',
+    },
+    bestSeason: 'Tháng 1 – Tháng 4 & Tháng 9 – Tháng 11',
+    signatureExperience: 'Ngồi thuyền qua lòng hồ Tam Chúc và tìm sự tĩnh tại giữa sân sỏi trắng Địa Tạng Phi Lai Tự.',
   },
   {
     code: '22/64',
@@ -248,9 +471,19 @@ export const VIETNAM_64_REGIONS = [
     culturalRegion: 'dbsh',
     coordinates: '20°25′N 106°10′E',
     mapPos: { x: 120.1, y: 108.5 },
-    signatureLandmark: 'Đền Trần, chùa Phổ Minh & nhà thờ đổ ven biển Hải Lý',
     soundType: 'heritage',
-    linkedSlug: null,
+    linkedSlugs: [],
+    landmarks: [
+      { name: 'Tháp Phổ Minh & Đền Trần', searchQuery: 'Pho Minh pagoda Nam Dinh' },
+      { name: 'Nhà thờ đổ Hải Lý', searchQuery: 'Hai Ly ruined church Nam Dinh' },
+      { name: 'Vương cung thánh đường Phú Nhai', searchQuery: 'Phu Nhai basilica Nam Dinh' },
+    ],
+    goldenMoment: {
+      time: '05:20 – 06:20',
+      description: 'Bình minh rực hồng sau khung vòm Nhà thờ đổ Hải Lý giữa làn sóng sớm bãi biển Xương Điền.',
+    },
+    bestSeason: 'Tháng 1 – Tháng 4 & Tháng 9 – Tháng 11',
+    signatureExperience: 'Chiêm ngưỡng tháp gạch Phổ Minh thời Trần và đón bình minh bên Nhà thờ đổ Hải Lý.',
   },
   {
     code: '23/64',
@@ -258,9 +491,19 @@ export const VIETNAM_64_REGIONS = [
     culturalRegion: 'dbsh',
     coordinates: '20°27′N 106°20′E',
     mapPos: { x: 125.6, y: 107.4 },
-    signatureLandmark: 'Chùa Keo kiến trúc gỗ thế kỷ XVII & biển vô cực Quang Lang',
     soundType: 'heritage',
-    linkedSlug: null,
+    linkedSlugs: [],
+    landmarks: [
+      { name: 'Chùa Keo Thái Bình', searchQuery: 'Keo pagoda Thai Binh' },
+      { name: 'Gác chuông gỗ Chùa Keo', searchQuery: 'Keo Pagoda bell tower Vietnam' },
+      { name: 'Biển Cồn Vành & Đồng Châu', searchQuery: 'Thai Binh Vietnam pagoda landscape' },
+    ],
+    goldenMoment: {
+      time: '05:15 – 06:20',
+      description: 'Mặt biển cạn Quang Lang phản chiếu bầu trời rạng đông và nắng sớm chiếu lên gác chuông Chùa Keo.',
+    },
+    bestSeason: 'Tháng 3 – Tháng 5 & Tháng 9 – Tháng 10 (lễ hội Chùa Keo)',
+    signatureExperience: 'Chiêm ngưỡng kiệt tác mộc Chùa Keo thế kỷ XVII không dùng đinh sắt và săn bình minh biển vô cực.',
   },
   {
     code: '24/64',
@@ -268,9 +511,19 @@ export const VIETNAM_64_REGIONS = [
     culturalRegion: 'dbsh',
     coordinates: '20°51′N 106°41′E',
     mapPos: { x: 132.5, y: 97.5 },
-    signatureLandmark: 'Quần đảo Cát Bà, vịnh Lan Hạ & đảo đèn biển Long Châu',
     soundType: 'island',
-    linkedSlug: null,
+    linkedSlugs: [],
+    landmarks: [
+      { name: 'Quần đảo Cát Bà', searchQuery: 'Cat Ba Island Hai Phong' },
+      { name: 'Vịnh Lan Hạ', searchQuery: 'Lan Ha Bay Cat Ba' },
+      { name: 'Nhà hát lớn Hải Phòng & Đồ Sơn', searchQuery: 'Hai Phong Opera House Vietnam' },
+    ],
+    goldenMoment: {
+      time: '17:05 – 18:00',
+      description: 'Hoàng hôn buông trên vịnh Lan Hạ, những đảo đá vôi Cát Bà chìm dần trong ánh tím sẫm.',
+    },
+    bestSeason: 'Tháng 4 – Tháng 6 & Tháng 9 – Tháng 11',
+    signatureExperience: 'Chèo kayak lách qua các hang đá vôi vịnh Lan Hạ và ngắm đèn cảng Hải Phòng về đêm.',
   },
   {
     code: '25/64',
@@ -278,9 +531,19 @@ export const VIETNAM_64_REGIONS = [
     culturalRegion: 'dbsh',
     coordinates: '20°15′N 105°58′E',
     mapPos: { x: 116.4, y: 112.7 },
-    signatureLandmark: 'Quần thể danh thắng Tràng An, Tam Cốc & Cố đô Hoa Lư',
     soundType: 'heritage',
-    linkedSlug: null,
+    linkedSlugs: [],
+    landmarks: [
+      { name: 'Quần thể danh thắng Tràng An', searchQuery: 'Trang An Ninh Binh' },
+      { name: 'Tam Cốc – Bích Động', searchQuery: 'Tam Coc Ninh Binh river' },
+      { name: 'Hang Múa & Cố đô Hoa Lư', searchQuery: 'Hang Mua Ninh Binh viewpoint' },
+    ],
+    goldenMoment: {
+      time: '16:45 – 17:55',
+      description: 'Ánh chiều rọi dọc dòng Ngô Đồng uốn lượn giữa những đỉnh núi đá vôi nhìn từ đỉnh Ngọa Long.',
+    },
+    bestSeason: 'Tháng 5 – Tháng 6 (lúa chín Tam Cốc) & Tháng 2 – Tháng 4',
+    signatureExperience: 'Ngồi đò tay xuyên qua hang động thủy mặc Tràng An và ngắm hoàng hôn từ đỉnh Hang Múa.',
   },
 
   // ── 4. MIỀN TRUNG (26–39) ──
@@ -290,9 +553,19 @@ export const VIETNAM_64_REGIONS = [
     culturalRegion: 'mien-trung',
     coordinates: '19°48′N 105°46′E',
     mapPos: { x: 112, y: 124 },
-    signatureLandmark: 'Thành nhà Hồ đá khối 600 năm & khu bảo tồn thiên nhiên Pù Luông',
     soundType: 'heritage',
-    linkedSlug: null,
+    linkedSlugs: [],
+    landmarks: [
+      { name: 'Thành nhà Hồ', searchQuery: 'Citadel of the Ho Dynasty Thanh Hoa' },
+      { name: 'Khu bảo tồn thiên nhiên Pù Luông', searchQuery: 'Pu Luong Thanh Hoa rice terraces' },
+      { name: 'Khu di tích Lam Kinh', searchQuery: 'Lam Kinh Thanh Hoa' },
+    ],
+    goldenMoment: {
+      time: '06:00 – 07:15',
+      description: 'Sương núi còn ôm ấp thung lũng Pù Luông và nắng sớm sưởi ấm cổng đá khối Thành nhà Hồ.',
+    },
+    bestSeason: 'Tháng 5 – Tháng 6 & Tháng 9 – Tháng 10',
+    signatureExperience: 'Chạm vào tường đá nguyên khối 600 năm Thành nhà Hồ và ngắm ruộng bậc thang Pù Luông.',
   },
   {
     code: '27/64',
@@ -300,9 +573,19 @@ export const VIETNAM_64_REGIONS = [
     culturalRegion: 'mien-trung',
     coordinates: '18°40′N 105°41′E',
     mapPos: { x: 109, y: 153.1 },
-    signatureLandmark: 'Làng Sen Kim Liên, đảo chè Thanh Chương & rừng nguyên sinh Pù Mát',
     soundType: 'heritage',
-    linkedSlug: null,
+    linkedSlugs: [],
+    landmarks: [
+      { name: 'Làng Sen Kim Liên', searchQuery: 'Kim Lien Nam Dan Nghe An' },
+      { name: 'Đảo chè Thanh Chương', searchQuery: 'Thanh Chuong tea island Nghe An' },
+      { name: 'Biển Cửa Lò & Vườn quốc gia Pù Mát', searchQuery: 'Pu Mat Nghe An waterfall river' },
+    ],
+    goldenMoment: {
+      time: '06:00 – 07:30',
+      description: 'Hương sen nở sớm tại Kim Liên và làn sương mỏng phủ mặt nước xanh quanh ốc đảo chè Thanh Chương.',
+    },
+    bestSeason: 'Tháng 3 – Tháng 5 & Tháng 9 – Tháng 11',
+    signatureExperience: 'Xuôi thuyền giữa những đảo chè xanh mướt Thanh Chương và về thăm mái nhà tranh Làng Sen.',
   },
   {
     code: '28/64',
@@ -310,9 +593,19 @@ export const VIETNAM_64_REGIONS = [
     culturalRegion: 'mien-trung',
     coordinates: '18°21′N 105°54′E',
     mapPos: { x: 114.8, y: 160.8 },
-    signatureLandmark: 'Núi Hồng Lĩnh 99 ngọn, chùa Hương Tích & biển Thiên Cầm',
     soundType: 'heritage',
-    linkedSlug: null,
+    linkedSlugs: [],
+    landmarks: [
+      { name: 'Chùa Hương Tích núi Hồng Lĩnh', searchQuery: 'Huong Tich pagoda Ha Tinh' },
+      { name: 'Biển Thiên Cầm', searchQuery: 'Thien Cam beach Ha Tinh' },
+      { name: 'Hồ Kẻ Gỗ & Khu lưu niệm Nguyễn Du', searchQuery: 'Ha Tinh Vietnam mountain beach' },
+    ],
+    goldenMoment: {
+      time: '05:30 – 06:30',
+      description: 'Bình minh rạng trên vịnh biển hình cánh cung Thiên Cầm và mây vờn 99 đỉnh Hồng Lĩnh.',
+    },
+    bestSeason: 'Tháng 4 – Tháng 8',
+    signatureExperience: 'Lắng nghe sóng dội vách đá biển Thiên Cầm và hành hương lên chùa Hương Tích trên đỉnh Hồng Lĩnh.',
   },
   {
     code: '29/64',
@@ -320,9 +613,19 @@ export const VIETNAM_64_REGIONS = [
     culturalRegion: 'mien-trung',
     coordinates: '17°28′N 106°37′E',
     mapPos: { x: 128.9, y: 184.1 },
-    signatureLandmark: 'Vương quốc hang động Phong Nha – Kẻ Bàng & hang Sơn Đoòng kỳ vĩ',
     soundType: 'mountain',
-    linkedSlug: null,
+    linkedSlugs: [],
+    landmarks: [
+      { name: 'Vườn quốc gia Phong Nha – Kẻ Bàng', searchQuery: 'Phong Nha Ke Bang cave Quang Binh' },
+      { name: 'Hang Sơn Đoòng & Động Thiên Đường', searchQuery: 'Son Doong Cave Paradise Cave Quang Binh' },
+      { name: 'Sông Son & Bãi Đá Nhảy', searchQuery: 'Son River Phong Nha Quang Binh' },
+    ],
+    goldenMoment: {
+      time: '11:00 – 13:30',
+      description: 'Luồng sáng thiên nhiên xuyên qua hố sụt hang động kỳ vĩ chiếu thẳng xuống khu rừng ngầm.',
+    },
+    bestSeason: 'Tháng 3 – Tháng 8',
+    signatureExperience: 'Xuôi thuyền trên dòng sông Son xanh biếc tiến sâu vào vương quốc hang động Phong Nha.',
   },
   {
     code: '30/64',
@@ -330,19 +633,39 @@ export const VIETNAM_64_REGIONS = [
     culturalRegion: 'mien-trung',
     coordinates: '16°49′N 107°06′E',
     mapPos: { x: 141.9, y: 199.3 },
-    signatureLandmark: 'Thành cổ Quảng Trị, cầu Hiền Lương – sông Bến Hải & đảo Cồn Cỏ',
     soundType: 'heritage',
-    linkedSlug: null,
+    linkedSlugs: [],
+    landmarks: [
+      { name: 'Cầu Hiền Lương – Sông Bến Hải', searchQuery: 'Hien Luong bridge Ben Hai river Quang Tri' },
+      { name: 'Thành cổ Quảng Trị', searchQuery: 'Quang Tri Citadel' },
+      { name: 'Địa đạo Vịnh Mốc & Cửa Tùng', searchQuery: 'Vinh Moc tunnels Quang Tri' },
+    ],
+    goldenMoment: {
+      time: '17:15 – 18:15',
+      description: 'Hoàng hôn trầm mặc buông trên sông Thạch Hãn và ánh chiều nhuộm đỏ cầu Hiền Lương.',
+    },
+    bestSeason: 'Tháng 3 – Tháng 8',
+    signatureExperience: 'Thả hoa đăng tưởng niệm trên dòng Thạch Hãn và bước chậm qua cầu Hiền Lương lịch sử.',
   },
   {
     code: '31/64',
-    name: 'Thừa Thiên Huế',
+    name: 'Thành phố Huế',
     culturalRegion: 'mien-trung',
     coordinates: '16°28′10″N 107°34′40″E',
     mapPos: { x: 152.3, y: 208.4 },
-    signatureLandmark: 'Quần thể di tích Cố đô Huế, sông Hương & đầm phá Tam Giang',
     soundType: 'heritage',
-    linkedSlug: 'co-do-hue',
+    linkedSlugs: ['co-do-hue'],
+    landmarks: [
+      { name: 'Đại Nội – Ngọ Môn Kinh thành Huế', searchQuery: 'Imperial City Hue Ngo Mon Gate' },
+      { name: 'Chùa Thiên Mụ bên sông Hương', searchQuery: 'Thien Mu Pagoda Perfume River Hue' },
+      { name: 'Lăng Tự Đức & Lăng Khải Định', searchQuery: 'Tomb of Tu Duc Khai Dinh Hue' },
+    ],
+    goldenMoment: {
+      time: '17:10 – 18:05',
+      description: 'Nắng tà nhuộm tím mặt sông Hương trước tháp Phước Duyên và tường gạch cổ Đại Nội.',
+    },
+    bestSeason: 'Tháng 1 – Tháng 4 & Tháng 9 – Tháng 11',
+    signatureExperience: 'Lắng nghe tiếng chuông chùa Thiên Mụ ngân trên sông Hương và dạo quanh lăng tẩm cổ giữa rừng thông.',
   },
   {
     code: '32/64',
@@ -350,9 +673,19 @@ export const VIETNAM_64_REGIONS = [
     culturalRegion: 'mien-trung',
     coordinates: '16°04′N 108°13′E',
     mapPos: { x: 165.7, y: 218.8 },
-    signatureLandmark: 'Bán đảo Sơn Trà, Ngũ Hành Sơn & cung đèo Hải Vân mây trắng',
     soundType: 'island',
-    linkedSlug: null,
+    linkedSlugs: [],
+    landmarks: [
+      { name: 'Ngũ Hành Sơn', searchQuery: 'Marble Mountains Da Nang' },
+      { name: 'Đèo Hải Vân & Bán đảo Sơn Trà', searchQuery: 'Hai Van Pass Son Tra Da Nang' },
+      { name: 'Cầu Vàng Bà Nà & Sông Hàn', searchQuery: 'Golden Bridge Ba Na Hills Da Nang' },
+    ],
+    goldenMoment: {
+      time: '17:20 – 18:15',
+      description: 'Ánh chiều rực rỡ trên đỉnh Hải Vân Quan và sắc đèn bắt đầu soi bóng xuống dòng sông Hàn.',
+    },
+    bestSeason: 'Tháng 2 – Tháng 8',
+    signatureExperience: 'Chạy xe qua cung đèo Hải Vân mây trắng và ngắm hoàng hôn từ đỉnh Bàn Cờ bán đảo Sơn Trà.',
   },
   {
     code: '33/64',
@@ -360,9 +693,19 @@ export const VIETNAM_64_REGIONS = [
     culturalRegion: 'mien-trung',
     coordinates: '15°52′48″N 108°19′41″E',
     mapPos: { x: 168.5, y: 223.7 },
-    signatureLandmark: 'Phố cổ Hội An, Thánh địa Mỹ Sơn & đảo Cù Lao Chàm',
     soundType: 'heritage',
-    linkedSlug: 'pho-co-hoi-an',
+    linkedSlugs: ['pho-co-hoi-an'],
+    landmarks: [
+      { name: 'Phố cổ Hội An & Chùa Cầu', searchQuery: 'Hoi An Ancient Town Japanese Bridge lanterns' },
+      { name: 'Thánh địa Mỹ Sơn', searchQuery: 'My Son Sanctuary Quang Nam' },
+      { name: 'Cù Lao Chàm & Sông Thu Bồn', searchQuery: 'Hoi An Thu Bon river evening' },
+    ],
+    goldenMoment: {
+      time: '17:45 – 18:40',
+      description: 'Giờ xanh phố Hội: tường vôi vàng trầm xuống và hàng nghìn đèn lồng soi bóng sông Hoài.',
+    },
+    bestSeason: 'Tháng 2 – Tháng 7',
+    signatureExperience: 'Bước qua Chùa Cầu lúc phố lên đèn và đón sương sớm giữa tháp gạch đỏ Thánh địa Mỹ Sơn.',
   },
   {
     code: '34/64',
@@ -370,9 +713,19 @@ export const VIETNAM_64_REGIONS = [
     culturalRegion: 'mien-trung',
     coordinates: '15°07′N 108°48′E',
     mapPos: { x: 180, y: 242.2 },
-    signatureLandmark: 'Đảo núi lửa Lý Sơn, cổng Tò Vò & ký ức hải đội Hoàng Sa',
     soundType: 'island',
-    linkedSlug: null,
+    linkedSlugs: [],
+    landmarks: [
+      { name: 'Đảo Lý Sơn & Cổng Tò Vò', searchQuery: 'Ly Son Island Quang Ngai' },
+      { name: 'Đỉnh Thới Lới & Chùa Hang Lý Sơn', searchQuery: 'Ly Son crater sea Quang Ngai' },
+      { name: 'Núi Thiên Ấn & Sông Trà Khúc', searchQuery: 'Quang Ngai beach island Vietnam' },
+    ],
+    goldenMoment: {
+      time: '17:15 – 18:05',
+      description: 'Mặt trời lặn trọn qua vòm đá dung nham Cổng Tò Vò giữa sóng biển xanh thẫm đảo Lý Sơn.',
+    },
+    bestSeason: 'Tháng 4 – Tháng 8',
+    signatureExperience: 'Ngắm hoàng hôn qua Cổng Tò Vò và tưởng niệm lễ Khao lề thế lính Hoàng Sa trên đảo Lý Sơn.',
   },
   {
     code: '35/64',
@@ -380,9 +733,19 @@ export const VIETNAM_64_REGIONS = [
     culturalRegion: 'mien-trung',
     coordinates: '13°46′N 109°13′E',
     mapPos: { x: 187.7, y: 276.6 },
-    signatureLandmark: 'Tháp Bánh Ít Chăm Pa cổ, Eo Gió – Kỳ Co & đất võ Tây Sơn',
     soundType: 'island',
-    linkedSlug: null,
+    linkedSlugs: [],
+    landmarks: [
+      { name: 'Tháp Bánh Ít & Tháp Đôi Chăm Pa', searchQuery: 'Banh It Cham Towers Binh Dinh' },
+      { name: 'Eo Gió – Kỳ Co Quy Nhơn', searchQuery: 'Eo Gio Ky Co Quy Nhon' },
+      { name: 'Ghềnh Ráng Tiên Sa Quy Nhơn', searchQuery: 'Quy Nhon coast beach Binh Dinh' },
+    ],
+    goldenMoment: {
+      time: '05:15 – 06:15',
+      description: 'Ánh bình minh nhuộm đỏ mặt biển Eo Gió và làm nổi bật sắc gạch nung nghìn năm Tháp Bánh Ít.',
+    },
+    bestSeason: 'Tháng 2 – Tháng 8',
+    signatureExperience: 'Đón gió biển trên cung đường đá Eo Gió và chiêm bái quần thể tháp Chăm cổ đất võ Tây Sơn.',
   },
   {
     code: '36/64',
@@ -390,9 +753,19 @@ export const VIETNAM_64_REGIONS = [
     culturalRegion: 'mien-trung',
     coordinates: '13°06′N 109°18′E',
     mapPos: { x: 190.8, y: 293.1 },
-    signatureLandmark: 'Ghềnh Đá Đĩa bazan lục giác & Mũi Điện đón bình minh đầu tiên',
     soundType: 'island',
-    linkedSlug: null,
+    linkedSlugs: [],
+    landmarks: [
+      { name: 'Gành Đá Đĩa bazan lục giác', searchQuery: 'Ganh Da Dia Phu Yen' },
+      { name: 'Hải đăng Mũi Điện (biểu tượng đón ánh bình minh)', searchQuery: 'Mui Dien lighthouse Phu Yen' },
+      { name: 'Tháp Nhạn Tuy Hòa & Đầm Ô Loan', searchQuery: 'Nhan Tower Tuy Hoa Phu Yen' },
+    ],
+    goldenMoment: {
+      time: '05:10 – 06:05',
+      description: 'Tia nắng sớm bừng lên tại Hải đăng Mũi Điện — biểu tượng đón ánh bình minh xứ Nẫu.',
+    },
+    bestSeason: 'Tháng 1 – Tháng 8',
+    signatureExperience: 'Đứng dưới Hải đăng Mũi Điện đón nắng mai và bước trên những cột đá bazan lục giác Gành Đá Đĩa.',
   },
   {
     code: '37/64',
@@ -400,9 +773,19 @@ export const VIETNAM_64_REGIONS = [
     culturalRegion: 'mien-trung',
     coordinates: '12°15′N 109°11′E',
     mapPos: { x: 188.4, y: 314.5 },
-    signatureLandmark: 'Tháp Bà Ponagar gạch nung cổ, vịnh Nha Trang & vịnh Vân Phong',
     soundType: 'island',
-    linkedSlug: null,
+    linkedSlugs: [],
+    landmarks: [
+      { name: 'Tháp Bà Ponagar Nha Trang', searchQuery: 'Po Nagar Cham Towers Nha Trang' },
+      { name: 'Vịnh Nha Trang & Hòn Chồng', searchQuery: 'Nha Trang Bay Khanh Hoa' },
+      { name: 'Mũi Đôi – Vịnh Vân Phong (Cực Đông đất liền)', searchQuery: 'Van Phong Bay Mui Doi Khanh Hoa' },
+    ],
+    goldenMoment: {
+      time: '05:05 – 06:00',
+      description: 'Ánh bình minh đầu tiên trên đất liền Việt Nam chạm tới ghềnh đá Mũi Đôi (Bán đảo Hòn Gốm).',
+    },
+    bestSeason: 'Tháng 2 – Tháng 8',
+    signatureExperience: 'Chinh phục điểm cực Đông đất liền Mũi Đôi và ngắm nắng chiều rọi trên gạch cổ Tháp Bà Ponagar.',
   },
   {
     code: '38/64',
@@ -410,9 +793,19 @@ export const VIETNAM_64_REGIONS = [
     culturalRegion: 'mien-trung',
     coordinates: '11°34′N 108°59′E',
     mapPos: { x: 183.3, y: 331.3 },
-    signatureLandmark: 'Tháp Po Klong Garai, vịnh Vĩnh Hy & làng gốm Bàu Trúc cổ nhất Đông Nam Á',
     soundType: 'heritage',
-    linkedSlug: null,
+    linkedSlugs: [],
+    landmarks: [
+      { name: 'Tháp Po Klong Garai', searchQuery: 'Po Klong Garai Cham Tower Ninh Thuan' },
+      { name: 'Vịnh Vĩnh Hy & Hang Rái', searchQuery: 'Vinh Hy Bay Ninh Thuan' },
+      { name: 'Đồi cát Nam Cương & Làng gốm Bàu Trúc', searchQuery: 'Ninh Thuan Vietnam Cham coast' },
+    ],
+    goldenMoment: {
+      time: '16:45 – 17:45',
+      description: 'Nắng gió miền khô rọi sắc đồng đỏ lên cụm tháp Po Klong Garai trên đồi Trầu.',
+    },
+    bestSeason: 'Tháng 2 – Tháng 8',
+    signatureExperience: 'Xem nghệ nhân Chăm xoay tay nặn gốm Bàu Trúc và ngắm sóng trắng trên thềm san hô Hang Rái.',
   },
   {
     code: '39/64',
@@ -420,9 +813,19 @@ export const VIETNAM_64_REGIONS = [
     culturalRegion: 'mien-trung',
     coordinates: '10°56′N 108°06′E',
     mapPos: { x: 163.9, y: 347.1 },
-    signatureLandmark: 'Đồi cát Bàu Trắng, hải đăng Kê Gà cổ & đảo Phú Quý nguyên sơ',
     soundType: 'island',
-    linkedSlug: null,
+    linkedSlugs: [],
+    landmarks: [
+      { name: 'Đồi cát Mũi Né – Bàu Trắng', searchQuery: 'Mui Ne sand dunes Binh Thuan' },
+      { name: 'Hải đăng Kê Gà cổ kính', searchQuery: 'Ke Ga lighthouse Binh Thuan' },
+      { name: 'Tháp Chăm Po Sah Inư & Đảo Phú Quý', searchQuery: 'Po Sah Inu tower Phan Thiet' },
+    ],
+    goldenMoment: {
+      time: '05:25 – 06:30',
+      description: 'Bóng cát kéo dài trên triền đồi Bàu Trắng và nắng mai rọi ngọn hải đăng đá hoa cương Kê Gà.',
+    },
+    bestSeason: 'Tháng 11 – Tháng 4 năm sau',
+    signatureExperience: 'Đi chân trần đón bình minh trên đồi cát Bàu Trắng và ngắm thủy triều rút lộ lối ra Hải đăng Kê Gà.',
   },
 
   // ── 5. TÂY NGUYÊN (40–44) ──
@@ -432,9 +835,19 @@ export const VIETNAM_64_REGIONS = [
     culturalRegion: 'tay-nguyen',
     coordinates: '14°21′N 108°00′E',
     mapPos: { x: 162.1, y: 261.5 },
-    signatureLandmark: 'Rừng thông Măng Đen sương phủ, nhà thờ Gỗ & mái nhà Rông Ba Na',
     soundType: 'mountain',
-    linkedSlug: null,
+    linkedSlugs: [],
+    landmarks: [
+      { name: 'Nhà thờ Gỗ Kon Tum', searchQuery: 'Kon Tum Wooden Church' },
+      { name: 'Nhà Rông Kon Klor & Cầu treo sông Đăk Bla', searchQuery: 'Kon Klor communal house Kon Tum' },
+      { name: 'Rừng thông Măng Đen', searchQuery: 'Mang Den Kon Tum forest' },
+    ],
+    goldenMoment: {
+      time: '16:30 – 17:35',
+      description: 'Ánh chiều ấm rọi qua kiến trúc gỗ cà chít trăm tuổi Nhà thờ Gỗ và dòng Đăk Bla chảy ngược.',
+    },
+    bestSeason: 'Tháng 11 – Tháng 3 (mùa khô & hoa anh đào Măng Đen)',
+    signatureExperience: 'Dạo dưới tán thông sương mù Măng Đen và ngắm mái nhà Rông Ba Na vươn cao bên dòng Đăk Bla.',
   },
   {
     code: '41/64',
@@ -442,9 +855,19 @@ export const VIETNAM_64_REGIONS = [
     culturalRegion: 'tay-nguyen',
     coordinates: '13°59′N 108°00′E',
     mapPos: { x: 162.1, y: 270.8 },
-    signatureLandmark: 'Biển Hồ T’Nưng miệng núi lửa cổ & núi lửa Chư Đăng Ya mùa dã quỳ',
     soundType: 'mountain',
-    linkedSlug: null,
+    linkedSlugs: [],
+    landmarks: [
+      { name: 'Biển Hồ T’Nưng Pleiku', searchQuery: 'Bien Ho Pleiku Gia Lai lake' },
+      { name: 'Núi lửa Chư Đăng Ya', searchQuery: 'Chu Dang Ya Gia Lai' },
+      { name: 'Chùa Minh Thành & Hàng thông trăm tuổi', searchQuery: 'Minh Thanh pagoda Pleiku Gia Lai' },
+    ],
+    goldenMoment: {
+      time: '06:00 – 07:15',
+      description: 'Gió cao nguyên thổi nhẹ trên mặt nước xanh thẳm của miệng núi lửa cổ Biển Hồ T’Nưng.',
+    },
+    bestSeason: 'Tháng 11 – Tháng 3 (mùa dã quỳ & hoa cà phê)',
+    signatureExperience: 'Đứng bên bờ Biển Hồ T’Nưng buổi sớm và ngắm hoa dã quỳ phủ kín miệng núi lửa Chư Đăng Ya.',
   },
   {
     code: '42/64',
@@ -452,9 +875,19 @@ export const VIETNAM_64_REGIONS = [
     culturalRegion: 'tay-nguyen',
     coordinates: '12°40′N 108°03′E',
     mapPos: { x: 163.2, y: 304 },
-    signatureLandmark: 'Thác Dray Nur, hồ Lắk buổi sớm & không gian văn hóa cồng chiêng',
     soundType: 'mountain',
-    linkedSlug: null,
+    linkedSlugs: [],
+    landmarks: [
+      { name: 'Thác Dray Nur', searchQuery: 'Dray Nur waterfall Dak Lak' },
+      { name: 'Hồ Lắk & Buôn Jun', searchQuery: 'Lak Lake Dak Lak' },
+      { name: 'Buôn Đôn & Không gian Cồng chiêng', searchQuery: 'Buon Ma Thuot Dak Lak elephant coffee' },
+    ],
+    goldenMoment: {
+      time: '05:45 – 07:00',
+      description: 'Sương mỏng trải nhẹ trên mặt Hồ Lắk khi thuyền độc mộc lướt êm qua rặng cây buôn Jun.',
+    },
+    bestSeason: 'Tháng 11 – Tháng 4 (mùa hoa cà phê nở trắng Tháng 2–3)',
+    signatureExperience: 'Nghe tiếng cồng chiêng vang giữa đại ngàn và thưởng thức ly cà phê rang mộc Ban Mê.',
   },
   {
     code: '43/64',
@@ -462,9 +895,19 @@ export const VIETNAM_64_REGIONS = [
     culturalRegion: 'tay-nguyen',
     coordinates: '12°00′N 107°41′E',
     mapPos: { x: 155, y: 320.9 },
-    signatureLandmark: 'Hồ Tà Đùng giữa đại ngàn & hang động núi lửa Krông Nô',
     soundType: 'mountain',
-    linkedSlug: null,
+    linkedSlugs: [],
+    landmarks: [
+      { name: 'Thác Dray Sáp Thượng & Gia Long', searchQuery: 'Dray Sap waterfall Dak Nong' },
+      { name: 'Hồ Tà Đùng', searchQuery: 'Ta Dung lake Dak Nong' },
+      { name: 'Công viên Địa chất Đắk Nông', searchQuery: 'Dak Nong waterfall forest Vietnam' },
+    ],
+    goldenMoment: {
+      time: '06:00 – 07:15',
+      description: 'Biển mây sà xuống mặt hồ Tà Đùng ôm lấy hàng chục hòn đảo nhỏ xanh thẫm giữa cao nguyên.',
+    },
+    bestSeason: 'Tháng 11 – Tháng 4',
+    signatureExperience: 'Ngắm bình minh trên hồ Tà Đùng và cảm nhận hơi nước mát lạnh dưới chân thác Dray Sáp.',
   },
   {
     code: '44/64',
@@ -472,9 +915,19 @@ export const VIETNAM_64_REGIONS = [
     culturalRegion: 'tay-nguyen',
     coordinates: '11°56′N 108°26′E',
     mapPos: { x: 171.8, y: 322.5 },
-    signatureLandmark: 'Cao nguyên Đà Lạt sương thông, hồ Tuyền Lâm & đỉnh Lang Biang',
     soundType: 'mountain',
-    linkedSlug: null,
+    linkedSlugs: [],
+    landmarks: [
+      { name: 'Hồ Xuân Hương & Cao nguyên Đà Lạt', searchQuery: 'Xuan Huong lake Da Lat' },
+      { name: 'Hồ Tuyền Lâm & Đỉnh Lang Biang', searchQuery: 'Tuyen Lam lake Da Lat pine' },
+      { name: 'Ga Đà Lạt cổ & Thác Pongour', searchQuery: 'Da Lat railway station Pongour waterfall' },
+    ],
+    goldenMoment: {
+      time: '05:30 – 06:45',
+      description: 'Làn sương lạnh giăng kín rừng thông Hồ Tuyền Lâm và ánh nắng mai xuyên qua từng tán lá kim.',
+    },
+    bestSeason: 'Tháng 11 – Tháng 4 (mùa mai anh đào & dã quỳ)',
+    signatureExperience: 'Chèo thuyền trên mặt hồ Tuyền Lâm trong sương sớm và ghé nhà ga xe lửa cổ nhất Đông Dương.',
   },
 
   // ── 6. NAM BỘ (45–63) ──
@@ -484,9 +937,19 @@ export const VIETNAM_64_REGIONS = [
     culturalRegion: 'nam-bo',
     coordinates: '11°32′N 106°54′E',
     mapPos: { x: 137.4, y: 332.6 },
-    signatureLandmark: 'Vườn quốc gia Bù Gia Mập & trảng cỏ Bù Lạch nguyên sơ',
     soundType: 'river',
-    linkedSlug: null,
+    linkedSlugs: [],
+    landmarks: [
+      { name: 'Vườn quốc gia Bù Gia Mập', searchQuery: 'Bu Gia Map National Park Binh Phuoc' },
+      { name: 'Núi Bà Rá & Hồ Thác Mơ', searchQuery: 'Ba Ra mountain Binh Phuoc' },
+      { name: 'Sóc Bom Bo & Trảng cỏ Bù Lạch', searchQuery: 'Binh Phuoc forest lake Vietnam' },
+    ],
+    goldenMoment: {
+      time: '06:00 – 07:10',
+      description: 'Mây sớm ôm quanh đỉnh núi Bà Rá và ánh nắng đầu ngày phủ trên hồ Thác Mơ yên ả.',
+    },
+    bestSeason: 'Tháng 12 – Tháng 4',
+    signatureExperience: 'Đi bộ dưới tán rừng già Bù Gia Mập và lắng nghe tiếng chày giã gạo Sóc Bom Bo.',
   },
   {
     code: '46/64',
@@ -494,9 +957,19 @@ export const VIETNAM_64_REGIONS = [
     culturalRegion: 'nam-bo',
     coordinates: '11°19′N 106°06′E',
     mapPos: { x: 119.4, y: 338.1 },
-    signatureLandmark: 'Núi Bà Đen nóc nhà Nam Bộ & Tòa Thánh Tây Ninh kiến trúc độc bản',
     soundType: 'heritage',
-    linkedSlug: null,
+    linkedSlugs: [],
+    landmarks: [
+      { name: 'Núi Bà Đen', searchQuery: 'Black Virgin Mountain Ba Den Tay Ninh' },
+      { name: 'Tòa Thánh Tây Ninh', searchQuery: 'Cao Dai Temple Tay Ninh' },
+      { name: 'Hồ Dầu Tiếng', searchQuery: 'Dau Tieng lake Tay Ninh' },
+    ],
+    goldenMoment: {
+      time: '17:10 – 18:05',
+      description: 'Hoàng hôn đỏ thẫm rọi xuống mặt hồ Dầu Tiếng và mây đĩa vờn trên nóc nhà Nam Bộ núi Bà Đen.',
+    },
+    bestSeason: 'Tháng 12 – Tháng 4',
+    signatureExperience: 'Chiêm ngưỡng kiến trúc độc bản Tòa Thánh Tây Ninh và đón mây chiều trên đỉnh núi Bà Đen.',
   },
   {
     code: '47/64',
@@ -504,9 +977,19 @@ export const VIETNAM_64_REGIONS = [
     culturalRegion: 'nam-bo',
     coordinates: '11°00′N 106°40′E',
     mapPos: { x: 131.4, y: 345.8 },
-    signatureLandmark: 'Làng nghề sơn mài Tương Bình Hiệp & gốm sứ Lái Thiêu trăm năm',
     soundType: 'heritage',
-    linkedSlug: null,
+    linkedSlugs: [],
+    landmarks: [
+      { name: 'Chùa Hội Khánh cổ tự', searchQuery: 'Hoi Khanh pagoda Binh Duong' },
+      { name: 'Chùa Bà Thiên Hậu Thủ Dầu Một', searchQuery: 'Thien Hau temple Binh Duong' },
+      { name: 'Làng sơn mài Tương Bình Hiệp & Gốm Lái Thiêu', searchQuery: 'Binh Duong pagoda ceramic Vietnam' },
+    ],
+    goldenMoment: {
+      time: '16:30 – 17:40',
+      description: 'Ánh chiều rọi qua mái ngói âm dương chùa Hội Khánh và phản chiếu sắc son vàng làng sơn mài.',
+    },
+    bestSeason: 'Tháng 1 – Tháng 4 (lễ hội Rằm tháng Giêng)',
+    signatureExperience: 'Ghé thăm xưởng sơn mài thủ công Tương Bình Hiệp và chiêm bái cổ tự Hội Khánh hơn 280 năm.',
   },
   {
     code: '48/64',
@@ -514,9 +997,19 @@ export const VIETNAM_64_REGIONS = [
     culturalRegion: 'nam-bo',
     coordinates: '10°57′N 106°50′E',
     mapPos: { x: 136.7, y: 347.6 },
-    signatureLandmark: 'Rừng nguyên sinh Nam Cát Tiên, hồ Trị An & đá ba chồng Định Quán',
     soundType: 'river',
-    linkedSlug: null,
+    linkedSlugs: [],
+    landmarks: [
+      { name: 'Vườn quốc gia Cát Tiên', searchQuery: 'Cat Tien National Park Dong Nai' },
+      { name: 'Hồ Trị An', searchQuery: 'Tri An lake Dong Nai' },
+      { name: 'Văn Miếu Trấn Biên & Đá Ba Chồng', searchQuery: 'Tran Bien Temple of Literature Dong Nai' },
+    ],
+    goldenMoment: {
+      time: '05:45 – 07:00',
+      description: 'Bầu sương ẩm bốc lên trên Bàu Sấu giữa rừng nguyên sinh Nam Cát Tiên hòa tiếng vượn gọi bầy.',
+    },
+    bestSeason: 'Tháng 12 – Tháng 5',
+    signatureExperience: 'Đạp xe xuyên rừng già Nam Cát Tiên ngắm cây tung cổ thụ và đón hoàng hôn bên hồ Trị An.',
   },
   {
     code: '49/64',
@@ -524,9 +1017,19 @@ export const VIETNAM_64_REGIONS = [
     culturalRegion: 'nam-bo',
     coordinates: '10°21′N 107°05′E',
     mapPos: { x: 140, y: 359.4 },
-    signatureLandmark: 'Quần đảo Côn Đảo tĩnh lặng, rừng biển Hồ Tràm & hải đăng cổ Vũng Tàu',
     soundType: 'island',
-    linkedSlug: null,
+    linkedSlugs: [],
+    landmarks: [
+      { name: 'Quần đảo Côn Đảo', searchQuery: 'Con Dao islands Vietnam' },
+      { name: 'Hải đăng Vũng Tàu & Bãi Trước', searchQuery: 'Vung Tau lighthouse coast' },
+      { name: 'Tượng Chúa Kitô & Rừng biển Hồ Tràm', searchQuery: 'Vung Tau Vietnam beach sunset' },
+    ],
+    goldenMoment: {
+      time: '17:20 – 18:10',
+      description: 'Hoàng hôn tím dịu buông trên vịnh Côn Sơn tĩnh lặng và rọi sáng ngọn hải đăng cổ Vũng Tàu.',
+    },
+    bestSeason: 'Tháng 3 – Tháng 9 (mùa biển êm Côn Đảo)',
+    signatureExperience: 'Dạo dọc hàng bàng cổ thụ Côn Đảo lúc đêm xuống và đón gió biển trên đỉnh Núi Nhỏ Vũng Tàu.',
   },
   {
     code: '50/64',
@@ -534,9 +1037,19 @@ export const VIETNAM_64_REGIONS = [
     culturalRegion: 'nam-bo',
     coordinates: '10°46′N 106°42′E',
     mapPos: { x: 132.9, y: 352 },
-    signatureLandmark: 'Kiến trúc di sản Sài Gòn – Chợ Lớn & rừng ngập mặn Cần Giờ',
     soundType: 'heritage',
-    linkedSlug: null,
+    linkedSlugs: [],
+    landmarks: [
+      { name: 'Bưu điện Trung tâm & Nhà thờ Đức Bà Sài Gòn', searchQuery: 'Saigon Central Post Office Notre Dame' },
+      { name: 'Dinh Độc Lập & Nhà hát Thành phố', searchQuery: 'Independence Palace Ho Chi Minh City' },
+      { name: 'Chùa Bà Thiên Hậu Chợ Lớn & Cần Giờ', searchQuery: 'Thien Hau Temple Cholon Saigon' },
+    ],
+    goldenMoment: {
+      time: '17:30 – 18:30',
+      description: 'Ánh đèn vàng ấm bừng sáng dọc mặt tiền kiến trúc di sản Sài Gòn khi hoàng hôn xuống trên sông.',
+    },
+    bestSeason: 'Tháng 12 – Tháng 4',
+    signatureExperience: 'Tản bộ ngắm kiến trúc Sài Gòn – Chợ Lớn về đêm và xuôi thuyền rừng ngập mặn Cần Giờ.',
   },
   {
     code: '51/64',
@@ -544,9 +1057,19 @@ export const VIETNAM_64_REGIONS = [
     culturalRegion: 'nam-bo',
     coordinates: '10°32′N 106°24′E',
     mapPos: { x: 126.6, y: 356.7 },
-    signatureLandmark: 'Làng nổi Tân Lập rừng tràm ngập nước & nhà cổ trăm cột',
     soundType: 'river',
-    linkedSlug: null,
+    linkedSlugs: [],
+    landmarks: [
+      { name: 'Làng nổi Tân Lập rừng tràm', searchQuery: 'Tan Lap floating village Long An' },
+      { name: 'Nhà cổ trăm cột Cần Đước', searchQuery: 'Long An Vietnam river landscape' },
+      { name: 'Sông Vàm Cỏ Đông & Đồng Tháp Mười', searchQuery: 'Vam Co river Long An Mekong' },
+    ],
+    goldenMoment: {
+      time: '06:00 – 07:15',
+      description: 'Nắng sớm xuyên qua tán rừng tràm ngập nước Làng nổi Tân Lập phủ sắc xanh lên con đường xuyên rừng.',
+    },
+    bestSeason: 'Tháng 9 – Tháng 11 (mùa nước nổi)',
+    signatureExperience: 'Bước trên con đường xuyên rừng tràm 5km ở Tân Lập và thăm ngôi nhà gỗ trăm cột cổ kính.',
   },
   {
     code: '52/64',
@@ -554,9 +1077,19 @@ export const VIETNAM_64_REGIONS = [
     culturalRegion: 'nam-bo',
     coordinates: '10°21′N 106°22′E',
     mapPos: { x: 124.5, y: 361.9 },
-    signatureLandmark: 'Chùa Vĩnh Tràng cổ tự, cù lao Thới Sơn & làng cổ Đông Hòa Hiệp',
     soundType: 'river',
-    linkedSlug: null,
+    linkedSlugs: [],
+    landmarks: [
+      { name: 'Chùa Vĩnh Tràng Mỹ Tho', searchQuery: 'Vinh Trang Pagoda My Tho Tien Giang' },
+      { name: 'Sông Tiền & Cù lao Thới Sơn', searchQuery: 'My Tho Mekong River Tien Giang' },
+      { name: 'Chợ nổi Cái Bè & Làng cổ Đông Hòa Hiệp', searchQuery: 'Cai Be Mekong Delta Tien Giang' },
+    ],
+    goldenMoment: {
+      time: '06:00 – 07:15',
+      description: 'Nắng mai lấp lánh trên sông Tiền và rọi lên những họa tiết khảm sành tinh xảo chùa Vĩnh Tràng.',
+    },
+    bestSeason: 'Tháng 12 – Tháng 5 (mùa trái cây miệt vườn)',
+    signatureExperience: 'Chiêm ngưỡng kiến trúc giao thoa Á – Âu chùa Vĩnh Tràng và xuôi đò chèo cù lao Thới Sơn.',
   },
   {
     code: '53/64',
@@ -564,9 +1097,19 @@ export const VIETNAM_64_REGIONS = [
     culturalRegion: 'nam-bo',
     coordinates: '10°14′N 106°22′E',
     mapPos: { x: 125.9, y: 367.2 },
-    signatureLandmark: 'Xứ dừa ba dải cù lao & những con rạch rợp bóng dừa nước',
     soundType: 'river',
-    linkedSlug: null,
+    linkedSlugs: [],
+    landmarks: [
+      { name: 'Rạch dừa nước Cửu Long Bến Tre', searchQuery: 'Ben Tre Mekong Delta canal palm' },
+      { name: 'Cồn Phụng & Sông Hàm Luông', searchQuery: 'Ben Tre boat coconut river' },
+      { name: 'Miệt vườn Cái Mơn Chợ Lách', searchQuery: 'Ben Tre Vietnam Mekong boats' },
+    ],
+    goldenMoment: {
+      time: '16:30 – 17:40',
+      description: 'Nắng chiều lọt qua hai hàng dừa nước nghiêng bóng tạo đường ánh sáng mềm trên rạch nhỏ xứ dừa.',
+    },
+    bestSeason: 'Tháng 1 – Tháng 7',
+    signatureExperience: 'Ngồi xuồng ba lá luồn dưới tán dừa nước xanh rợp và nghe đờn ca tài tử bên sông Hàm Luông.',
   },
   {
     code: '54/64',
@@ -574,9 +1117,19 @@ export const VIETNAM_64_REGIONS = [
     culturalRegion: 'nam-bo',
     coordinates: '9°55′27″N 106°18′12″E',
     mapPos: { x: 124, y: 373.2 },
-    signatureLandmark: 'Ao Bà Om cổ thụ trăm năm, Chùa Hang & hơn 140 ngôi chùa Khmer',
     soundType: 'river',
-    linkedSlug: 'ao-ba-om-tra-vinh',
+    linkedSlugs: ['ao-ba-om-tra-vinh', 'chua-hang-tra-vinh'],
+    landmarks: [
+      { name: 'Ao Bà Om cổ thụ trăm năm', searchQuery: 'Ao Ba Om Tra Vinh' },
+      { name: 'Chùa Âng & Chùa Hang (Kompong Chrây)', searchQuery: 'Ang Pagoda Khmer Tra Vinh' },
+      { name: 'Kiến trúc chùa Khmer Trà Vinh', searchQuery: 'Tra Vinh Khmer pagoda Vietnam' },
+    ],
+    goldenMoment: {
+      time: '17:00 – 17:55',
+      description: 'Ánh chiều rọi xuyên tán cây dầu trăm tuổi soi bóng mặt nước phẳng lặng Ao Bà Om.',
+    },
+    bestSeason: 'Tháng 10 – Tháng 3 (mùa khô & lễ hội Ok Om Bok)',
+    signatureExperience: 'Ngồi tựa rễ cổ thụ Ao Bà Om ngắm hoàng hôn và nghe nghệ nhân Khmer tạc gỗ dưới mái Chùa Hang.',
   },
   {
     code: '55/64',
@@ -584,9 +1137,19 @@ export const VIETNAM_64_REGIONS = [
     culturalRegion: 'nam-bo',
     coordinates: '10°15′N 105°58′E',
     mapPos: { x: 116.4, y: 365 },
-    signatureLandmark: 'Vương quốc lò gạch đỏ Mang Thít bên sông Cổ Chiên & cù lao An Bình',
     soundType: 'river',
-    linkedSlug: null,
+    linkedSlugs: [],
+    landmarks: [
+      { name: 'Vương quốc lò gạch Mang Thít', searchQuery: 'Mang Thit brick kilns Vinh Long' },
+      { name: 'Cù lao An Bình & Sông Cổ Chiên', searchQuery: 'Vinh Long Mekong River island' },
+      { name: 'Văn Thánh Miếu Vĩnh Long', searchQuery: 'Vinh Long Mekong Delta Vietnam' },
+    ],
+    goldenMoment: {
+      time: '16:40 – 17:45',
+      description: 'Nắng chiều rọi đỏ rực hàng trăm tháp lò gạch rêu phong soi bóng dọc kênh Thầy Cai Mang Thít.',
+    },
+    bestSeason: 'Tháng 12 – Tháng 5',
+    signatureExperience: 'Xuôi ghe ngắm di sản lò gạch đỏ Mang Thít lúc hoàng hôn và ghé vườn cây trái cù lao An Bình.',
   },
   {
     code: '56/64',
@@ -594,9 +1157,19 @@ export const VIETNAM_64_REGIONS = [
     culturalRegion: 'nam-bo',
     coordinates: '10°28′N 105°38′E',
     mapPos: { x: 109.3, y: 359.4 },
-    signatureLandmark: 'Vườn quốc gia Tràm Chim mùa nước nổi, làng hoa Sa Đéc & nhà cổ Huỳnh Thủy Lê',
     soundType: 'river',
-    linkedSlug: null,
+    linkedSlugs: [],
+    landmarks: [
+      { name: 'Nhà cổ Huỳnh Thủy Lê Sa Đéc', searchQuery: 'Huynh Thuy Le Ancient House Sa Dec' },
+      { name: 'Làng hoa Sa Đéc', searchQuery: 'Sa Dec flower village Dong Thap' },
+      { name: 'Vườn quốc gia Tràm Chim & Đồng sen Tháp Mười', searchQuery: 'Tram Chim Dong Thap lotus' },
+    ],
+    goldenMoment: {
+      time: '06:00 – 07:20',
+      description: 'Hương sen Tháp Mười lan nhẹ trong sương mai và đàn chim bay về trên đồng ngập nước Tràm Chim.',
+    },
+    bestSeason: 'Tháng 9 – Tháng 11 (nước nổi) & Tháng 12 – Tháng 1 (làng hoa Tết)',
+    signatureExperience: 'Bước vào ngôi nhà cổ Huỳnh Thủy Lê đầy hoài niệm và chèo xuồng giữa cánh đồng sen Tháp Mười.',
   },
   {
     code: '57/64',
@@ -604,9 +1177,19 @@ export const VIETNAM_64_REGIONS = [
     culturalRegion: 'nam-bo',
     coordinates: '10°23′N 105°26′E',
     mapPos: { x: 104.2, y: 361.8 },
-    signatureLandmark: 'Rừng tràm Trà Sư bèo xanh, thốt nốt Tà Pạ & thất sơn Châu Đốc',
     soundType: 'river',
-    linkedSlug: null,
+    linkedSlugs: [],
+    landmarks: [
+      { name: 'Rừng tràm Trà Sư', searchQuery: 'Tra Su Cajuput Forest An Giang' },
+      { name: 'Cánh đồng thốt nốt Tà Pạ Tri Tôn', searchQuery: 'Ta Pa Tri Ton An Giang palm' },
+      { name: 'Núi Sam & Miếu Bà Chúa Xứ Châu Đốc', searchQuery: 'Chau Doc Sam Mountain An Giang' },
+    ],
+    goldenMoment: {
+      time: '06:15 – 07:30',
+      description: 'Nắng sớm lọc qua tán tràm già chiếu xuống tấm thảm bèo cám xanh biếc rừng Trà Sư.',
+    },
+    bestSeason: 'Tháng 9 – Tháng 11 (mùa nước nổi bèo xanh mướt)',
+    signatureExperience: 'Ngồi xuồng tay rẽ thảm bèo xanh rừng tràm Trà Sư và đón hoàng hôn bên hàng thốt nốt Tà Pạ.',
   },
   {
     code: '58/64',
@@ -614,9 +1197,19 @@ export const VIETNAM_64_REGIONS = [
     culturalRegion: 'nam-bo',
     coordinates: '10°01′N 105°05′E',
     mapPos: { x: 97.2, y: 370.6 },
-    signatureLandmark: 'Đảo ngọc Phú Quốc, quần đảo Nam Du & thắng cảnh Hà Tiên thập vịnh',
     soundType: 'island',
-    linkedSlug: null,
+    linkedSlugs: [],
+    landmarks: [
+      { name: 'Đảo ngọc Phú Quốc', searchQuery: 'Phu Quoc island beach sunset' },
+      { name: 'Quần đảo Nam Du & Hòn Sơn', searchQuery: 'Phu Quoc Vietnam fishing boats' },
+      { name: 'Hà Tiên thập vịnh & Hòn Phụ Tử', searchQuery: 'Ha Tien Kien Giang landscape' },
+    ],
+    goldenMoment: {
+      time: '17:30 – 18:20',
+      description: 'Hoàng hôn đỏ rực chìm thẳng xuống mặt biển phía Tây đảo ngọc Phú Quốc.',
+    },
+    bestSeason: 'Tháng 11 – Tháng 4 năm sau',
+    signatureExperience: 'Ngắm mặt trời lặn trên biển Tây Phú Quốc và khám phá thắng cảnh Hà Tiên trầm mặc.',
   },
   {
     code: '59/64',
@@ -624,9 +1217,19 @@ export const VIETNAM_64_REGIONS = [
     culturalRegion: 'nam-bo',
     coordinates: '10°02′N 105°47′E',
     mapPos: { x: 112.3, y: 370.5 },
-    signatureLandmark: 'Chợ nổi Cái Răng hừng đông, bến Ninh Kiều & nhà cổ Bình Thủy',
     soundType: 'river',
-    linkedSlug: null,
+    linkedSlugs: [],
+    landmarks: [
+      { name: 'Chợ nổi Cái Răng', searchQuery: 'Cai Rang floating market Can Tho' },
+      { name: 'Bến Ninh Kiều sông Hậu', searchQuery: 'Ninh Kieu pier Can Tho' },
+      { name: 'Nhà cổ Bình Thủy', searchQuery: 'Binh Thuy ancient house Can Tho' },
+    ],
+    goldenMoment: {
+      time: '05:30 – 06:45',
+      description: 'Ánh hừng đông rọi sáng hàng trăm ghe bầu treo cây bẹo nhộn nhịp trên chợ nổi Cái Răng.',
+    },
+    bestSeason: 'Quanh năm (đẹp nhất Tháng 12 – Tháng 5)',
+    signatureExperience: 'Thưởng thức tô hủ tiếu lắc trên ghe giữa chợ nổi Cái Răng lúc bình minh và thăm nhà cổ Bình Thủy.',
   },
   {
     code: '60/64',
@@ -634,9 +1237,19 @@ export const VIETNAM_64_REGIONS = [
     culturalRegion: 'nam-bo',
     coordinates: '9°47′N 105°28′E',
     mapPos: { x: 105.2, y: 376.8 },
-    signatureLandmark: 'Khu bảo tồn thiên nhiên Lung Ngọc Hoàng — lá phổi xanh Tây Hậu Giang',
     soundType: 'river',
-    linkedSlug: null,
+    linkedSlugs: [],
+    landmarks: [
+      { name: 'Khu bảo tồn thiên nhiên Lung Ngọc Hoàng', searchQuery: 'Hau Giang Mekong Delta canal' },
+      { name: 'Kênh xáng Xà No Vị Thanh', searchQuery: 'Vi Thanh Hau Giang river' },
+      { name: 'Chợ nổi Ngã Bảy Phụng Hiệp', searchQuery: 'Phung Hiep floating market Mekong' },
+    ],
+    goldenMoment: {
+      time: '16:45 – 17:45',
+      description: 'Ánh chiều êm ả trải dài dọc dòng kênh xáng Xà No và cánh rừng tràm nguyên sinh Lung Ngọc Hoàng.',
+    },
+    bestSeason: 'Tháng 9 – Tháng 11 & Tháng 1 – Tháng 4',
+    signatureExperience: 'Xuôi thuyền xuyên vùng đất ngập nước Lung Ngọc Hoàng và ghé ngã bảy sông nước Phụng Hiệp.',
   },
   {
     code: '61/64',
@@ -644,9 +1257,19 @@ export const VIETNAM_64_REGIONS = [
     culturalRegion: 'nam-bo',
     coordinates: '9°36′N 105°58′E',
     mapPos: { x: 116.4, y: 381.4 },
-    signatureLandmark: 'Chùa Dơi, chùa Som Rông & chợ nổi Ngã Năm giao hòa ba dân tộc',
     soundType: 'river',
-    linkedSlug: null,
+    linkedSlugs: [],
+    landmarks: [
+      { name: 'Chùa Dơi (Mahatup)', searchQuery: 'Bat Pagoda Soc Trang' },
+      { name: 'Chùa Som Rông & Chùa Chén Kiểu', searchQuery: 'Khmer pagoda Soc Trang' },
+      { name: 'Chùa Kh’leang cổ tự', searchQuery: 'Khleang Pagoda Soc Trang' },
+    ],
+    goldenMoment: {
+      time: '16:50 – 17:50',
+      description: 'Đàn dơi quạ sải cánh trên nền trời chạng vạng và ánh hoàng hôn rọi vàng mái tháp chùa Som Rông.',
+    },
+    bestSeason: 'Tháng 10 – Tháng 3 (mùa lễ hội đua ghe Ngo Ok Om Bok)',
+    signatureExperience: 'Chiêm bái quần thể chùa Khmer cổ Sóc Trăng và thưởng thức bún nước lèo đậm đà giao hòa ba dân tộc.',
   },
   {
     code: '62/64',
@@ -654,9 +1277,19 @@ export const VIETNAM_64_REGIONS = [
     culturalRegion: 'nam-bo',
     coordinates: '9°17′N 105°43′E',
     mapPos: { x: 110.8, y: 389.4 },
-    signatureLandmark: 'Cánh đồng muối trắng, điện gió ven biển & cái nôi Đờn ca tài tử',
     soundType: 'river',
-    linkedSlug: null,
+    linkedSlugs: [],
+    landmarks: [
+      { name: 'Cánh đồng điện gió Bạc Liêu', searchQuery: 'Bac Lieu wind farm' },
+      { name: 'Nhà Công tử Bạc Liêu', searchQuery: 'Bac Lieu prince house' },
+      { name: 'Chùa Xiêm Cán Khmer cổ', searchQuery: 'Xiem Can pagoda Bac Lieu' },
+    ],
+    goldenMoment: {
+      time: '17:15 – 18:10',
+      description: 'Những trụ tua-bin điện gió trắng cao vút in bóng trầm mặc lên mặt biển hoàng hôn Bạc Liêu.',
+    },
+    bestSeason: 'Tháng 12 – Tháng 4 (mùa thu hoạch muối trắng)',
+    signatureExperience: 'Nghe điệu Dạ cổ hoài lang tại cái nôi Đờn ca tài tử và ngắm hoàng hôn trên cánh đồng điện gió.',
   },
   {
     code: '63/64',
@@ -664,9 +1297,19 @@ export const VIETNAM_64_REGIONS = [
     culturalRegion: 'nam-bo',
     coordinates: '9°11′N 105°09′E',
     mapPos: { x: 98.1, y: 391.9 },
-    signatureLandmark: 'Mũi Cà Mau cực Nam Tổ quốc & rừng ngập mặn U Minh Hạ',
     soundType: 'river',
-    linkedSlug: null,
+    linkedSlugs: [],
+    landmarks: [
+      { name: 'Mũi Cà Mau cực Nam Tổ quốc', searchQuery: 'Ca Mau Cape Vietnam' },
+      { name: 'Rừng ngập mặn Đất Mũi & Hòn Khoai', searchQuery: 'Ca Mau mangrove forest' },
+      { name: 'Vườn quốc gia U Minh Hạ', searchQuery: 'U Minh Ha Ca Mau forest' },
+    ],
+    goldenMoment: {
+      time: '17:30 – 18:20',
+      description: 'Khoảnh khắc độc nhất nơi đất liền Việt Nam có thể ngắm mặt trời mọc ở biển Đông và lặn ở biển Tây.',
+    },
+    bestSeason: 'Tháng 12 – Tháng 4',
+    signatureExperience: 'Đi vỏ lãi xuyên rừng đước Đất Mũi ra cột mốc tọa độ quốc gia GPS 0001 cực Nam Tổ quốc.',
   },
 
   // ── 7. BIỂN ĐẢO — HOÀNG SA & TRƯỜNG SA (64/64) ──
@@ -675,9 +1318,28 @@ export const VIETNAM_64_REGIONS = [
     name: 'Hoàng Sa & Trường Sa',
     culturalRegion: 'bien-dao',
     coordinates: '16°30′N 112°00′E · 10°45′N 115°50′E',
-    mapPos: { x: 258, y: 210 },
-    signatureLandmark: 'Quần đảo Hoàng Sa & Quần đảo Trường Sa — hải trình chủ quyền thiêng liêng giữa Biển Đông',
+    mapPos: { x: 258.0, y: 210.0 },
     soundType: 'island',
-    linkedSlug: null,
+    linkedSlugs: [],
+    landmarks: [
+      { name: 'Quần đảo Trường Sa (tỉnh Khánh Hòa)', searchQuery: 'Spratly Islands Truong Sa Vietnam' },
+      { name: 'Quần đảo Hoàng Sa (TP. Đà Nẵng)', searchQuery: 'Paracel Islands Hoang Sa island sea' },
+      { name: 'Hải đăng & Bờ biển chủ quyền Biển Đông', searchQuery: 'South China Sea Vietnam islands reef' },
+    ],
+    goldenMoment: {
+      time: '05:15 – 06:10',
+      description: 'Bình minh rạng rỡ giữa trùng khơi Biển Đông trên hai quần đảo thiêng liêng Hoàng Sa (TP. Đà Nẵng) và Trường Sa (tỉnh Khánh Hòa).',
+    },
+    bestSeason: 'Tháng 3 – Tháng 6 (mùa biển lặng Biển Đông)',
+    signatureExperience: 'Hành trình tưởng niệm và tôn vinh chủ quyền thiêng liêng Quần đảo Hoàng Sa (thuộc TP. Đà Nẵng) và Quần đảo Trường Sa (thuộc tỉnh Khánh Hòa).',
   },
 ];
+
+export const VIETNAM_64_REGIONS = RAW_64_REGIONS.map((region) => ({
+  ...region,
+  linkedSlug: region.linkedSlugs[0] || null,
+  signatureLandmark: region.landmarks.map((l) => l.name).join(' · '),
+  images: Array.isArray(vietnam64Images[region.code]) ? vietnam64Images[region.code] : [],
+}));
+
+export const regionsData = VIETNAM_64_REGIONS;

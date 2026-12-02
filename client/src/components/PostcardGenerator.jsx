@@ -6,64 +6,67 @@ import { useSound } from '../context/SoundContext';
 const BRASS = '#C9A66B';
 const VERMILION = '#8C3B2B';
 
-// Canvas 2D square vermilion Triện Seal Stamp matching TrienSealStamp.jsx ("DẢI ĐẤT")
-function drawTrienSealStamp(ctx, cx, cy, size = 92) {
+// Canvas 2D square vermilion 2x2 Triện Seal Stamp matching TrienSealStamp.jsx ("TRẠM DU HÀNH")
+function drawTrienSealStamp(ctx, cx, cy, size = 96) {
   const s = size / 64;
   ctx.save();
   ctx.translate(cx - size / 2, cy - size / 2);
   ctx.scale(s, s);
 
-  // Subtle dark obsidian backing under seal so it pops cleanly
-  ctx.fillStyle = 'rgba(14, 13, 12, 0.92)';
+  // Subtle dark obsidian backing under seal
+  ctx.fillStyle = 'rgba(14, 13, 12, 0.94)';
   ctx.fillRect(1, 1, 62, 62);
 
   // Double vermilion outer seal frame
   ctx.strokeStyle = VERMILION;
   ctx.lineCap = 'square';
-  ctx.lineWidth = 2.0;
-  ctx.strokeRect(2.5, 2.5, 59, 59);
-  ctx.lineWidth = 1.0;
-  ctx.strokeRect(6.5, 6.5, 51, 51);
+  ctx.lineWidth = 1.9;
+  ctx.strokeRect(2, 2, 60, 60);
+  ctx.lineWidth = 0.85;
+  ctx.strokeRect(6, 6, 52, 52);
 
-  // Center vertical seal bar
-  ctx.strokeStyle = 'rgba(140, 59, 43, 0.72)';
-  ctx.lineWidth = 0.9;
+  // 2x2 internal seal grid hairlines
+  ctx.strokeStyle = 'rgba(140, 59, 43, 0.58)';
+  ctx.lineWidth = 0.7;
   ctx.beginPath();
-  ctx.moveTo(32, 10);
-  ctx.lineTo(32, 54);
+  ctx.moveTo(32, 8.5);
+  ctx.lineTo(32, 55.5);
+  ctx.moveTo(8.5, 32);
+  ctx.lineTo(55.5, 32);
   ctx.stroke();
 
-  // Stylized geometric Triện strokes — Right column: DẢI
-  ctx.strokeStyle = VERMILION;
-  ctx.lineWidth = 1.65;
-  ctx.strokeRect(38, 14, 12, 14);
+  // Decorative Triện top/bottom strokes
+  ctx.strokeStyle = 'rgba(140, 59, 43, 0.75)';
+  ctx.lineWidth = 0.85;
   ctx.beginPath();
-  ctx.moveTo(44, 14);
-  ctx.lineTo(44, 28);
-  ctx.moveTo(37, 35);
-  ctx.lineTo(51, 35);
-  ctx.moveTo(44, 35);
-  ctx.lineTo(44, 50);
-  ctx.moveTo(38, 43);
-  ctx.lineTo(50, 43);
-  ctx.moveTo(38, 50);
-  ctx.lineTo(50, 50);
+  ctx.moveTo(12, 11.5);
+  ctx.lineTo(26, 11.5);
+  ctx.moveTo(38, 11.5);
+  ctx.lineTo(52, 11.5);
+  ctx.moveTo(12, 52.5);
+  ctx.lineTo(26, 52.5);
   ctx.stroke();
 
-  // Stylized geometric Triện strokes — Left column: ĐẤT
-  ctx.strokeRect(14, 14, 12, 12);
-  ctx.beginPath();
-  ctx.moveTo(12, 20);
-  ctx.lineTo(28, 20);
-  ctx.moveTo(14, 35);
-  ctx.lineTo(26, 35);
-  ctx.moveTo(20, 35);
-  ctx.lineTo(20, 49);
-  ctx.moveTo(13, 49);
-  ctx.lineTo(27, 49);
-  ctx.moveTo(16, 42);
-  ctx.lineTo(24, 42);
-  ctx.stroke();
+  // 2x2 Balanced Seal Typography: TRẠM | DU / HÀNH | ẤN
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillStyle = VERMILION;
+
+  ctx.font = '700 7.2px "Playfair Display", Georgia, serif';
+  ctx.fillText('TRẠM', 19, 21.8, 22);
+
+  ctx.font = '700 10px "Playfair Display", Georgia, serif';
+  ctx.fillText('DU', 45, 21.8, 22);
+
+  ctx.font = '700 7.2px "Playfair Display", Georgia, serif';
+  ctx.fillText('HÀNH', 19, 43.2, 22);
+
+  // Bottom-right carved vermilion quadrant (âm văn "ẤN")
+  ctx.fillStyle = VERMILION;
+  ctx.fillRect(35, 35, 20.5, 20.5);
+  ctx.fillStyle = '#0E0D0C';
+  ctx.font = '700 9.4px "Playfair Display", Georgia, serif';
+  ctx.fillText('ẤN', 45.25, 45.6, 18);
 
   ctx.restore();
 }
@@ -177,11 +180,12 @@ export default function PostcardGenerator({ destination }) {
     setUsedFallbackArt(false);
 
     const myRender = ++renderIdRef.current;
-    const vnSample = `${destination.name || ''} ${destination.quote || ''} ${destination.location || ''} ăâêôơưđạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữự`;
+    const vnSample = `${destination.name || ''} ${destination.quote || ''} ${destination.location || ''} TRẠM DU HÀNH ẤN ăâêôơưđạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữự`;
     if (document.fonts?.load) {
       try {
         await Promise.all([
           document.fonts.load('500 68px "Playfair Display"', vnSample),
+          document.fonts.load('700 24px "Playfair Display"', vnSample),
           document.fonts.load('italic 400 31px "Playfair Display"', vnSample),
           document.fonts.load('400 24px "Be Vietnam Pro"', vnSample),
           document.fonts.load('500 21px "Be Vietnam Pro"', vnSample),
@@ -224,7 +228,7 @@ export default function PostcardGenerator({ destination }) {
     // Top archival masthead
     ctx.fillStyle = BRASS;
     ctx.font = '400 18px "JetBrains Mono", monospace';
-    ctx.fillText('DẢI ĐẤT // NOIR HERITAGE ARCHIVE', 84, 106);
+    ctx.fillText('TRẠM DU HÀNH // NOIR HERITAGE ARCHIVE', 84, 106);
 
     ctx.textAlign = 'right';
     ctx.fillStyle = '#968E82';
@@ -311,10 +315,10 @@ export default function PostcardGenerator({ destination }) {
     ctx.font = '400 22px "Be Vietnam Pro", sans-serif';
     ctx.fillText(destination.bestSeason || '', 84, footerY + 22, W - 320);
 
-    // Square vermilion Triện Seal Stamp ("DẢI ĐẤT")
+    // Square vermilion 2x2 Triện Seal Stamp ("TRẠM DU HÀNH")
     const stampX = W - 134;
     const stampY = footerY + 2;
-    drawTrienSealStamp(ctx, stampX, stampY, 92);
+    drawTrienSealStamp(ctx, stampX, stampY, 96);
 
     setRendering(false);
   }, [destination]);
@@ -330,7 +334,7 @@ export default function PostcardGenerator({ destination }) {
     try {
       const dataUrl = canvas.toDataURL('image/png');
       const link = document.createElement('a');
-      link.download = `noir-buu-thiep-${destination.slug || 'vietnam'}.png`;
+      link.download = `tram-du-hanh-${destination.slug || 'vietnam'}.png`;
       link.href = dataUrl;
       link.click();
       setDownloaded(true);

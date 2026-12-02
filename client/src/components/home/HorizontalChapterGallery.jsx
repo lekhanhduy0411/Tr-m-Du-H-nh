@@ -40,7 +40,7 @@ function ChapterMuseumCard({ dest, originalIndex }) {
       className="lacquer-sheen group relative aspect-[3/4] w-[80vw] max-w-[430px] shrink-0 overflow-hidden bg-[#161412] select-none sm:w-[48vw] md:w-[39vw] lg:w-[31vw] xl:w-[28vw]"
     >
       <Link
-        to={`/dia-danh/${dest.slug}`}
+        to={`/destination/${dest.slug}`}
         draggable={false}
         onDragStart={(e) => e.preventDefault()}
         onClick={() => playMicroSfx('paper')}
@@ -70,12 +70,17 @@ function ChapterMuseumCard({ dest, originalIndex }) {
           }}
         />
 
-        {/* Subtle regional emblem at top-left */}
-        <div className="pointer-events-none absolute top-5 left-5 flex items-center gap-2.5 opacity-70">
+        {/* Subtle regional emblem, province code & category badge at top-left */}
+        <div className="pointer-events-none absolute top-5 left-5 flex flex-wrap items-center gap-2 opacity-85">
           <RegionalMotifBadge culturalRegion={culturalRegion} size={22} />
           {dest.provinceCode && (
             <span className="tabular-meta text-[10px] tracking-[0.18em] text-[#C9A66B]">
               {dest.provinceCode}
+            </span>
+          )}
+          {dest.category && (
+            <span className="border border-[var(--border-brass)] bg-[#0B0A09]/75 px-2 py-0.5 text-[9.5px] tracking-[0.12em] text-[#EDE8DF]/85 uppercase">
+              {dest.category}
             </span>
           )}
         </div>
@@ -126,10 +131,17 @@ function ChapterMuseumCard({ dest, originalIndex }) {
 }
 
 // Section 4: Free Horizontal Drag & Swipe Heritage Collection (zero vertical scroll-lock)
-export default function HorizontalChapterGallery({ destinations = [] }) {
+// Prioritizes isFeatured dossiers by default, with Province filter and full-catalog toggle.
+export default function HorizontalChapterGallery({
+  provinces = [],
+  destinations = [],
+  featuredDestinations = null,
+}) {
   const { t } = useLanguage();
   const { playMicroSfx } = useSound();
 
+  const [scope, setScope] = useState('featured'); // 'featured' | 'all'
+  const [selectedProvinceSlug, setSelectedProvinceSlug] = useState('');
   const [selectedMood, setSelectedMood] = useState(ALL_MOOD);
   const [selectedMonth, setSelectedMonth] = useState(null);
   const [monthOpen, setMonthOpen] = useState(false);
@@ -155,19 +167,45 @@ export default function HorizontalChapterGallery({ destinations = [] }) {
 
   const currentMonth = useMemo(() => new Date().getMonth() + 1, []);
 
-  const indexMap = useMemo(() => {
+  const featuredPool = useMemo(() => {
+    if (Array.isArray(featuredDestinations) && featuredDestinations.length > 0) {
+      return featuredDestinations;
+    }
+    const explicit = destinations.filter((d) => d.isFeatured === true);
+    return explicit.length > 0 ? explicit : destinations;
+  }, [destinations, featuredDestinations]);
+
+  const hasExtendedCatalog = destinations.length > featuredPool.length;
+  const activePool = useMemo(() => {
+    if (selectedProvinceSlug) {
+      return destinations.filter((d) => d.provinceSlug === selectedProvinceSlug);
+    }
+    return scope === 'all' && hasExtendedCatalog ? destinations : featuredPool;
+  }, [selectedProvinceSlug, scope, hasExtendedCatalog, destinations, featuredPool]);
+
+  const provinceCountMap = useMemo(() => {
     const map = new Map();
-    destinations.forEach((d, idx) => map.set(d.slug, idx));
+    destinations.forEach((d) => {
+      if (d.provinceSlug) {
+        map.set(d.provinceSlug, (map.get(d.provinceSlug) || 0) + 1);
+      }
+    });
     return map;
   }, [destinations]);
 
+  const indexMap = useMemo(() => {
+    const map = new Map();
+    activePool.forEach((d, idx) => map.set(d.slug, idx));
+    return map;
+  }, [activePool]);
+
   const filtered = useMemo(() => {
-    return destinations.filter((item) => {
+    return activePool.filter((item) => {
       const matchMood = selectedMood === ALL_MOOD || (item.moods || []).includes(selectedMood);
       const matchMonth = selectedMonth === null || (item.bestMonths || []).includes(selectedMonth);
       return matchMood && matchMonth;
     });
-  }, [destinations, selectedMood, selectedMonth]);
+  }, [activePool, selectedMood, selectedMonth]);
 
   const syncScrollMetrics = useCallback(() => {
     const el = scrollerRef.current;
@@ -241,7 +279,15 @@ export default function HorizontalChapterGallery({ destinations = [] }) {
     }
     const raf = requestAnimationFrame(syncScrollMetrics);
     return () => cancelAnimationFrame(raf);
-  }, [filtered.length, selectedMood, selectedMonth, cancelInertia, syncScrollMetrics]);
+  }, [
+    filtered.length,
+    scope,
+    selectedProvinceSlug,
+    selectedMood,
+    selectedMonth,
+    cancelInertia,
+    syncScrollMetrics,
+  ]);
 
   // Observe track & viewport resize for responsive overflow detection
   useEffect(() => {
@@ -347,12 +393,14 @@ export default function HorizontalChapterGallery({ destinations = [] }) {
   };
 
   const resetFilters = () => {
+    setSelectedProvinceSlug('');
     setSelectedMood(ALL_MOOD);
     setSelectedMonth(null);
     setMonthOpen(false);
   };
 
-  const hasFilter = selectedMood !== ALL_MOOD || selectedMonth !== null;
+  const hasFilter =
+    Boolean(selectedProvinceSlug) || selectedMood !== ALL_MOOD || selectedMonth !== null;
 
   return (
     <section
@@ -374,6 +422,80 @@ export default function HorizontalChapterGallery({ destinations = [] }) {
               className="font-editorial block font-normal leading-[1.15] tracking-[-0.02em] text-[#EDE8DF]"
               style={{ fontSize: 'clamp(2.4rem, 5vw, 4.4rem)' }}
             />
+
+            {/* Scope Toggle + Quick Filter by Province (64 Provinces) */}
+            {(hasExtendedCatalog || provinces.length > 0) && (
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                {hasExtendedCatalog && (
+                  <div
+                    role="tablist"
+                    aria-label="Phạm vi tuyển tập"
+                    className="inline-flex border border-[var(--border-brass)] bg-[#161412]/80 p-0.5"
+                  >
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={scope === 'featured' && !selectedProvinceSlug}
+                      onClick={() => {
+                        playMicroSfx('paper');
+                        setSelectedProvinceSlug('');
+                        setScope('featured');
+                      }}
+                      className={`min-h-[38px] px-4 text-xs tracking-[0.1em] uppercase transition-colors ${
+                        scope === 'featured' && !selectedProvinceSlug
+                          ? 'bg-[#C9A66B] font-medium text-[#0B0A09]'
+                          : 'text-[#968E82] hover:text-[#EDE8DF]'
+                      }`}
+                    >
+                      {t.galleryScopeFeatured} ({String(featuredPool.length).padStart(2, '0')})
+                    </button>
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={scope === 'all' && !selectedProvinceSlug}
+                      onClick={() => {
+                        playMicroSfx('paper');
+                        setSelectedProvinceSlug('');
+                        setScope('all');
+                      }}
+                      className={`min-h-[38px] px-4 text-xs tracking-[0.1em] uppercase transition-colors ${
+                        scope === 'all' && !selectedProvinceSlug
+                          ? 'bg-[#C9A66B] font-medium text-[#0B0A09]'
+                          : 'text-[#968E82] hover:text-[#EDE8DF]'
+                      }`}
+                    >
+                      {t.galleryScopeAll} ({destinations.length})
+                    </button>
+                  </div>
+                )}
+
+                {provinces.length > 0 && (
+                  <select
+                    value={selectedProvinceSlug}
+                    onChange={(e) => {
+                      playMicroSfx('paper');
+                      setSelectedProvinceSlug(e.target.value);
+                    }}
+                    aria-label={t.galleryAllProvinces}
+                    className={`min-h-[42px] max-w-[260px] border px-3 text-xs transition-colors focus:border-[#C9A66B] focus:outline-none ${
+                      selectedProvinceSlug
+                        ? 'border-[#C9A66B] bg-[#161412] text-[#C9A66B]'
+                        : 'border-[var(--border-brass)] bg-[#161412]/80 text-[#EDE8DF]/85 hover:border-[#C9A66B]'
+                    }`}
+                  >
+                    <option value="">{t.galleryAllProvinces}</option>
+                    {provinces.map((prov) => {
+                      const count = provinceCountMap.get(prov.slug) || prov.destinationCount || 0;
+                      return (
+                        <option key={prov.slug} value={prov.slug}>
+                          {prov.code} — {prov.name} ({count})
+                        </option>
+                      );
+                    })}
+                  </select>
+                )}
+              </div>
+            )}
           </div>
 
           {/* Top-right 44x44px circular brass arrows (auto-hidden when list fits viewport) */}

@@ -28,8 +28,27 @@ async function requestJson(endpoint, options = {}, timeoutMs = 8000) {
   }
 }
 
-export function fetchDestinations(timeoutMs = 6000) {
-  return requestJson('/api/destinations', { method: 'GET' }, timeoutMs);
+export function fetchProvinces(timeoutMs = 6000) {
+  return requestJson('/api/provinces', { method: 'GET' }, timeoutMs);
+}
+
+export function fetchProvinceBySlug(slug, timeoutMs = 6000) {
+  return requestJson(`/api/provinces/${encodeURIComponent(slug)}`, { method: 'GET' }, timeoutMs);
+}
+
+export function fetchDestinations(timeoutMs = 6000, params = null) {
+  let qs = '';
+  if (params && typeof params === 'object') {
+    const sp = new URLSearchParams();
+    Object.entries(params).forEach(([k, v]) => {
+      if (v !== undefined && v !== null && String(v).trim() !== '') {
+        sp.set(k, String(v));
+      }
+    });
+    const str = sp.toString();
+    if (str) qs = `?${str}`;
+  }
+  return requestJson(`/api/destinations${qs}`, { method: 'GET' }, timeoutMs);
 }
 
 export function fetchDestinationBySlug(slug, timeoutMs = 6000) {

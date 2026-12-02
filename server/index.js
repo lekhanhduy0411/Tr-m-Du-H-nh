@@ -5,6 +5,7 @@ import helmet from 'helmet';
 import compression from 'compression';
 import dotenv from 'dotenv';
 import destinationsRouter from './routes/destinations.js';
+import provincesRouter from './routes/provinces.js';
 import { seedIfEmpty } from './seed.js';
 
 dotenv.config();
@@ -66,6 +67,7 @@ app.get('/api/health', (_req, res) => {
   });
 });
 
+app.use('/api/provinces', provincesRouter);
 app.use('/api/destinations', destinationsRouter);
 
 // Global error handler
