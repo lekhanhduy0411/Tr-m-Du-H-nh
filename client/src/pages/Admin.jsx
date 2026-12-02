@@ -17,6 +17,7 @@ import {
   REGION_OPTIONS,
   SOUNDSCAPE_LABELS,
 } from '../data/fallbackDestinations';
+import { CULTURAL_REGION_LIST } from '../data/vietnam64Regions';
 import {
   API_BASE_URL,
   createDestination,
@@ -31,7 +32,7 @@ import VietnamAtlas from '../components/VietnamAtlas';
 
 const ADMIN_SESSION_KEY = 'editorial-admin-pin';
 
-const CURATED_SWATCHES = ['#2D6A4F', '#B85A3A', '#9B2226', '#1D4E89', '#C49A45', '#D97706', '#4A5568'];
+const CURATED_SWATCHES = ['#C9A66B', '#8C3B2B', '#2D6A4F', '#B85A3A', '#1D4E89', '#C49A45', '#6B7280'];
 
 function slugifyVietnamese(str) {
   return String(str || '')
@@ -51,6 +52,8 @@ function createEmptyForm() {
     name: '',
     location: '',
     region: 'Trung',
+    provinceCode: '',
+    culturalRegion: 'mien-trung',
     coordinates: '16°00\'00"N 108°00\'00"E',
     mapPosition: { x: 46, y: 48 },
     accentColor: '#2D6A4F',
@@ -66,6 +69,9 @@ function createEmptyForm() {
     story: [''],
     gallery: [{ url: '', caption: '', cameraSpec: '' }],
     localTips: [{ title: '', detail: '' }],
+    goldenMoment: { time: '', title: '', climateNote: '' },
+    threeExperiences: { scenery: '', culture: '', cuisine: '' },
+    nearbyDestinations: [],
   };
 }
 
@@ -76,6 +82,8 @@ function mapDestinationToForm(dest) {
     name: dest.name || '',
     location: dest.location || '',
     region: dest.region || 'Trung',
+    provinceCode: dest.provinceCode || '',
+    culturalRegion: dest.culturalRegion || 'mien-trung',
     coordinates: dest.coordinates || '',
     mapPosition: {
       x: dest.mapPosition?.x ?? 50,
@@ -107,6 +115,19 @@ function mapDestinationToForm(dest) {
             detail: t.detail || '',
           }))
         : [{ title: '', detail: '' }],
+    goldenMoment: {
+      time: dest.goldenMoment?.time || '',
+      title: dest.goldenMoment?.title || '',
+      climateNote: dest.goldenMoment?.climateNote || '',
+    },
+    threeExperiences: {
+      scenery: dest.threeExperiences?.scenery || '',
+      culture: dest.threeExperiences?.culture || '',
+      cuisine: dest.threeExperiences?.cuisine || '',
+    },
+    nearbyDestinations: Array.isArray(dest.nearbyDestinations)
+      ? dest.nearbyDestinations.map((n) => ({ ...n }))
+      : [],
   };
 }
 
@@ -248,6 +269,8 @@ export default function Admin() {
         name: form.name.trim(),
         location: form.location.trim(),
         region: form.region,
+        provinceCode: (form.provinceCode || '').trim(),
+        culturalRegion: form.culturalRegion || 'mien-trung',
         coordinates: form.coordinates.trim(),
         mapPosition: {
           x: Number(form.mapPosition.x) || 50,
@@ -277,6 +300,17 @@ export default function Admin() {
             detail: t.detail.trim(),
           }))
           .filter((t) => t.title && t.detail),
+        goldenMoment: {
+          time: (form.goldenMoment?.time || '').trim(),
+          title: (form.goldenMoment?.title || '').trim(),
+          climateNote: (form.goldenMoment?.climateNote || '').trim(),
+        },
+        threeExperiences: {
+          scenery: (form.threeExperiences?.scenery || '').trim(),
+          culture: (form.threeExperiences?.culture || '').trim(),
+          cuisine: (form.threeExperiences?.cuisine || '').trim(),
+        },
+        nearbyDestinations: Array.isArray(form.nearbyDestinations) ? form.nearbyDestinations : [],
       };
 
       let saved;
@@ -399,7 +433,7 @@ export default function Admin() {
               </div>
 
               {authError && (
-                <p className="border-l-2 border-[#B91C1C] pl-3 text-xs text-[#B91C1C]">
+                <p className="border-l-2 border-[#8C3B2B] pl-3 text-xs text-[#E07A5F]">
                   {authError}
                 </p>
               )}
@@ -407,7 +441,7 @@ export default function Admin() {
               <button
                 type="submit"
                 disabled={authBusy}
-                className="flex min-h-[46px] w-full items-center justify-center bg-[var(--accent)] px-5 text-sm font-medium text-[#FAF9F5] transition-opacity hover:opacity-90 disabled:opacity-50"
+                className="flex min-h-[46px] w-full items-center justify-center bg-[var(--accent)] px-5 text-sm font-medium text-[#0B0A09] transition-opacity hover:opacity-90 disabled:opacity-50"
               >
                 {authBusy ? 'Đang xác thực...' : 'Mở khóa phòng biên tập'}
               </button>
@@ -420,12 +454,12 @@ export default function Admin() {
 
   return (
     <CurtainTransition>
-      <div className="mx-auto min-h-screen max-w-[1440px] px-4 pt-24 pb-20 sm:px-8">
+      <div className="mx-auto min-h-screen max-w-7xl px-6 pt-28 pb-24 md:px-12">
         {/* Top Toolbar */}
         <div className="flex flex-col justify-between gap-4 border-b border-[var(--border-hairline)] pb-6 lg:flex-row lg:items-end">
           <div>
-            <p className="text-xs text-[var(--text-muted)]">Quản trị nội dung biên tập</p>
-            <h1 className="font-editorial mt-1 text-3xl font-medium text-[var(--text-primary)] sm:text-4xl">
+            <p className="label-mono text-[#C9A66B]">NOIR HERITAGE // EDITORIAL STUDIO</p>
+            <h1 className="font-editorial mt-2 text-3xl font-normal text-[var(--text-primary)] sm:text-4xl">
               Hồ sơ Địa danh Việt Nam
             </h1>
           </div>
@@ -434,7 +468,7 @@ export default function Admin() {
             <button
               type="button"
               onClick={handleCreateNew}
-              className="inline-flex min-h-[44px] items-center gap-2 bg-[var(--accent)] px-4 text-xs font-medium text-[#FAF9F5] transition-opacity hover:opacity-90"
+              className="inline-flex min-h-[44px] items-center gap-2 bg-[var(--accent)] px-4 text-xs font-medium text-[#0B0A09] transition-opacity hover:opacity-90"
             >
               <Plus className="h-4 w-4" strokeWidth={1.5} />
               <span>Thêm địa danh mới</span>
@@ -489,7 +523,7 @@ export default function Admin() {
           <div
             className={`mt-5 flex items-center gap-2 border px-4 py-3 text-xs ${
               statusMsg.type === 'error'
-                ? 'border-[#B91C1C]/40 bg-[#B91C1C]/10 text-[#B91C1C]'
+                ? 'border-[#8C3B2B] bg-[#8C3B2B]/15 text-[#E07A5F]'
                 : 'border-[var(--accent)]/40 bg-[var(--bg-surface)] text-[var(--text-primary)]'
             }`}
           >
@@ -597,6 +631,38 @@ export default function Admin() {
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
                   <label className="mb-1.5 block text-xs text-[var(--text-secondary)]">
+                    Mã vùng 64 (provinceCode, vd: 54/64)
+                  </label>
+                  <input
+                    type="text"
+                    value={form.provinceCode}
+                    onChange={(e) => updateField('provinceCode', e.target.value)}
+                    placeholder="54/64"
+                    className="tabular-meta min-h-[44px] w-full border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 text-sm focus:border-[var(--accent)] focus:outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label className="mb-1.5 block text-xs text-[var(--text-secondary)]">
+                    Vùng văn hóa – địa lý (7 vùng)
+                  </label>
+                  <select
+                    value={form.culturalRegion}
+                    onChange={(e) => updateField('culturalRegion', e.target.value)}
+                    className="min-h-[44px] w-full border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 text-sm focus:border-[var(--accent)] focus:outline-none"
+                  >
+                    {CULTURAL_REGION_LIST.map((cr) => (
+                      <option key={cr.id} value={cr.id}>
+                        {cr.labelVi}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label className="mb-1.5 block text-xs text-[var(--text-secondary)]">
                     Tọa độ GPS *
                   </label>
                   <input
@@ -652,7 +718,7 @@ export default function Admin() {
                         type="button"
                         onClick={() => updateField('accentColor', swatch)}
                         aria-label={`Chọn sắc độ ${swatch}`}
-                        className="h-7 w-7 border border-black/15 transition-transform hover:scale-110"
+                        className="h-7 w-7 border border-[var(--border-gold)] transition-transform hover:scale-110"
                         style={{ backgroundColor: swatch }}
                       />
                     ))}
@@ -694,7 +760,7 @@ export default function Admin() {
                         onClick={() => toggleMonth(m.num)}
                         className={`tabular-meta h-10 min-w-[44px] border text-xs transition-colors ${
                           active
-                            ? 'border-[var(--accent)] bg-[var(--accent)] text-[#FAF9F5]'
+                            ? 'border-[var(--accent)] bg-[var(--accent)] font-medium text-[#0B0A09]'
                             : 'border-[var(--border-hairline)] text-[var(--text-secondary)]'
                         }`}
                       >
@@ -896,13 +962,120 @@ export default function Admin() {
                           )
                         }
                         aria-label="Xóa đoạn văn"
-                        className="flex h-11 w-11 shrink-0 items-center justify-center border border-[var(--border-hairline)] text-[var(--text-muted)] hover:text-[#B91C1C]"
+                        className="flex h-11 w-11 shrink-0 items-center justify-center border border-[var(--border-hairline)] text-[var(--text-muted)] hover:border-[#8C3B2B] hover:text-[#E07A5F]"
                       >
                         <Trash2 className="h-4 w-4" strokeWidth={1.5} />
                       </button>
                     )}
                   </div>
                 ))}
+              </div>
+            </fieldset>
+
+            {/* 3B. Noir Heritage Optional Metadata: Golden Moment & 3 Experiences */}
+            <fieldset className="space-y-5 border border-[var(--border-hairline)] bg-[var(--bg-elevated)] p-6">
+              <legend className="px-2 text-xs font-medium text-[var(--text-primary)]">
+                Khoảnh khắc Vàng &amp; 3 Trải nghiệm Tinh túy (tùy chọn)
+              </legend>
+
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label className="mb-1.5 block text-xs text-[var(--text-secondary)]">
+                    Khung giờ vàng (goldenMoment.time)
+                  </label>
+                  <input
+                    type="text"
+                    value={form.goldenMoment.time}
+                    onChange={(e) =>
+                      updateField('goldenMoment', { ...form.goldenMoment, time: e.target.value })
+                    }
+                    placeholder="17:15 – 18:10"
+                    className="tabular-meta min-h-[44px] w-full border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 text-sm focus:border-[var(--accent)] focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label className="mb-1.5 block text-xs text-[var(--text-secondary)]">
+                    Tên khoảnh khắc (goldenMoment.title)
+                  </label>
+                  <input
+                    type="text"
+                    value={form.goldenMoment.title}
+                    onChange={(e) =>
+                      updateField('goldenMoment', { ...form.goldenMoment, title: e.target.value })
+                    }
+                    placeholder="Chạng vạng rọi qua tán cổ thụ..."
+                    className="min-h-[44px] w-full border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 text-sm focus:border-[var(--accent)] focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="mb-1.5 block text-xs text-[var(--text-secondary)]">
+                  Ghi chú khí hậu (goldenMoment.climateNote)
+                </label>
+                <input
+                  type="text"
+                  value={form.goldenMoment.climateNote}
+                  onChange={(e) =>
+                    updateField('goldenMoment', {
+                      ...form.goldenMoment,
+                      climateNote: e.target.value,
+                    })
+                  }
+                  placeholder="Gió biển dịu mát, ít mưa từ tháng 11 đến tháng 3..."
+                  className="min-h-[44px] w-full border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 text-sm focus:border-[var(--accent)] focus:outline-none"
+                />
+              </div>
+
+              <div className="grid grid-cols-1 gap-4 border-t border-[var(--border-hairline)] pt-4">
+                <div>
+                  <label className="mb-1.5 block text-xs text-[var(--text-secondary)]">
+                    01 · Không gian &amp; Cảnh sắc (threeExperiences.scenery)
+                  </label>
+                  <textarea
+                    rows={2}
+                    value={form.threeExperiences.scenery}
+                    onChange={(e) =>
+                      updateField('threeExperiences', {
+                        ...form.threeExperiences,
+                        scenery: e.target.value,
+                      })
+                    }
+                    className="w-full border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-3 text-sm focus:border-[var(--accent)] focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label className="mb-1.5 block text-xs text-[var(--text-secondary)]">
+                    02 · Nhịp sống &amp; Văn hóa (threeExperiences.culture)
+                  </label>
+                  <textarea
+                    rows={2}
+                    value={form.threeExperiences.culture}
+                    onChange={(e) =>
+                      updateField('threeExperiences', {
+                        ...form.threeExperiences,
+                        culture: e.target.value,
+                      })
+                    }
+                    className="w-full border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-3 text-sm focus:border-[var(--accent)] focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label className="mb-1.5 block text-xs text-[var(--text-secondary)]">
+                    03 · Hương vị Vùng miền (threeExperiences.cuisine)
+                  </label>
+                  <textarea
+                    rows={2}
+                    value={form.threeExperiences.cuisine}
+                    onChange={(e) =>
+                      updateField('threeExperiences', {
+                        ...form.threeExperiences,
+                        cuisine: e.target.value,
+                      })
+                    }
+                    className="w-full border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-3 text-sm focus:border-[var(--accent)] focus:outline-none"
+                  />
+                </div>
               </div>
             </fieldset>
 
@@ -978,7 +1151,7 @@ export default function Admin() {
                         )
                       }
                       aria-label="Xóa ảnh khỏi thư viện"
-                      className="flex h-10 items-center justify-center border border-[var(--border-hairline)] text-[var(--text-muted)] hover:text-[#B91C1C] sm:col-span-1"
+                      className="flex h-10 items-center justify-center border border-[var(--border-hairline)] text-[var(--text-muted)] hover:border-[#8C3B2B] hover:text-[#E07A5F] sm:col-span-1"
                     >
                       <Trash2 className="h-3.5 w-3.5" strokeWidth={1.5} />
                     </button>
@@ -1038,7 +1211,7 @@ export default function Admin() {
                         )
                       }
                       aria-label="Xóa lưu ý"
-                      className="flex h-10 items-center justify-center border border-[var(--border-hairline)] text-[var(--text-muted)] hover:text-[#B91C1C] sm:col-span-1"
+                      className="flex h-10 items-center justify-center border border-[var(--border-hairline)] text-[var(--text-muted)] hover:border-[#8C3B2B] hover:text-[#E07A5F] sm:col-span-1"
                     >
                       <Trash2 className="h-3.5 w-3.5" strokeWidth={1.5} />
                     </button>
@@ -1052,7 +1225,7 @@ export default function Admin() {
               <button
                 type="submit"
                 disabled={saving}
-                className="inline-flex min-h-[46px] items-center gap-2 bg-[var(--accent)] px-6 text-sm font-medium text-[#FAF9F5] transition-opacity hover:opacity-90 disabled:opacity-50"
+                className="inline-flex min-h-[46px] items-center gap-2 bg-[var(--accent)] px-6 text-sm font-medium text-[#0B0A09] transition-opacity hover:opacity-90 disabled:opacity-50"
               >
                 <Save className="h-4 w-4" strokeWidth={1.5} />
                 <span>
@@ -1069,7 +1242,7 @@ export default function Admin() {
                   type="button"
                   onClick={handleDelete}
                   disabled={deleting}
-                  className="inline-flex min-h-[46px] items-center gap-2 border border-[#B91C1C]/40 px-5 text-xs font-medium text-[#B91C1C] transition-colors hover:bg-[#B91C1C] hover:text-white disabled:opacity-50"
+                  className="inline-flex min-h-[46px] items-center gap-2 border border-[#8C3B2B] px-5 text-xs font-medium text-[#E07A5F] transition-colors hover:bg-[#8C3B2B] hover:text-[#EDE8DF] disabled:opacity-50"
                 >
                   <Trash2 className="h-4 w-4" strokeWidth={1.5} />
                   <span>{deleting ? 'Đang xóa...' : 'Xóa địa danh này'}</span>
@@ -1079,13 +1252,13 @@ export default function Admin() {
           </form>
 
           {/* LIVE CARD PREVIEW PANEL (Sticky on Desktop) */}
-          <aside className="space-y-6 xl:sticky xl:top-24 xl:col-span-5">
+          <aside className="space-y-6 xl:sticky xl:top-28 xl:col-span-5">
             <div className="border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5">
               <div className="mb-4 flex items-center justify-between border-b border-[var(--border-hairline)] pb-3">
                 <div>
-                  <p className="text-[11px] text-[var(--text-muted)]">Xem trước thời gian thực</p>
-                  <h2 className="font-editorial text-2xl font-medium text-[var(--text-primary)]">
-                    Live Card Preview
+                  <p className="label-mono !text-[10px] text-[#C9A66B]">Xem trước thời gian thực</p>
+                  <h2 className="font-editorial mt-1 text-2xl font-normal text-[var(--text-primary)]">
+                    Live Museum Card
                   </h2>
                 </div>
                 <div className="flex items-center gap-2">
@@ -1093,13 +1266,13 @@ export default function Admin() {
                     {form.accentColor}
                   </span>
                   <span
-                    className="h-5 w-5 border border-black/15"
+                    className="h-5 w-5 border border-[var(--border-gold)]"
                     style={{ backgroundColor: form.accentColor }}
                   />
                 </div>
               </div>
 
-              <DestinationCard destination={form} previewOnly variant="featured" index={0} />
+              <DestinationCard destination={form} previewOnly index={0} />
 
               {/* Live Quote Preview Strip */}
               <div

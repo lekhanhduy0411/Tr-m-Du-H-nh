@@ -1,25 +1,42 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, Bookmark, Trash2, X } from 'lucide-react';
 import { useJournal } from '../context/JournalContext';
 import { useDestinations } from '../context/DestinationsContext';
-import { useTheme } from '../context/ThemeContext';
-import { REGION_OPTIONS } from '../data/fallbackDestinations';
+import { useLanguage } from '../context/LanguageContext';
+import { CULTURAL_REGION_LIST, inferCulturalRegion } from '../data/vietnam64Regions';
+import { EASE_NOIR } from '../utils/motion';
+import { lockScroll, unlockScroll } from '../utils/scroll';
+import RegionalMotifBadge from './motifs/RegionalMotifBadge';
 
+// Noir Heritage Travel Journal Slide-Over Drawer (#161412, antique-brass borders, groups saved items by 7 cultural regions)
 export default function JournalDrawer() {
   const { savedSlugs, toggleSaved, clearJournal, drawerOpen, setDrawerOpen } = useJournal();
   const { destinations } = useDestinations();
-  const { setCurtainColor } = useTheme();
+  const { lang, t } = useLanguage();
 
-  const groupedByRegion = useMemo(() => {
+  useEffect(() => {
+    if (!drawerOpen) return undefined;
+    lockScroll();
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setDrawerOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      unlockScroll();
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [drawerOpen, setDrawerOpen]);
+
+  const groupedByCulturalRegion = useMemo(() => {
     const savedItems = savedSlugs
       .map((slug) => destinations.find((d) => d.slug === slug))
       .filter(Boolean);
 
-    return REGION_OPTIONS.map((region) => ({
+    return CULTURAL_REGION_LIST.map((region) => ({
       region,
-      items: savedItems.filter((item) => item.region === region),
+      items: savedItems.filter((item) => inferCulturalRegion(item) === region.id),
     })).filter((group) => group.items.length > 0);
   }, [savedSlugs, destinations]);
 
@@ -27,43 +44,41 @@ export default function JournalDrawer() {
     <AnimatePresence>
       {drawerOpen && (
         <>
-          {/* Scrim backdrop */}
           <motion.div
             key="journal-backdrop"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
+            transition={{ duration: 0.35 }}
             onClick={() => setDrawerOpen(false)}
-            className="fixed inset-0 z-[60] bg-[#111315]/55 backdrop-blur-[2px]"
+            className="fixed inset-0 z-[65] bg-[#0B0A09]/75 backdrop-blur-sm"
           />
 
-          {/* Slide-over panel */}
           <motion.aside
             key="journal-panel"
             role="dialog"
             aria-modal="true"
-            aria-label="Sổ tay hành trình"
+            aria-label={t.journalTitle}
             initial={{ x: '100%' }}
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
-            transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.75, ease: EASE_NOIR }}
             data-lenis-prevent
-            className="fixed top-0 right-0 bottom-0 z-[65] flex w-full max-w-md flex-col border-l border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--text-primary)]"
+            className="fixed top-0 right-0 bottom-0 z-[70] flex w-full max-w-md flex-col border-l border-[var(--border-brass)] bg-[#161412] text-[#EDE8DF]"
           >
             {/* Header */}
-            <div className="flex items-center justify-between border-b border-[var(--border-hairline)] px-6 py-5">
+            <div className="flex items-center justify-between border-b border-[var(--border-brass)] px-6 py-5">
               <div>
-                <h2 className="font-editorial text-2xl font-medium">Sổ tay hành trình</h2>
-                <p className="mt-0.5 text-xs text-[var(--text-muted)]">
-                  Gom gọn địa danh đã lưu theo vùng miền và mùa đẹp
-                </p>
+                <h2 className="font-editorial text-2xl font-normal text-[#EDE8DF]">
+                  {t.journalTitle}
+                </h2>
+                <p className="mt-1 text-xs text-[#968E82]">{t.journalSubtitle}</p>
               </div>
               <button
                 type="button"
                 onClick={() => setDrawerOpen(false)}
-                aria-label="Đóng sổ tay hành trình"
-                className="flex h-11 w-11 items-center justify-center border border-[var(--border-hairline)] text-[var(--text-secondary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--text-primary)]"
+                aria-label={t.menuClose}
+                className="flex h-11 w-11 items-center justify-center border border-[var(--border-brass)] text-[#968E82] transition-colors hover:border-[#C9A66B] hover:text-[#C9A66B]"
               >
                 <X className="h-4 w-4" strokeWidth={1.5} />
               </button>
@@ -71,29 +86,29 @@ export default function JournalDrawer() {
 
             {/* Body */}
             <div className="flex-1 overflow-y-auto px-6 py-6">
-              {groupedByRegion.length === 0 ? (
+              {groupedByCulturalRegion.length === 0 ? (
                 <div className="flex h-full flex-col items-center justify-center py-12 text-center">
-                  <div className="mb-4 flex h-12 w-12 items-center justify-center border border-[var(--border-hairline)] text-[var(--text-muted)]">
+                  <div className="mb-5 flex h-12 w-12 items-center justify-center border border-[var(--border-brass)] text-[#C9A66B]">
                     <Bookmark className="h-5 w-5" strokeWidth={1.5} />
                   </div>
-                  <p className="font-editorial text-2xl text-[var(--text-primary)]">
-                    Sổ tay còn bỏ ngỏ
-                  </p>
-                  <p className="mt-2 max-w-xs text-sm text-[var(--text-muted)]">
-                    Bấm nút Lưu vào sổ tay ở bất kỳ địa danh nào để tạo danh sách khám phá riêng của
-                    bạn theo từng vùng miền.
+                  <p className="font-editorial text-2xl text-[#EDE8DF]">{t.journalEmptyTitle}</p>
+                  <p className="mt-2.5 max-w-xs text-sm leading-relaxed text-[#968E82]">
+                    {t.journalEmptyBody}
                   </p>
                 </div>
               ) : (
                 <div className="space-y-8">
-                  {groupedByRegion.map(({ region, items }) => (
-                    <section key={region}>
-                      <div className="mb-3 flex items-center justify-between border-b border-[var(--border-hairline)] pb-2">
-                        <h3 className="text-xs font-medium text-[var(--text-primary)]">
-                          Miền {region}
-                        </h3>
-                        <span className="tabular-meta text-xs text-[var(--text-muted)]">
-                          {items.length} địa danh
+                  {groupedByCulturalRegion.map(({ region, items }) => (
+                    <section key={region.id}>
+                      <div className="mb-3 flex items-center justify-between gap-2 border-b border-[var(--border-brass)] pb-2.5">
+                        <div className="flex min-w-0 items-center gap-2.5">
+                          <RegionalMotifBadge culturalRegion={region.id} size={18} />
+                          <h3 className="label-mono truncate text-[#C9A66B]">
+                            {lang === 'en' ? region.labelEn : region.labelVi}
+                          </h3>
+                        </div>
+                        <span className="tabular-meta shrink-0 text-xs text-[#968E82]">
+                          {items.length} {t.menuSavedUnit}
                         </span>
                       </div>
 
@@ -101,33 +116,28 @@ export default function JournalDrawer() {
                         {items.map((dest) => (
                           <li
                             key={dest.slug}
-                            className="flex items-start justify-between gap-3 border border-[var(--border-hairline)] bg-[var(--bg-elevated)] p-3.5"
+                            className="flex items-start justify-between gap-3 border border-[var(--border-brass)] bg-[#0B0A09]/70 p-4 transition-colors hover:border-[var(--border-brass-strong)]"
                           >
                             <Link
                               to={`/dia-danh/${dest.slug}`}
-                              onClick={() => {
-                                setCurtainColor(dest.accentColor);
-                                setDrawerOpen(false);
-                              }}
+                              onClick={() => setDrawerOpen(false)}
                               className="group min-w-0 flex-1"
                             >
                               <div className="flex items-center gap-2">
-                                <span
-                                  className="h-2 w-2 shrink-0 rounded-full"
-                                  style={{ backgroundColor: dest.accentColor }}
-                                />
-                                <p className="font-editorial truncate text-xl font-medium text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent)]">
+                                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#8C3B2B]" />
+                                <p className="font-editorial truncate text-xl font-normal text-[#EDE8DF] transition-colors group-hover:text-[#C9A66B]">
                                   {dest.name}
                                 </p>
                                 <ArrowUpRight
-                                  className="h-3.5 w-3.5 shrink-0 text-[var(--text-muted)] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                                  className="h-3.5 w-3.5 shrink-0 text-[#C9A66B] opacity-70 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100"
                                   strokeWidth={1.5}
                                 />
                               </div>
-                              <p className="mt-1 text-xs text-[var(--text-secondary)]">
+                              <p className="mt-1 text-xs text-[#968E82]">
+                                {dest.provinceCode ? `${dest.provinceCode} · ` : ''}
                                 {dest.location}
                               </p>
-                              <p className="mt-1.5 text-[11px] text-[var(--text-muted)]">
+                              <p className="mt-1.5 text-[11px] text-[#968E82]/80">
                                 {dest.bestSeason}
                               </p>
                             </Link>
@@ -135,8 +145,8 @@ export default function JournalDrawer() {
                             <button
                               type="button"
                               onClick={() => toggleSaved(dest.slug)}
-                              aria-label={`Bỏ lưu ${dest.name}`}
-                              className="flex h-11 w-11 shrink-0 items-center justify-center text-[var(--text-muted)] transition-colors hover:text-[var(--text-primary)]"
+                              aria-label={`${t.bookmarkSaved}: ${dest.name}`}
+                              className="flex h-11 w-11 shrink-0 items-center justify-center text-[#968E82] transition-colors hover:text-[#EDE8DF]"
                             >
                               <Trash2 className="h-4 w-4" strokeWidth={1.5} />
                             </button>
@@ -150,17 +160,17 @@ export default function JournalDrawer() {
             </div>
 
             {/* Footer */}
-            {groupedByRegion.length > 0 && (
-              <div className="flex items-center justify-between border-t border-[var(--border-hairline)] px-6 py-4 text-xs">
-                <span className="tabular-meta text-[var(--text-muted)]">
-                  Đã lưu trên trình duyệt ({savedSlugs.length})
+            {groupedByCulturalRegion.length > 0 && (
+              <div className="flex items-center justify-between border-t border-[var(--border-brass)] px-6 py-4 text-xs">
+                <span className="tabular-meta text-[#968E82]">
+                  {t.journalStored} ({savedSlugs.length})
                 </span>
                 <button
                   type="button"
                   onClick={clearJournal}
-                  className="min-h-[44px] px-3 text-[var(--text-secondary)] underline-offset-4 transition-colors hover:text-[var(--text-primary)] hover:underline"
+                  className="min-h-[44px] px-3 text-[#C9A66B] underline-offset-4 transition-colors hover:text-[#EDE8DF] hover:underline"
                 >
-                  Xóa toàn bộ
+                  {t.journalClearAll}
                 </button>
               </div>
             )}

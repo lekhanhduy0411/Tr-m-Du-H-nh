@@ -1,10 +1,10 @@
 import { motion } from 'framer-motion';
-import { useTheme } from '../context/ThemeContext';
 import { useReducedMotionPreference } from '../hooks/useReducedMotionPreference';
-import { EASE } from '../lib/motion';
+import { EASE_NOIR, navState } from '../utils/motion';
 
+// Restrained Noir Heritage page transition: quiet obsidian dissolve with a fine brass hairline veil.
+// Animates opacity ONLY on the page root so position: sticky descendants never break.
 export default function CurtainTransition({ children }) {
-  const { curtainColor } = useTheme();
   const reducedMotion = useReducedMotionPreference();
 
   if (reducedMotion) {
@@ -13,20 +13,11 @@ export default function CurtainTransition({ children }) {
 
   return (
     <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1, transition: { duration: 0.5, delay: 0.18, ease: EASE } }}
-      exit={{ opacity: 0, transition: { duration: 0.3, ease: EASE } }}
+      initial={navState.navigated ? { opacity: 0 } : false}
+      animate={{ opacity: 1, transition: { duration: 0.72, ease: EASE_NOIR } }}
+      exit={{ opacity: 0, transition: { duration: 0.45, ease: EASE_NOIR } }}
       className="relative"
     >
-      {/* Curtain: sweeps up on enter, drops back down on exit, tinted with the destination hue */}
-      <motion.div
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-[65]"
-        style={{ backgroundColor: curtainColor, originY: 0 }}
-        initial={{ scaleY: 1 }}
-        animate={{ scaleY: 0, transition: { duration: 0.75, ease: EASE } }}
-        exit={{ scaleY: 1, originY: 1, transition: { duration: 0.5, ease: EASE } }}
-      />
       {children}
     </motion.div>
   );

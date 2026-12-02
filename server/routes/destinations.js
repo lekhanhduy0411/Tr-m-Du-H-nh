@@ -1,6 +1,11 @@
 import express from 'express';
 import mongoose from 'mongoose';
-import Destination, { MOODS, REGIONS, SOUNDSCAPE_TYPES } from '../models/Destination.js';
+import Destination, {
+  CULTURAL_REGIONS,
+  MOODS,
+  REGIONS,
+  SOUNDSCAPE_TYPES,
+} from '../models/Destination.js';
 import adminAuth from '../middleware/adminAuth.js';
 import { SEED_DESTINATIONS } from '../seed.js';
 
@@ -56,11 +61,43 @@ function sanitizeDestinationPayload(body) {
         .filter((t) => t.title && t.detail)
     : [];
 
+  const goldenMoment = {
+    time: String(body.goldenMoment?.time || '').trim(),
+    title: String(body.goldenMoment?.title || '').trim(),
+    climateNote: String(body.goldenMoment?.climateNote || '').trim(),
+  };
+
+  const threeExperiences = {
+    scenery: String(body.threeExperiences?.scenery || '').trim(),
+    culture: String(body.threeExperiences?.culture || '').trim(),
+    cuisine: String(body.threeExperiences?.cuisine || '').trim(),
+  };
+
+  const nearbyDestinations = Array.isArray(body.nearbyDestinations)
+    ? body.nearbyDestinations
+        .map((n) => ({
+          name: String(n?.name || '').trim(),
+          slug: String(n?.slug || '')
+            .trim()
+            .toLowerCase(),
+          provinceCode: String(n?.provinceCode || '').trim(),
+          distanceKm: Math.max(0, Number(n?.distanceKm) || 0),
+          travelNote: String(n?.travelNote || '').trim(),
+        }))
+        .filter((n) => n.name)
+    : [];
+
+  const culturalRegion = CULTURAL_REGIONS.includes(body.culturalRegion)
+    ? body.culturalRegion
+    : '';
+
   return {
     slug,
     name: String(body.name || '').trim(),
     location: String(body.location || '').trim(),
     region: REGIONS.includes(body.region) ? body.region : 'Trung',
+    provinceCode: String(body.provinceCode || '').trim(),
+    culturalRegion,
     coordinates: String(body.coordinates || '').trim(),
     mapPosition: {
       x: Math.min(100, Math.max(0, Number.isFinite(mapX) ? mapX : 50)),
@@ -83,6 +120,9 @@ function sanitizeDestinationPayload(body) {
     story,
     gallery,
     localTips,
+    goldenMoment,
+    threeExperiences,
+    nearbyDestinations,
   };
 }
 

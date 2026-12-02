@@ -1,17 +1,16 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Bookmark, Compass, Menu, Moon, SlidersHorizontal, Sun, X } from 'lucide-react';
-import { useTheme } from '../context/ThemeContext';
-import { useJournal } from '../context/JournalContext';
+import { useLanguage } from '../context/LanguageContext';
+import { useSound } from '../context/SoundContext';
 
-export default function Navbar({ onOpenAtlas }) {
-  const { isDark, toggleTheme } = useTheme();
-  const { savedCount, setDrawerOpen } = useJournal();
+// 3-Anchor Minimalist Noir Heritage Navbar (h-20, z-40):
+// Left: VI / EN switcher + quiet Web Audio waveform toggle (OFF by default)
+// Center: DẢI ĐẤT wordmark | Right: MỤC LỤC / INDEX + 2 antique-brass lines.
+export default function Navbar({ menuOpen, onToggleMenu }) {
+  const { lang, setLang, t } = useLanguage();
+  const { enabled: soundEnabled, toggleSound, playMicroSfx } = useSound();
   const location = useLocation();
   const [scrolled, setScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
-  const isHomeTop = location.pathname === '/' && !scrolled;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 36);
@@ -20,210 +19,124 @@ export default function Navbar({ onOpenAtlas }) {
     return () => window.removeEventListener('scroll', onScroll);
   }, [location.pathname]);
 
-  useEffect(() => {
-    setMobileMenuOpen(false);
-  }, [location.pathname]);
+  const solid = scrolled || menuOpen || location.pathname !== '/';
+
+  const handleToggleMenu = () => {
+    playMicroSfx('paper');
+    onToggleMenu(!menuOpen);
+  };
 
   return (
     <header
-      className={`fixed top-0 right-0 left-0 z-50 transition-[background-color,border-color,color] duration-300 ${
-        isHomeTop
-          ? 'border-b border-white/12 bg-gradient-to-b from-[#111315]/55 to-transparent text-[#F7F5F0]'
-          : 'border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)]/92 text-[var(--text-primary)] backdrop-blur-md'
+      className={`fixed top-0 right-0 left-0 z-40 h-20 transition-[background-color,border-color,backdrop-filter] duration-500 ${
+        solid
+          ? 'border-b border-[rgba(212,175,118,0.14)] bg-[#0B0A09]/85 backdrop-blur-md'
+          : 'border-b border-transparent bg-gradient-to-b from-[#0B0A09]/75 to-transparent'
       }`}
     >
-      <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-4 sm:px-8">
-        {/* Editorial Wordmark */}
-        <Link
-          to="/"
-          className="flex min-h-[44px] items-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
-        >
-          <span className="font-editorial text-2xl font-medium tracking-[-0.01em]">
-            Dải Đất
-          </span>
-          <span
-            aria-hidden="true"
-            className={`hidden h-4 w-[1px] sm:block ${
-              isHomeTop ? 'bg-white/30' : 'bg-[var(--border-strong)]'
-            }`}
-          />
-          <span
-            className={`hidden text-xs sm:inline ${
-              isHomeTop ? 'text-white/75' : 'text-[var(--text-muted)]'
-            }`}
+      <div className="mx-auto grid h-full max-w-7xl grid-cols-3 items-center px-6 md:px-12">
+        {/* Left Anchor: VI / EN + Subtle Sound Waveform Toggle */}
+        <div className="flex items-center gap-3 sm:gap-5">
+          <div
+            role="group"
+            aria-label="Language switcher"
+            className="label-mono inline-flex items-center gap-0.5"
           >
-            Biên niên cảnh sắc Việt Nam
-          </span>
-        </Link>
-
-        {/* Desktop Quiet Controls */}
-        <nav aria-label="Điều hướng chính" className="hidden items-center gap-1 md:flex">
-          <Link
-            to="/"
-            className={`flex min-h-[44px] items-center px-3 text-xs font-medium transition-colors ${
-              isHomeTop
-                ? 'text-white/85 hover:text-white'
-                : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-            }`}
-          >
-            Khám phá
-          </Link>
-
-          <button
-            type="button"
-            onClick={onOpenAtlas}
-            className={`flex min-h-[44px] items-center gap-1.5 px-3 text-xs font-medium transition-colors ${
-              isHomeTop
-                ? 'text-white/85 hover:text-white'
-                : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-            }`}
-          >
-            <Compass className="h-4 w-4" strokeWidth={1.5} />
-            <span>Bản đồ tọa độ</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setDrawerOpen(true)}
-            className={`flex min-h-[44px] items-center gap-1.5 px-3 text-xs font-medium transition-colors ${
-              isHomeTop
-                ? 'text-white/85 hover:text-white'
-                : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-            }`}
-          >
-            <Bookmark className="h-4 w-4" strokeWidth={1.5} />
-            <span>Sổ tay</span>
-            <span
-              className={`tabular-meta text-[11px] ${
-                isHomeTop ? 'text-white/70' : 'text-[var(--text-muted)]'
+            <button
+              type="button"
+              onClick={() => setLang('vi')}
+              aria-pressed={lang === 'vi'}
+              className={`min-h-[44px] min-w-[32px] px-1 transition-colors duration-300 ${
+                lang === 'vi' ? 'text-[#C9A66B]' : 'text-[#968E82] hover:text-[#EDE8DF]'
               }`}
             >
-              ({savedCount})
+              VI
+            </button>
+            <span aria-hidden="true" className="text-[#968E82]/35">
+              /
             </span>
-          </button>
+            <button
+              type="button"
+              onClick={() => setLang('en')}
+              aria-pressed={lang === 'en'}
+              className={`min-h-[44px] min-w-[32px] px-1 transition-colors duration-300 ${
+                lang === 'en' ? 'text-[#C9A66B]' : 'text-[#968E82] hover:text-[#EDE8DF]'
+              }`}
+            >
+              EN
+            </button>
+          </div>
 
-          <Link
-            to="/admin"
-            className={`flex min-h-[44px] items-center gap-1.5 px-3 text-xs transition-colors ${
-              isHomeTop
-                ? 'text-white/70 hover:text-white'
-                : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
-            }`}
-          >
-            <SlidersHorizontal className="h-3.5 w-3.5" strokeWidth={1.5} />
-            <span>Biên tập</span>
-          </Link>
+          <span aria-hidden="true" className="hidden h-3.5 w-px bg-[var(--border-brass)] sm:block" />
 
+          {/* Minimalist Sound Waveform Button (Default OFF) */}
           <button
             type="button"
-            onClick={toggleTheme}
-            aria-label={isDark ? 'Chuyển sang giao diện sáng' : 'Chuyển sang giao diện tối'}
-            className={`ml-2 flex h-11 w-11 items-center justify-center border transition-colors ${
-              isHomeTop
-                ? 'border-white/25 text-white hover:border-white/60'
-                : 'border-[var(--border-hairline)] text-[var(--text-secondary)] hover:border-[var(--accent)] hover:text-[var(--text-primary)]'
-            }`}
+            onClick={() => toggleSound()}
+            aria-label={t.soundNavToggle}
+            aria-pressed={soundEnabled}
+            className="group flex h-11 min-w-[44px] items-center justify-center gap-[3px] px-2 transition-colors"
+            title={soundEnabled ? t.soundPlaying : t.soundIdle}
           >
-            {isDark ? (
-              <Sun className="h-4 w-4" strokeWidth={1.5} />
-            ) : (
-              <Moon className="h-4 w-4" strokeWidth={1.5} />
-            )}
-          </button>
-        </nav>
-
-        {/* Mobile Actions (>= 44x44 touch targets) */}
-        <div className="flex items-center gap-1 md:hidden">
-          <button
-            type="button"
-            onClick={() => setDrawerOpen(true)}
-            aria-label="Mở sổ tay hành trình"
-            className="relative flex h-11 w-11 items-center justify-center"
-          >
-            <Bookmark className="h-4 w-4" strokeWidth={1.5} />
-            {savedCount > 0 && (
+            {[0.45, 0.95, 0.65, 0.8].map((h, i) => (
               <span
-                className="tabular-meta absolute top-2 right-1.5 flex h-4 min-w-[16px] items-center justify-center rounded-full px-1 text-[10px] text-[#FAF9F5]"
-                style={{ backgroundColor: 'var(--accent)' }}
-              >
-                {savedCount}
-              </span>
-            )}
+                key={i}
+                aria-hidden="true"
+                className="w-[1.5px] transition-all duration-500"
+                style={{
+                  height: soundEnabled ? `${Math.round(h * 14)}px` : '4px',
+                  backgroundColor: soundEnabled ? '#C9A66B' : '#968E82',
+                  animation: soundEnabled
+                    ? `pulse ${0.9 + i * 0.22}s ease-in-out infinite alternate`
+                    : 'none',
+                }}
+              />
+            ))}
           </button>
+        </div>
 
+        {/* Center Anchor: DẢI ĐẤT Wordmark */}
+        <div className="flex justify-center">
+          <Link
+            to="/"
+            onClick={() => {
+              if (menuOpen) onToggleMenu(false);
+            }}
+            className="font-editorial inline-flex min-h-[44px] items-center text-base font-normal tracking-[0.24em] text-[#EDE8DF] uppercase transition-colors hover:text-[#C9A66B] sm:text-lg"
+          >
+            {t.brand}
+          </Link>
+        </div>
+
+        {/* Right Anchor: MỤC LỤC / INDEX + 2 fine brass lines */}
+        <div className="flex justify-end">
           <button
             type="button"
-            onClick={toggleTheme}
-            aria-label={isDark ? 'Chuyển sang giao diện sáng' : 'Chuyển sang giao diện tối'}
-            className="flex h-11 w-11 items-center justify-center"
+            onClick={handleToggleMenu}
+            aria-expanded={menuOpen}
+            aria-label={menuOpen ? t.menuClose : t.menuOpen}
+            className="group inline-flex min-h-[44px] items-center gap-3.5 pl-3 text-[#EDE8DF] transition-colors hover:text-[#C9A66B]"
           >
-            {isDark ? (
-              <Sun className="h-4 w-4" strokeWidth={1.5} />
-            ) : (
-              <Moon className="h-4 w-4" strokeWidth={1.5} />
-            )}
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setMobileMenuOpen((v) => !v)}
-            aria-label="Mở trình đơn"
-            aria-expanded={mobileMenuOpen}
-            className="flex h-11 w-11 items-center justify-center"
-          >
-            {mobileMenuOpen ? (
-              <X className="h-5 w-5" strokeWidth={1.5} />
-            ) : (
-              <Menu className="h-5 w-5" strokeWidth={1.5} />
-            )}
+            <span className="label-mono hidden sm:inline">
+              {menuOpen ? t.menuClose : t.menuOpen}
+            </span>
+            <span aria-hidden="true" className="relative flex h-4 w-7 flex-col justify-center gap-1.5">
+              <span
+                className={`block h-px w-full bg-[#C9A66B] transition-transform duration-500 ease-[var(--ease-noir)] ${
+                  menuOpen ? 'translate-y-[3.5px] rotate-45' : 'group-hover:scale-x-90'
+                }`}
+              />
+              <span
+                className={`block h-px w-full bg-[#C9A66B] transition-transform duration-500 ease-[var(--ease-noir)] ${
+                  menuOpen
+                    ? '-translate-y-[3.5px] -rotate-45'
+                    : 'origin-right scale-x-75 group-hover:scale-x-100'
+                }`}
+              />
+            </span>
           </button>
         </div>
       </div>
-
-      {/* Mobile Dropdown Drawer */}
-      {mobileMenuOpen && (
-        <div className="border-t border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-4 py-4 text-[var(--text-primary)] md:hidden">
-          <div className="flex flex-col divide-y divide-[var(--border-hairline)]">
-            <Link
-              to="/"
-              onClick={() => setMobileMenuOpen(false)}
-              className="flex min-h-[48px] items-center text-sm font-medium"
-            >
-              Khám phá địa danh
-            </Link>
-            <button
-              type="button"
-              onClick={() => {
-                setMobileMenuOpen(false);
-                onOpenAtlas?.();
-              }}
-              className="flex min-h-[48px] items-center gap-2 text-left text-sm font-medium"
-            >
-              <Compass className="h-4 w-4" strokeWidth={1.5} />
-              <span>Bản đồ tọa độ Việt Nam</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setMobileMenuOpen(false);
-                setDrawerOpen(true);
-              }}
-              className="flex min-h-[48px] items-center justify-between text-left text-sm font-medium"
-            >
-              <span>Sổ tay hành trình</span>
-              <span className="tabular-meta text-xs text-[var(--text-muted)]">{savedCount}</span>
-            </button>
-            <Link
-              to="/admin"
-              onClick={() => setMobileMenuOpen(false)}
-              className="flex min-h-[48px] items-center gap-2 text-sm text-[var(--text-secondary)]"
-            >
-              <SlidersHorizontal className="h-4 w-4" strokeWidth={1.5} />
-              <span>Quản trị biên tập</span>
-            </Link>
-          </div>
-        </div>
-      )}
     </header>
   );
 }

@@ -2,6 +2,16 @@ import mongoose from 'mongoose';
 
 export const REGIONS = ['Bắc', 'Trung', 'Nam'];
 
+export const CULTURAL_REGIONS = [
+  'tay-bac',
+  'dong-bac',
+  'dbsh',
+  'mien-trung',
+  'tay-nguyen',
+  'nam-bo',
+  'bien-dao',
+];
+
 export const MOODS = [
   'Kiến trúc cổ kính',
   'Sông nước & Thiên nhiên',
@@ -9,7 +19,17 @@ export const MOODS = [
   'Săn hoàng hôn',
 ];
 
-export const SOUNDSCAPE_TYPES = ['waves', 'wind', 'temple', 'forest'];
+// Supports both original soundscape keys and 4 Noir Heritage regional keys transparently
+export const SOUNDSCAPE_TYPES = [
+  'waves',
+  'wind',
+  'temple',
+  'forest',
+  'mountain',
+  'heritage',
+  'island',
+  'river',
+];
 
 const galleryItemSchema = new mongoose.Schema(
   {
@@ -24,6 +44,35 @@ const localTipSchema = new mongoose.Schema(
   {
     title: { type: String, required: true, trim: true },
     detail: { type: String, required: true, trim: true },
+  },
+  { _id: false }
+);
+
+const goldenMomentSchema = new mongoose.Schema(
+  {
+    time: { type: String, default: '', trim: true },
+    title: { type: String, default: '', trim: true },
+    climateNote: { type: String, default: '', trim: true },
+  },
+  { _id: false }
+);
+
+const threeExperiencesSchema = new mongoose.Schema(
+  {
+    scenery: { type: String, default: '', trim: true },
+    culture: { type: String, default: '', trim: true },
+    cuisine: { type: String, default: '', trim: true },
+  },
+  { _id: false }
+);
+
+const nearbyDestinationSchema = new mongoose.Schema(
+  {
+    name: { type: String, required: true, trim: true },
+    slug: { type: String, default: '', trim: true, lowercase: true },
+    provinceCode: { type: String, default: '', trim: true },
+    distanceKm: { type: Number, default: 0, min: 0 },
+    travelNote: { type: String, default: '', trim: true },
   },
   { _id: false }
 );
@@ -44,6 +93,13 @@ const destinationSchema = new mongoose.Schema(
       type: String,
       enum: REGIONS,
       required: true,
+    },
+    // Optional 64-region metadata (backwards-compatible defaults)
+    provinceCode: { type: String, default: '', trim: true },
+    culturalRegion: {
+      type: String,
+      enum: ['', ...CULTURAL_REGIONS],
+      default: '',
     },
     coordinates: { type: String, required: true, trim: true },
     mapPosition: {
@@ -97,6 +153,18 @@ const destinationSchema = new mongoose.Schema(
     },
     localTips: {
       type: [localTipSchema],
+      default: [],
+    },
+    goldenMoment: {
+      type: goldenMomentSchema,
+      default: () => ({ time: '', title: '', climateNote: '' }),
+    },
+    threeExperiences: {
+      type: threeExperiencesSchema,
+      default: () => ({ scenery: '', culture: '', cuisine: '' }),
+    },
+    nearbyDestinations: {
+      type: [nearbyDestinationSchema],
       default: [],
     },
   },

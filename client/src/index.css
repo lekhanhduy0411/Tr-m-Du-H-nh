@@ -1,105 +1,123 @@
 @import "tailwindcss";
 
 @theme {
-  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
   --font-sans: "Be Vietnam Pro", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 :root {
-  --bg-canvas: #f7f5f0;
-  --bg-surface: #efece5;
-  --bg-elevated: #faf9f5;
-  --text-primary: #1c1b18;
-  --text-secondary: #525049;
-  --text-muted: #6a665c;
-  --border-hairline: rgba(28, 27, 24, 0.12);
-  --border-strong: rgba(28, 27, 24, 0.24);
-  --accent: #2d6a4f;
-  --accent-rgb: 45, 106, 79;
-  --on-accent: #faf9f5;
-  /* Accent darkened/lightened toward the text color so it stays legible when used as text */
-  --accent-ink: color-mix(in srgb, var(--accent) 68%, var(--text-primary));
-  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
-}
+  /* Noir Heritage Core Palette */
+  --bg-obsidian: #0b0a09;
+  --bg-moss: #0e1110;
+  --bg-surface: #161412;
+  --border-brass: rgba(212, 175, 118, 0.15);
+  --border-brass-strong: rgba(201, 166, 107, 0.42);
+  --border-gold: var(--border-brass);
+  --border-gold-strong: var(--border-brass-strong);
+  --text-ivory: #ede8df;
+  --text-stone: #968e82;
+  --accent-brass: #c9a66b;
+  --accent-vermilion: #8c3b2b;
+  --accent-dynamic: #c9a66b;
+  --accent-dynamic-rgb: 201, 166, 107;
+  --accent-dynamic-ink: #c9a66b;
 
-html.dark {
-  --bg-canvas: #111315;
-  --bg-surface: #171a1e;
-  --bg-elevated: #1e2228;
-  --text-primary: #f2f4f8;
-  --text-secondary: #b6bcc6;
-  --text-muted: #828a96;
-  --border-hairline: rgba(242, 244, 248, 0.11);
-  --border-strong: rgba(242, 244, 248, 0.24);
+  /* Semantic aliases so shared forms & Admin harmonize seamlessly */
+  --bg-canvas: var(--bg-obsidian);
+  --bg-elevated: var(--bg-surface);
+  --text-primary: var(--text-ivory);
+  --text-secondary: #c5bdb0;
+  --text-muted: var(--text-stone);
+  --border-hairline: var(--border-gold);
+  --border-strong: var(--border-gold-strong);
+  --accent: var(--accent-brass);
+  --accent-rgb: 201, 166, 107;
+  --on-accent: #0b0a09;
+  --ease-noir: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
   html {
-    background-color: var(--bg-canvas);
-    color: var(--text-primary);
+    background-color: var(--bg-obsidian);
+    color: var(--text-ivory);
     font-family: var(--font-sans);
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    text-rendering: optimizeLegibility;
     scroll-behavior: auto;
+    color-scheme: dark;
   }
 
   body {
     margin: 0;
     min-height: 100vh;
-    background-color: var(--bg-canvas);
-    color: var(--text-primary);
-    transition: background-color 420ms var(--ease-editorial), color 420ms var(--ease-editorial);
+    background-color: transparent;
+    color: var(--text-ivory);
+    font-weight: 300;
+    font-synthesis: none;
+    /* clip (never hidden) so position: sticky descendants never break */
     overflow-x: clip;
   }
 
   ::selection {
-    background-color: rgba(var(--accent-rgb), 0.22);
-    color: var(--text-primary);
+    background-color: rgba(201, 166, 107, 0.28);
+    color: var(--text-ivory);
   }
 }
 
-/* Editorial typography helpers */
+/* ───────── Noir Heritage Typography Helpers ───────── */
 .font-editorial {
   font-family: var(--font-serif);
+  font-synthesis: none;
 }
 
 .tabular-meta {
+  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
 }
 
-.editorial-dropcap::first-letter {
-  font-family: var(--font-serif);
-  float: left;
-  font-size: 4.1rem;
-  line-height: 0.82;
-  padding-top: 0.25rem;
-  padding-right: 0.7rem;
-  padding-bottom: 0.15rem;
-  color: var(--accent-ink);
-  font-weight: 500;
+.label-mono {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.4;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
 }
 
-/* Custom editorial scrollbar */
+/* Museum Drop Cap using dynamic accent (always luminous on obsidian) */
+.editorial-dropcap::first-letter {
+  font-family: var(--font-serif);
+  font-synthesis: none;
+  float: left;
+  font-size: 5.4rem;
+  line-height: 0.8;
+  padding-top: 0.42rem;
+  padding-right: 0.85rem;
+  padding-bottom: 0.1rem;
+  color: var(--accent-dynamic-ink);
+  font-weight: 400;
+}
+
+/* ───────── Scrollbar ───────── */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--bg-canvas);
+  background: var(--bg-obsidian);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--border-strong);
+  background: rgba(201, 166, 107, 0.26);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--accent);
+  background: var(--accent-brass);
 }
 
-/* Hide native scrollbar on horizontal month strip while keeping swipe */
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
@@ -108,7 +126,26 @@ html.dark {
   display: none;
 }
 
-/* Lenis required styles */
+/* Ultra-thin antique-brass scrollbar for FullscreenMenu & bounded lists */
+.noir-thin-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(201, 166, 107, 0.45) transparent;
+}
+.noir-thin-scroll::-webkit-scrollbar {
+  width: 3px;
+  height: 3px;
+}
+.noir-thin-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.noir-thin-scroll::-webkit-scrollbar-thumb {
+  background: rgba(201, 166, 107, 0.42);
+}
+.noir-thin-scroll::-webkit-scrollbar-thumb:hover {
+  background: #c9a66b;
+}
+
+/* ───────── Lenis Smooth Scroll ───────── */
 html.lenis,
 html.lenis body {
   height: auto;
@@ -126,17 +163,67 @@ html.lenis body {
   overflow: hidden;
 }
 
-/* Desktop custom cursor support */
-@media (min-width: 1024px) and (pointer: fine) {
-  body.has-editorial-cursor,
-  body.has-editorial-cursor a,
-  body.has-editorial-cursor button,
-  body.has-editorial-cursor [data-cursor] {
-    cursor: none;
+/* ───────── Quiet Museum Animations ───────── */
+@keyframes noir-scroll-pulse {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(100%);
+    opacity: 0;
   }
 }
 
-/* Respect prefers-reduced-motion */
+@keyframes ember-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.42;
+  }
+  50% {
+    transform: scale(2.15);
+    opacity: 0;
+  }
+}
+
+.anim-noir-pulse {
+  animation: noir-scroll-pulse 2.6s var(--ease-noir) infinite;
+}
+
+/* Angled antique-brass lacquer sheen sweeping across cards in 0.9s on hover */
+.lacquer-sheen {
+  position: relative;
+}
+.lacquer-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 15;
+  background: linear-gradient(
+    115deg,
+    transparent 32%,
+    rgba(201, 166, 107, 0.16) 48%,
+    rgba(237, 232, 223, 0.08) 52%,
+    transparent 68%
+  );
+  transform: translate3d(-120%, 0, 0);
+  opacity: 0;
+}
+.lacquer-sheen:hover::after {
+  transform: translate3d(120%, 0, 0);
+  opacity: 1;
+  transition: transform 900ms var(--ease-noir), opacity 400ms ease;
+}
+
+/* ───────── Reduced Motion Safeguard ───────── */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
