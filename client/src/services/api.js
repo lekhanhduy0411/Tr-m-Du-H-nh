@@ -112,3 +112,76 @@ export function importDestinations(items, pin, mode = 'upsert') {
     15000
   );
 }
+
+export async function uploadDestinationImage(id, file, pin, imageSourceNote = '', timeoutMs = 30000) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+
+  try {
+    const formData = new FormData();
+    formData.append('image', file);
+    if (imageSourceNote) {
+      formData.append('imageSourceNote', imageSourceNote);
+    }
+
+    const res = await fetch(`${API_BASE_URL}/api/destinations/${encodeURIComponent(id)}/upload-image`, {
+      method: 'POST',
+      signal: controller.signal,
+      headers: {
+        'x-admin-pin': pin,
+      },
+      body: formData,
+    });
+
+    const data = await res.json().catch(() => null);
+    if (!res.ok) {
+      const message = data?.error || `Tải ảnh thất bại (HTTP ${res.status})`;
+      const error = new Error(message);
+      error.status = res.status;
+      throw error;
+    }
+    return data;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+export function reviewDestinationImage(id, action, pin, imageSourceNote) {
+  const payload = { action };
+  if (imageSourceNote !== undefined) {
+    payload.imageSourceNote = imageSourceNote;
+  }
+  return requestJson(
+    `/api/destinations/${encodeURIComponent(id)}/image-review`,
+    {
+      method: 'PATCH',
+      headers: { 'x-admin-pin': pin },
+      body: JSON.stringify(payload),
+    },
+    12000
+  );
+}
+
+export function setProvinceCover(provinceSlug, { destinationSlug, destinationId } = {}, pin) {
+  return requestJson(
+    `/api/provinces/${encodeURIComponent(provinceSlug)}/cover`,
+    {
+      method: 'PUT',
+      headers: { 'x-admin-pin': pin },
+      body: JSON.stringify({ destinationSlug, destinationId }),
+    },
+    12000
+  );
+}
+
+export function generateProvinceCoverAI(provinceSlug, customPrompt, pin) {
+  return requestJson(
+    `/api/provinces/${encodeURIComponent(provinceSlug)}/generate-cover`,
+    {
+      method: 'POST',
+      headers: { 'x-admin-pin': pin },
+      body: JSON.stringify({ customPrompt: customPrompt || '' }),
+    },
+    95000
+  );
+}

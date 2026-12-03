@@ -14,6 +14,8 @@ export const CULTURAL_REGIONS = [
 
 export const DESTINATION_CATEGORIES = ['Di sản', 'Thiên nhiên', 'Văn hóa', 'Biển đảo'];
 
+export const IMAGE_STATUSES = ['verified', 'pending_review', 'missing'];
+
 export const MOODS = [
   'Kiến trúc cổ kính',
   'Sông nước & Thiên nhiên',
@@ -176,9 +178,20 @@ const destinationSchema = new mongoose.Schema(
       required: true,
       default: 'heritage',
     },
-    heroImage: { type: String, required: true, trim: true },
-    dayImage: { type: String, required: true, trim: true },
-    nightImage: { type: String, required: true, trim: true },
+    heroImage: { type: String, default: '', trim: true },
+    dayImage: { type: String, default: '', trim: true },
+    nightImage: { type: String, default: '', trim: true },
+    imageStatus: {
+      type: String,
+      enum: IMAGE_STATUSES,
+      default: 'missing',
+      index: true,
+    },
+    imageSourceNote: {
+      type: String,
+      default: '',
+      trim: true,
+    },
     quote: { type: String, required: true, trim: true },
     summary: { type: String, required: true, trim: true },
     story: {

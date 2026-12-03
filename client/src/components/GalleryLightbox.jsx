@@ -254,10 +254,28 @@ export function LightboxViewer({ items = [], activeIndex, onChange, destinationN
 
 // Noir Heritage Editorial Gallery Grid + Fullscreen Darkroom Lightbox
 // Each card locks bounds (`min-w-0 overflow-hidden`) and stacks wrappable EXIF metadata above full-width captions.
-export default function GalleryLightbox({ items = [], destinationName = '' }) {
+export default function GalleryLightbox({
+  items = [],
+  imageStatus,
+  destinationName = '',
+  coordinates = '',
+}) {
   const [activeIndex, setActiveIndex] = useState(null);
 
-  if (!items.length) return null;
+  if (imageStatus !== 'verified' || !items.length) {
+    return (
+      <div className="border border-[var(--border-brass)] bg-[#161412]">
+        <SmartImage
+          src=""
+          imageStatus="missing"
+          alt={destinationName}
+          fallbackTitle={destinationName}
+          coordinates={coordinates}
+          aspectClass="aspect-[16/9]"
+        />
+      </div>
+    );
+  }
 
   return (
     <>
@@ -276,6 +294,8 @@ export default function GalleryLightbox({ items = [], destinationName = '' }) {
               >
                 <SmartImage
                   src={item.url}
+                  imageStatus="verified"
+                  coordinates={coordinates}
                   alt={item.caption}
                   fallbackTitle={destinationName}
                   fallbackSubtitle={item.caption}

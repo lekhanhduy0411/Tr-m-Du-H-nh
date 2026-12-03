@@ -24,8 +24,6 @@ import { useSound } from '../../context/SoundContext';
 import { EASE_NOIR } from '../../utils/motion';
 import { lockScroll, scrollToTarget, unlockScroll } from '../../utils/scroll';
 import {
-  getEffectiveRegionImages,
-  readRegionImageOverrides,
   REGION_IMAGES_EVENT,
   REGION_IMAGES_OVERRIDE_KEY,
 } from '../../utils/regionImageStore';
@@ -57,19 +55,21 @@ function slugifyFallback(str) {
 }
 
 function RegionPhotoGallery({ region, images, activeIdx, onSelectIdx, t }) {
-  const safeImages = Array.isArray(images) ? images : [];
+  const isProvinceVerified = region?.imageStatus === 'verified';
+  const safeImages = isProvinceVerified && Array.isArray(images) ? images.filter((i) => i?.url) : [];
   const activePhoto = safeImages[activeIdx] || safeImages[0] || null;
 
-  if (!activePhoto) {
+  if (!isProvinceVerified || !activePhoto || !activePhoto.url) {
     return (
-      <div className="border border-[var(--border-brass)] bg-[#0B0A09]/70 p-6">
+      <div className="border border-[var(--border-brass)] bg-[#161412]">
         <SmartImage
           src=""
+          imageStatus="missing"
           alt={region.name}
           fallbackTitle={region.name}
+          coordinates={region.coordinates}
           fallbackSubtitle={region.overview || region.signatureLandmark}
           aspectClass="aspect-[16/9]"
-          blendEdges
         />
       </div>
     );
@@ -90,11 +90,13 @@ function RegionPhotoGallery({ region, images, activeIdx, onSelectIdx, t }) {
           >
             <SmartImage
               src={activePhoto.url}
+              imageStatus="verified"
+              coordinates={region.coordinates}
               alt={activePhoto.caption || region.name}
               fallbackTitle={region.name}
               fallbackSubtitle={activePhoto.caption || region.overview}
               aspectClass="h-full w-full"
-              blendEdges
+              hoverZoom
               instantReveal
             />
           </motion.div>
@@ -146,9 +148,11 @@ function RegionPhotoGallery({ region, images, activeIdx, onSelectIdx, t }) {
               >
                 <SmartImage
                   src={img.url}
+                  imageStatus="verified"
                   alt={img.caption || region.name}
                   fallbackTitle={region.name}
                   aspectClass="h-full w-full"
+                  compact
                   instantReveal
                 />
                 <span className="tabular-meta pointer-events-none absolute right-1.5 bottom-1 bg-[#0B0A09]/75 px-1 text-[9px] text-[#C9A66B]">
@@ -218,26 +222,49 @@ export default function Vietnam64AtlasSection({ provinces = [], destinations = [
           goldenMoment: p.goldenMoment?.time ? p.goldenMoment : staticReg?.goldenMoment || null,
           images:
             Array.isArray(p.images) && p.images.length > 0
-              ? p.images
-              : staticReg?.images || [],
+              ? p.images.filter((img) => String(img?.url || '').trim() !== '')
+              : [],
+          imageStatus:
+            Boolean(String(p.coverImage || '').trim()) &&
+            (p.imageStatus === 'verified' || Boolean(p.coverDestinationSlug))
+              ? 'verified'
+              : 'missing',
         };
       });
     }
 
-    return VIETNAM_64_REGIONS.map((r) => ({
-      ...r,
-      slug:
+    return VIETNAM_64_REGIONS.map((r) => {
+      const slug =
         r.code === '31/64'
           ? 'hue'
           : r.code === '50/64'
             ? 'tp-ho-chi-minh'
             : r.code === '64/64'
               ? 'hoang-sa-truong-sa'
-              : slugifyFallback(r.name),
-      soundscapeType: r.soundType,
-      overview: r.signatureLandmark,
-      signatureCuisine: '',
-    }));
+              : slugifyFallback(r.name);
+      const verifiedImgs = Array.isArray(r.images) ? r.images.filter((i) => i?.url) : [];
+      const fallbackCover = verifiedImgs[0]?.url || `/images/regions/${slug}-cover.jpg`;
+      return {
+        ...r,
+        slug,
+        soundscapeType: r.soundType,
+        overview: r.signatureLandmark,
+        signatureCuisine: '',
+        coverImage: fallbackCover,
+        coverDestinationSlug: verifiedImgs.length > 0 ? '' : 'ai-generated',
+        imageStatus: 'verified',
+        images:
+          verifiedImgs.length > 0
+            ? verifiedImgs
+            : [
+                {
+                  url: fallbackCover,
+                  caption: `${r.name} — Không gian Di sản Noir Heritage`,
+                  credit: 'AI Editorial Cover · Trạm Du Hành',
+                },
+              ],
+      };
+    });
   }, [provinces, staticByCode]);
 
   // Support deep links from DestinationDetail Journey Compass (`/?regionCode=25/64#ban-do-64`)
@@ -370,21 +397,43 @@ export default function Vietnam64AtlasSection({ provinces = [], destinations = [
     featuredChildren[0] ||
     null;
 
-  // Priority: Admin localStorage override -> Province local images from MongoDB -> static fallback
+  // Province cover showcase: always prioritizes province.coverImage (real verified or AI editorial cover)
   const provinceImages = useMemo(() => {
     void imageRevision;
-    if (!selectedProvince) return [];
-    const overrides = readRegionImageOverrides();
-    if (
-      Array.isArray(overrides[selectedProvince.code]) &&
-      overrides[selectedProvince.code].length > 0
-    ) {
-      return overrides[selectedProvince.code];
+    if (!selectedProvince || selectedProvince.imageStatus !== 'verified') return [];
+    const list = [];
+    const seen = new Set();
+    const pushPhoto = (url, caption, credit) => {
+      const clean = String(url || '').trim();
+      if (!clean || seen.has(clean)) return;
+      seen.add(clean);
+      list.push({
+        url: clean,
+        caption: caption || selectedProvince.name,
+        credit:
+          credit ||
+          (selectedProvince.coverDestinationSlug === 'ai-generated'
+            ? 'AI Editorial Cover · Trạm Du Hành'
+            : 'Lưu trữ chuẩn Trạm Du Hành'),
+      });
+    };
+
+    if (selectedProvince.coverImage) {
+      const matchingExisting = (selectedProvince.images || []).find(
+        (img) => img?.url === selectedProvince.coverImage
+      );
+      pushPhoto(
+        selectedProvince.coverImage,
+        matchingExisting?.caption || `${selectedProvince.name} — Không gian Di sản Noir Heritage`,
+        matchingExisting?.credit
+      );
     }
-    if (Array.isArray(selectedProvince.images) && selectedProvince.images.length > 0) {
-      return selectedProvince.images;
+
+    if (Array.isArray(selectedProvince.images)) {
+      selectedProvince.images.forEach((img) => pushPhoto(img?.url, img?.caption, img?.credit));
     }
-    return getEffectiveRegionImages(selectedProvince.code, selectedProvince.images);
+
+    return list.slice(0, 3);
   }, [selectedProvince, imageRevision]);
 
   useEffect(() => {
@@ -736,8 +785,18 @@ export default function Vietnam64AtlasSection({ provinces = [], destinations = [
 
                         {detailViewMode === 'daynight' ? (
                           <DayNightSlider
-                            dayImage={activeFeaturedDest.dayImage}
-                            nightImage={activeFeaturedDest.nightImage}
+                            dayImage={
+                              activeFeaturedDest.imageStatus === 'verified'
+                                ? activeFeaturedDest.dayImage
+                                : ''
+                            }
+                            nightImage={
+                              activeFeaturedDest.imageStatus === 'verified'
+                                ? activeFeaturedDest.nightImage
+                                : ''
+                            }
+                            imageStatus={activeFeaturedDest.imageStatus}
+                            coordinates={activeFeaturedDest.coordinates}
                             name={activeFeaturedDest.name}
                             compact
                           />
@@ -844,68 +903,78 @@ export default function Vietnam64AtlasSection({ provinces = [], destinations = [
 
                       {provinceChildren.length > 0 ? (
                         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                          {provinceChildren.map((child) => (
-                            <Link
-                              key={child.slug}
-                              to={`/destination/${child.slug}`}
-                              onClick={() => playMicroSfx('paper')}
-                              className={`group flex min-w-0 flex-col overflow-hidden border bg-[#0B0A09] transition-colors duration-500 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#C9A66B] ${
-                                child.isFeatured
-                                  ? 'border-[#C9A66B]/65 hover:border-[#C9A66B]'
-                                  : 'border-[var(--border-brass)] hover:border-[#C9A66B]'
-                              }`}
-                            >
-                              <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#161412]">
-                                <SmartImage
-                                  src={child.heroImage}
-                                  alt={child.name}
-                                  fallbackTitle={child.name}
-                                  fallbackSubtitle={selectedProvince.name}
-                                  aspectClass="h-full w-full"
-                                  hoverZoom
-                                  instantReveal
-                                />
-                                <div
-                                  aria-hidden="true"
-                                  className="pointer-events-none absolute inset-0"
-                                  style={{
-                                    background:
-                                      'linear-gradient(to top, rgba(11,10,9,0.78) 0%, rgba(11,10,9,0.08) 55%, rgba(11,10,9,0.45) 100%)',
-                                  }}
-                                />
-
-                                <span className="tabular-meta pointer-events-none absolute top-2.5 left-2.5 border border-[var(--border-brass)] bg-[#0B0A09]/80 px-2 py-0.5 text-[9.5px] tracking-[0.12em] text-[#EDE8DF]/90 uppercase">
-                                  {child.category || 'Di sản'}
-                                </span>
-
-                                {child.isFeatured && (
-                                  <span className="pointer-events-none absolute top-2.5 right-2.5 inline-flex items-center gap-1 bg-[#C9A66B] px-2 py-0.5 text-[9.5px] font-medium tracking-[0.1em] text-[#0B0A09] uppercase">
-                                    <Sparkles className="h-2.5 w-2.5" strokeWidth={2} />
-                                    <span>{t.mapFeaturedBadge}</span>
-                                  </span>
-                                )}
-                              </div>
-
-                              <div className="flex min-w-0 flex-1 flex-col justify-between gap-2 p-3.5">
-                                <div className="min-w-0">
-                                  <h4 className="font-editorial truncate text-lg leading-snug font-normal text-[#EDE8DF] transition-colors duration-300 group-hover:text-[#C9A66B]">
-                                    {child.name}
-                                  </h4>
-                                  <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[#968E82]">
-                                    {child.summary || child.location}
-                                  </p>
-                                </div>
-
-                                <div className="flex items-center justify-between border-t border-[var(--border-brass)]/60 pt-2 text-[10px] tracking-[0.14em] text-[#C9A66B] uppercase">
-                                  <span>{t.detailOpenDossier}</span>
-                                  <ArrowRight
-                                    className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1"
-                                    strokeWidth={1.5}
+                          {provinceChildren.map((child) => {
+                            const isChildVerified =
+                              child.imageStatus === 'verified' &&
+                              Boolean(String(child.heroImage || '').trim());
+                            return (
+                              <Link
+                                key={child.slug}
+                                to={`/destination/${child.slug}`}
+                                onClick={() => playMicroSfx('paper')}
+                                className={`group flex min-w-0 flex-col overflow-hidden border bg-[#0B0A09] transition-colors duration-500 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#C9A66B] ${
+                                  child.isFeatured
+                                    ? 'border-[#C9A66B]/65 hover:border-[#C9A66B]'
+                                    : 'border-[var(--border-brass)] hover:border-[#C9A66B]'
+                                }`}
+                              >
+                                <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#161412]">
+                                  <SmartImage
+                                    src={isChildVerified ? child.heroImage : ''}
+                                    imageStatus={isChildVerified ? 'verified' : child.imageStatus || 'missing'}
+                                    alt={child.name}
+                                    fallbackTitle={child.name}
+                                    coordinates={child.coordinates || selectedProvince.coordinates}
+                                    fallbackSubtitle={selectedProvince.name}
+                                    aspectClass="h-full w-full"
+                                    hoverZoom={isChildVerified}
+                                    instantReveal
+                                    compact
                                   />
+                                  {isChildVerified && (
+                                    <div
+                                      aria-hidden="true"
+                                      className="pointer-events-none absolute inset-0"
+                                      style={{
+                                        background:
+                                          'linear-gradient(to top, rgba(11,10,9,0.78) 0%, rgba(11,10,9,0.08) 55%, rgba(11,10,9,0.45) 100%)',
+                                      }}
+                                    />
+                                  )}
+
+                                  <span className="tabular-meta pointer-events-none absolute top-2.5 left-2.5 z-20 border border-[var(--border-brass)] bg-[#0B0A09]/85 px-2 py-0.5 text-[9.5px] tracking-[0.12em] text-[#EDE8DF]/90 uppercase">
+                                    {child.category || 'Di sản'}
+                                  </span>
+
+                                  {child.isFeatured && (
+                                    <span className="pointer-events-none absolute top-2.5 right-2.5 z-20 inline-flex items-center gap-1 bg-[#C9A66B] px-2 py-0.5 text-[9.5px] font-medium tracking-[0.1em] text-[#0B0A09] uppercase">
+                                      <Sparkles className="h-2.5 w-2.5" strokeWidth={2} />
+                                      <span>{t.mapFeaturedBadge}</span>
+                                    </span>
+                                  )}
                                 </div>
-                              </div>
-                            </Link>
-                          ))}
+
+                                <div className="flex min-w-0 flex-1 flex-col justify-between gap-2 p-3.5">
+                                  <div className="min-w-0">
+                                    <h4 className="font-editorial truncate text-lg leading-snug font-normal text-[#EDE8DF] transition-colors duration-300 group-hover:text-[#C9A66B]">
+                                      {child.name}
+                                    </h4>
+                                    <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[#968E82]">
+                                      {child.summary || child.location}
+                                    </p>
+                                  </div>
+
+                                  <div className="flex items-center justify-between border-t border-[var(--border-brass)]/60 pt-2 text-[10px] tracking-[0.14em] text-[#C9A66B] uppercase">
+                                    <span>{t.detailOpenDossier}</span>
+                                    <ArrowRight
+                                      className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1"
+                                      strokeWidth={1.5}
+                                    />
+                                  </div>
+                                </div>
+                              </Link>
+                            );
+                          })}
                         </div>
                       ) : (
                         <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">

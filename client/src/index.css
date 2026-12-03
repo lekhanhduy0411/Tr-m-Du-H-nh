@@ -223,6 +223,19 @@ html.lenis body {
   transition: transform 900ms var(--ease-noir), opacity 400ms ease;
 }
 
+/* Unified Noir Heritage darkroom color grading for all verified photographs */
+.noir-heritage-img {
+  filter: brightness(0.84) contrast(1.08) saturate(0.86) sepia(0.08);
+  transition:
+    filter 700ms var(--ease-noir),
+    opacity 850ms var(--ease-noir),
+    transform 850ms var(--ease-noir);
+}
+.group:hover .noir-heritage-img,
+.noir-photo-frame:hover .noir-heritage-img {
+  filter: brightness(0.95) saturate(0.95);
+}
+
 /* ───────── Reduced Motion Safeguard ───────── */
 @media (prefers-reduced-motion: reduce) {
   *,

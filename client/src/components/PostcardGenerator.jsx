@@ -252,20 +252,29 @@ export default function PostcardGenerator({ destination }) {
     const imgW = W - 168;
     const imgH = 736;
 
-    try {
-      const img = await loadImageWithCors(destination.nightImage || destination.heroImage);
-      if (myRender !== renderIdRef.current) return;
-      ctx.save();
-      ctx.beginPath();
-      ctx.rect(imgX, imgY, imgW, imgH);
-      ctx.clip();
-      drawCoverImage(ctx, img, imgX, imgY, imgW, imgH);
-      canvas.toDataURL('image/png');
-      ctx.restore();
-    } catch {
-      ctx.restore?.();
+    const postcardPhotoUrl =
+      destination.imageStatus === 'verified'
+        ? String(destination.nightImage || destination.heroImage || '').trim()
+        : '';
+
+    if (!postcardPhotoUrl) {
       drawLacquerFallback(ctx, imgX, imgY, imgW, imgH, destination);
-      setUsedFallbackArt(true);
+    } else {
+      try {
+        const img = await loadImageWithCors(postcardPhotoUrl);
+        if (myRender !== renderIdRef.current) return;
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(imgX, imgY, imgW, imgH);
+        ctx.clip();
+        drawCoverImage(ctx, img, imgX, imgY, imgW, imgH);
+        canvas.toDataURL('image/png');
+        ctx.restore();
+      } catch {
+        ctx.restore?.();
+        drawLacquerFallback(ctx, imgX, imgY, imgW, imgH, destination);
+        setUsedFallbackArt(true);
+      }
     }
 
     // Crisp brass hairline around photo

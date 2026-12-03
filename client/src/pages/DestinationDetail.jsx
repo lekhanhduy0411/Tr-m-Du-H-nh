@@ -65,6 +65,9 @@ function DestinationCoverHero({
   });
   const parallaxY = useTransform(scrollYProgress, [0, 1], ['0%', reducedMotion ? '0%' : '14%']);
 
+  const isHeroVerified =
+    destination.imageStatus === 'verified' && Boolean(String(destination.heroImage || '').trim());
+
   return (
     <header
       ref={heroRef}
@@ -76,7 +79,9 @@ function DestinationCoverHero({
         className="pointer-events-none absolute -inset-y-12 inset-x-0 will-change-transform"
       >
         <SmartImage
-          src={destination.heroImage}
+          src={isHeroVerified ? destination.heroImage : ''}
+          imageStatus={isHeroVerified ? 'verified' : destination.imageStatus || 'missing'}
+          coordinates={destination.coordinates}
           alt={destination.name}
           fallbackTitle={destination.name}
           fallbackSubtitle={destination.location}
@@ -500,8 +505,10 @@ export default function DestinationDetail() {
                     <span className="hidden sm:inline">{t.sliderHint}</span>
                   </div>
                   <DayNightSlider
-                    dayImage={destination.dayImage}
-                    nightImage={destination.nightImage}
+                    dayImage={destination.imageStatus === 'verified' ? destination.dayImage : ''}
+                    nightImage={destination.imageStatus === 'verified' ? destination.nightImage : ''}
+                    imageStatus={destination.imageStatus}
+                    coordinates={destination.coordinates}
                     name={destination.name}
                   />
                 </div>
@@ -603,8 +610,10 @@ export default function DestinationDetail() {
                   hint={t.detailGalleryHint}
                 />
                 <GalleryLightbox
-                  items={destination.gallery || []}
+                  items={destination.imageStatus === 'verified' ? destination.gallery || [] : []}
+                  imageStatus={destination.imageStatus}
                   destinationName={destination.name}
+                  coordinates={destination.coordinates}
                 />
               </section>
 

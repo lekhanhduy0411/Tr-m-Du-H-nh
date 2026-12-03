@@ -120,9 +120,12 @@ function RegionVaultCard({ region, isOverridden, images, onSaved, onReset }) {
             <div className="overflow-hidden border border-[var(--border-hairline)] bg-[#0B0A09]">
               <SmartImage
                 src={img.url}
+                imageStatus="verified"
+                allowUnverified
                 alt={img.caption || region.name}
                 fallbackTitle={region.name}
                 aspectClass="aspect-[16/9]"
+                compact
                 instantReveal
               />
             </div>

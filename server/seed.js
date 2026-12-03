@@ -720,12 +720,10 @@ function getProvinceSlug(region) {
   return PROVINCE_SLUG_OVERRIDES[region.code] || slugifyVietnamese(region.name);
 }
 
-function buildProvinceDoc(region, images, atlasViewBox) {
+function buildProvinceDoc(region, _images, atlasViewBox) {
   const vbW = atlasViewBox?.width || 360;
   const vbH = atlasViewBox?.height || 460;
   const slug = getProvinceSlug(region);
-  const safeImages = Array.isArray(images) && images.length > 0 ? images : [];
-  const coverImage = safeImages[0]?.url || '/images/co-do-hue-day.jpg';
   const regionLabel = CULTURAL_LABEL_VI[region.culturalRegion] || 'Việt Nam';
   const landmarkList = (region.landmarks || []).map((l) => l.name).filter(Boolean).join(' · ');
 
@@ -734,6 +732,7 @@ function buildProvinceDoc(region, images, atlasViewBox) {
       ? 'Đơn vị biểu trưng chủ quyền Biển Đảo thiêng liêng của Tổ quốc, bao gồm Quần đảo Hoàng Sa (thuộc Thành phố Đà Nẵng) và Quần đảo Trường Sa (thuộc tỉnh Khánh Hòa) giữa Biển Đông.'
       : `${region.name} thuộc không gian ${regionLabel}, nổi bật với ${landmarkList}. ${region.signatureExperience || ''}`.trim();
 
+  // Verified-Only policy: provinces default to empty coverImage until synced from verified child destinations.
   return {
     slug,
     code: region.code,
@@ -755,12 +754,10 @@ function buildProvinceDoc(region, images, atlasViewBox) {
       time: region.goldenMoment?.time || '',
       description: region.goldenMoment?.description || '',
     },
-    coverImage,
-    images: safeImages.slice(0, 3).map((img) => ({
-      url: img.url,
-      caption: img.caption || `${region.name}`,
-      credit: img.credit || 'Wikimedia Commons',
-    })),
+    coverImage: '',
+    coverDestinationSlug: '',
+    imageStatus: 'missing',
+    images: [],
   };
 }
 
@@ -769,15 +766,9 @@ function buildChildDestinationDoc({
   category,
   provinceDoc,
   region,
-  images,
-  imgIndex = 0,
   overrides = {},
   usedSlugs,
 }) {
-  const safeImages = Array.isArray(images) && images.length > 0 ? images : [];
-  const lead = safeImages[imgIndex % safeImages.length] || safeImages[0];
-  const secondary = safeImages[(imgIndex + 1) % safeImages.length] || lead;
-
   let baseSlug = slugifyVietnamese(name);
   if (!baseSlug || usedSlugs.has(baseSlug)) {
     baseSlug = `${baseSlug || 'diem-den'}-${provinceDoc.slug}`;
@@ -805,26 +796,8 @@ function buildChildDestinationDoc({
     overrides.summary ||
     `${name} là điểm dừng chân tiêu biểu của ${provinceDoc.name}. ${region.signatureExperience || ''}`.trim();
 
-  // Rotate local province images so each child landmark displays its own lead angle first
-  const orderedGallery = safeImages.length
-    ? [
-        ...safeImages.slice(imgIndex % safeImages.length),
-        ...safeImages.slice(0, imgIndex % safeImages.length),
-      ].map((img, i) => ({
-        url: img.url,
-        caption: i === 0 ? `${name} — ${provinceDoc.name}` : img.caption || `${name} — ${provinceDoc.name}`,
-        cameraSpec: img.credit || 'Trạm Du Hành Local Archive',
-        credit: img.credit || 'Wikimedia Commons',
-      }))
-    : [
-        {
-          url: provinceDoc.coverImage,
-          caption: `${name} — ${provinceDoc.name}`,
-          cameraSpec: 'Trạm Du Hành Local Archive',
-          credit: 'Trạm Du Hành',
-        },
-      ];
-
+  // Strict 100% accurate image policy: never fallback to province-level cover images or placeholders.
+  // Exact landmark imagery is populated strictly by scripts/fetchExactLandmarkImages.mjs or Admin upload.
   return {
     slug: finalSlug,
     name,
@@ -843,16 +816,18 @@ function buildChildDestinationDoc({
     bestMonths: parseBestMonths(overrides.bestSeason || provinceDoc.bestSeason),
     moods: CULTURAL_MOODS[region.culturalRegion] || ['Sông nước & Thiên nhiên'],
     soundscapeType: provinceDoc.soundscapeType,
-    heroImage: lead?.url || provinceDoc.coverImage,
-    dayImage: lead?.url || provinceDoc.coverImage,
-    nightImage: secondary?.url || lead?.url || provinceDoc.coverImage,
+    heroImage: '',
+    dayImage: '',
+    nightImage: '',
+    imageStatus: 'missing',
+    imageSourceNote: '',
     quote,
     summary,
     story: [
       `${name} tọa lạc tại ${provinceDoc.name} (${provinceDoc.code}), là một trong những điểm đến ${resolvedCategory.toLowerCase()} giàu bản sắc nhất của vùng ${CULTURAL_LABEL_VI[region.culturalRegion] || 'Việt Nam'}.`,
       `${region.signatureExperience || goldenTitle} Thời điểm thuận lợi nhất để chiêm ngưỡng trọn vẹn sắc độ ánh sáng nơi đây là ${overrides.bestSeason || provinceDoc.bestSeason}.`,
     ],
-    gallery: orderedGallery,
+    gallery: [],
     localTips: [
       {
         title: `Khung giờ ánh sáng đẹp (${goldenTime})`,
@@ -929,6 +904,8 @@ async function buildTwoTierSeedData() {
       provinceName,
       category: inferCategory(doc.name, doc.culturalRegion, doc.soundscapeType),
       isFeatured: true,
+      imageStatus: 'verified',
+      imageSourceNote: 'Bộ ảnh gốc 18 tư liệu chuẩn Trạm Du Hành',
       landmarks: region?.landmarks || [],
       signatureExperience: region?.signatureExperience || doc.threeExperiences?.culture || '',
       goldenMoment: {
@@ -943,6 +920,25 @@ async function buildTwoTierSeedData() {
       },
     };
   });
+
+  // 2B. Populate Verified-Only coverImage & images on parent provinces that own featured verified dossiers
+  for (const prov of provinces) {
+    const verifiedOwned = featuredDocs.filter((d) => d.provinceSlug === prov.slug && d.heroImage);
+    if (verifiedOwned.length > 0) {
+      prov.coverImage = verifiedOwned[0].heroImage;
+      prov.coverDestinationSlug = verifiedOwned[0].slug;
+      prov.imageStatus = 'verified';
+      prov.images = verifiedOwned
+        .flatMap((d) =>
+          (d.gallery || []).map((g) => ({
+            url: g.url,
+            caption: g.caption || d.name,
+            credit: 'Lưu trữ gốc Trạm Du Hành',
+          }))
+        )
+        .slice(0, 3);
+    }
+  }
 
   // 3. Build child landmarks (3–4 authentic destinations per province across all 64 provinces)
   const childDocs = [];

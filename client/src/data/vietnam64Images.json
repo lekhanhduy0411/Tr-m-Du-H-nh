@@ -1,1282 +1,146 @@
 {
-  "01/64": [
-    {
-      "url": "/images/regions/dien-bien-1.jpg",
-      "caption": "Mường Thanh Valley , view from Dien Bien Phu city, Vietnam.",
-      "credit": "[Tycho] talk , http://shansov.net · CC BY-SA 3.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/M%C6%B0%E1%BB%9Dng_Thanh_Valley.jpg/1920px-M%C6%B0%E1%BB%9Dng_Thanh_Valley.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/dien-bien-2.jpg",
-      "caption": "Detail of Victory Monument - Dien Bien Phu - Vietnam",
-      "credit": "Adam Jones from Kelowna, BC, Canada · CC BY-SA 2.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Detail_of_Victory_Monument_-_Dien_Bien_Phu_-_Vietnam_%2848159143826%29.jpg/1920px-Detail_of_Victory_Monument_-_Dien_Bien_Phu_-_Vietnam_%2848159143826%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/dien-bien-3.jpg",
-      "caption": "Monument to Soldiers' Families - Dien Bien Phu Cemetery - Dien Bien Phu - Vietnam",
-      "credit": "Adam Jones from Kelowna, BC, Canada · CC BY-SA 2.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Monument_to_Soldiers%27_Families_-_Dien_Bien_Phu_Cemetery_-_Dien_Bien_Phu_-_Vietnam_%2848159139261%29.jpg/1920px-Monument_to_Soldiers%27_Families_-_Dien_Bien_Phu_Cemetery_-_Dien_Bien_Phu_-_Vietnam_%2848159139261%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    }
-  ],
-  "02/64": [
-    {
-      "url": "/images/regions/lao-cai-1.jpg",
-      "caption": "Tandem paraglider flying over the rice terraces of Mường Hoa Valley, Sa Pa, Lào Cai province, Vietnam.",
-      "credit": "Sapa Paragliding · CC BY-SA 4.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Tandem_paragliding_over_rice_terraces%2C_Muong_Hoa_Valley%2C_Sa_Pa.jpg/1920px-Tandem_paragliding_over_rice_terraces%2C_Muong_Hoa_Valley%2C_Sa_Pa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/lao-cai-2.jpg",
-      "caption": "Ta Van Muong Ha vallei (56941) — Lào Cai",
-      "credit": "Andre Hospers · CC BY 4.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Ta_Van_Muong_Ha_vallei_%2856941%29.jpg/1920px-Ta_Van_Muong_Ha_vallei_%2856941%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/lao-cai-3.jpg",
-      "caption": "champs de riz a Sapa, nord du vietnam — Lào Cai",
-      "credit": "Pierredh · CC BY-SA 3.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/SAPA_Vietnam_20050409_002.JPG/1920px-SAPA_Vietnam_20050409_002.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    }
-  ],
-  "03/64": [
-    {
-      "url": "/images/regions/lai-chau-1.jpg",
-      "caption": "Sunset on O Quy Ho pass — Lai Châu",
-      "credit": "Dansapa · CC BY-SA 4.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Sunset_on_O_Quy_Ho_pass.jpg/1920px-Sunset_on_O_Quy_Ho_pass.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/lai-chau-2.jpg",
-      "caption": "O Quy Ho Pass — Lai Châu",
-      "credit": "Liftold ( thảo luận ) · CC BY 3.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/%C4%90%C3%A8o_%C3%94_Quy_H%E1%BB%93_1.JPG/1920px-%C4%90%C3%A8o_%C3%94_Quy_H%E1%BB%93_1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/lai-chau-3.jpg",
-      "caption": "This media has been taken in the country: Vietnam — Lai Châu",
-      "credit": "Peter Olshevsky · CC BY-SA 4.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Lai_Chau_people%2C_Vietnam.jpg/1920px-Lai_Chau_people%2C_Vietnam.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    }
-  ],
-  "04/64": [
-    {
-      "url": "/images/regions/son-la-1.jpg",
-      "caption": "Sơn La Dam",
-      "credit": "[Tycho] talk , http://shansov.net · CC BY-SA 3.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/S%C6%A1n_La_Dam.JPG/1920px-S%C6%A1n_La_Dam.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/son-la-2.jpg",
-      "caption": "Bó Mười, tp. Sơn La, Sơn La, Vietnam",
-      "credit": "Nhật nguyệt · CC BY-SA 3.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/B%C3%B3_M%C6%B0%E1%BB%9Di%2C_tp._S%C6%A1n_La%2C_S%C6%A1n_La%2C_Vietnam_-_panoramio.jpg/1920px-B%C3%B3_M%C6%B0%E1%BB%9Di%2C_tp._S%C6%A1n_La%2C_S%C6%A1n_La%2C_Vietnam_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/son-la-3.jpg",
-      "caption": "Sơn La Dam reservoir",
-      "credit": "[Tycho] , http://shansov.net · CC BY-SA 3.0 · Wikimedia Commons",
-      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/b/ba/S%C6%A1n_La_Dam_reservoir.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
-    }
-  ],
-  "05/64": [
-    {
-      "url": "/images/regions/hoa-binh-1.jpg",
-      "caption": "Gravel making in Hoa Binh",
-      "credit": "Syced · CC0 · Wikimedia Commons",
-      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/b/be/Gravel_making_in_Hoa_Binh_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
-    },
-    {
-      "url": "/images/regions/hoa-binh-2.jpg",
-      "caption": "Gravel making in Hoa Binh",
-      "credit": "Syced · CC0 · Wikimedia Commons",
-      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Gravel_making_in_Hoa_Binh_4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
-    },
-    {
-      "url": "/images/regions/hoa-binh-3.jpg",
-      "caption": "Gravel making in Hoa Binh",
-      "credit": "Syced · CC0 · Wikimedia Commons",
-      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Gravel_making_in_Hoa_Binh_6.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
-    }
-  ],
+  "01/64": [],
+  "02/64": [],
+  "03/64": [],
+  "04/64": [],
+  "05/64": [],
   "06/64": [
     {
-      "url": "/images/regions/yen-bai-1.jpg",
-      "caption": "Mu Cang Chai District, Yen Bai Province, Northwest Vietnam",
-      "credit": "Viethavvh · Public domain · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Mu_Cang_Chai.jpg/1920px-Mu_Cang_Chai.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      "url": "/images/mu-cang-chai-day.jpg",
+      "caption": "Ruộng bậc thang Mù Cang Chải mùa lúa chín — Yên Bái",
+      "credit": "Lưu trữ gốc Trạm Du Hành"
     },
     {
-      "url": "/images/regions/yen-bai-2.jpg",
-      "caption": "Khau Pha Pass in national highway No.32 in Mu Cang Chai District, Yen Bai Province, Vietnam",
-      "credit": "Viethavvh · Public domain · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Khau_Ph%E1%BA%A1.jpg/1920px-Khau_Ph%E1%BA%A1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      "url": "/images/mu-cang-chai-detail.jpg",
+      "caption": "Sương sớm trên triền ruộng bậc thang Chế Cu Nha — Yên Bái",
+      "credit": "Lưu trữ gốc Trạm Du Hành"
     },
     {
-      "url": "/images/regions/yen-bai-3.jpg",
-      "caption": "La Pán Tẩn, Vietnam — Yên Bái",
-      "credit": "Văn Ngọc Tăng langthangdaydo · CC0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/La_P%C3%A1n_T%E1%BA%A9n_Agriculture_%28Unsplash%29.jpg/1920px-La_P%C3%A1n_T%E1%BA%A9n_Agriculture_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      "url": "/images/mu-cang-chai-night.jpg",
+      "caption": "Chạng vạng trên thung lũng Lìm Mông — Yên Bái",
+      "credit": "Lưu trữ gốc Trạm Du Hành"
     }
   ],
-  "07/64": [
-    {
-      "url": "/images/regions/ha-giang-1.jpg",
-      "caption": "Hẻm Tu Sản và sông Nho Quế nhìn từ đỉnh đèo Mã Pí Lèng. — Hà Giang",
-      "credit": "NKSTTSSHNVN · CC BY-SA 4.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/TuSan_Canyon.jpg/1920px-TuSan_Canyon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/ha-giang-2.jpg",
-      "caption": "Residence of Hmong Lord on the Turtle Hill in Sà Phìn commune, Hà Giang province, Vietnam. The Road 4C is on the right",
-      "credit": "BacLuong at Vietnamese Wikipedia · Public domain · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/SaPhin_HaGiang_Vietnam.JPG/1920px-SaPhin_HaGiang_Vietnam.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/ha-giang-3.jpg",
-      "caption": "Karst@SinhLung DongVan HaGiang — Hà Giang",
-      "credit": "BacLuong at Vietnamese Wikipedia · Public domain · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Karst%40SinhLung_DongVan_HaGiang.jpg/1920px-Karst%40SinhLung_DongVan_HaGiang.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    }
-  ],
-  "08/64": [
-    {
-      "url": "/images/regions/cao-bang-1.jpg",
-      "caption": "Ban Gioc Waterfall - Trung Kanh District - Cao Bang Province - Vietnam - 05",
-      "credit": "Adam Jones from Kelowna, BC, Canada · CC BY-SA 2.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Ban_Gioc_Waterfall_-_Trung_Kanh_District_-_Cao_Bang_Province_-_Vietnam_-_05_%2848119871617%29.jpg/1920px-Ban_Gioc_Waterfall_-_Trung_Kanh_District_-_Cao_Bang_Province_-_Vietnam_-_05_%2848119871617%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/cao-bang-2.jpg",
-      "caption": "Ban Gioc Waterfall - Trung Kanh District - Cao Bang Province - Vietnam - 04",
-      "credit": "Adam Jones from Kelowna, BC, Canada · CC BY-SA 2.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Ban_Gioc_Waterfall_-_Trung_Kanh_District_-_Cao_Bang_Province_-_Vietnam_-_04_%2848119872007%29.jpg/1920px-Ban_Gioc_Waterfall_-_Trung_Kanh_District_-_Cao_Bang_Province_-_Vietnam_-_04_%2848119872007%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/cao-bang-3.jpg",
-      "caption": "Lê Nin stream in w:Pác Bó tourism area, Hà Quảng district of Cao Bằng province, Vietnam.",
-      "credit": "[Tycho] talk , http://shansov.net · CC BY-SA 3.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/P%C3%A1c_B%C3%B3.jpg/1920px-P%C3%A1c_B%C3%B3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    }
-  ],
-  "09/64": [
-    {
-      "url": "/images/regions/bac-kan-1.jpg",
-      "caption": "Body of water near Ba Be Lake (Bac Kan, Vietnam) - Body of water",
-      "credit": "Benjamin Smith · CC BY-SA 4.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Ba_Be_Lake_-_02.jpg/1920px-Ba_Be_Lake_-_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/bac-kan-2.jpg",
-      "caption": "Body of water near Ba Be Lake (Bac Kan, Vietnam) - Body of water",
-      "credit": "Benjamin Smith · CC BY-SA 4.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Ba_Be_Lake_-_01.jpg/1920px-Ba_Be_Lake_-_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/bac-kan-3.jpg",
-      "caption": "Young bears at Katmai National Park and Reserve. Alaksa — Bắc Kạn",
-      "credit": "Victoria Bahena Lanzagorta · CC BY-SA 4.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Osos_en_Katmai_National_Park_and_Reserve.JPG/1920px-Osos_en_Katmai_National_Park_and_Reserve.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    }
-  ],
-  "10/64": [
-    {
-      "url": "/images/regions/lang-son-1.jpg",
-      "caption": "Weibchen von Orestes subcylindricus aus Mau Son in Vietnam — Lạng Sơn",
-      "credit": "Drägü · CC BY 4.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Orestes_subcylindricus_%27Mau_Son%27_female_lateral.jpg/1920px-Orestes_subcylindricus_%27Mau_Son%27_female_lateral.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/lang-son-2.jpg",
-      "caption": "Porträt eines Weibchens von Orestes subcylindricus aus Mau Son in Vietnam — Lạng Sơn",
-      "credit": "Drägü · CC BY 4.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Orestes_subcylindricus_%27Mau_Son%27_femal_portrait.jpg/1920px-Orestes_subcylindricus_%27Mau_Son%27_femal_portrait.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/lang-son-3.jpg",
-      "caption": "Đỉnh Mẫu Sơn sương mù — Lạng Sơn",
-      "credit": "Viethavvh at vi.wikipedia · Public domain · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Mau_Son.JPG/1920px-Mau_Son.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    }
-  ],
-  "11/64": [
-    {
-      "url": "/images/regions/tuyen-quang-1.jpg",
-      "caption": "Đình Tân Trào là một di tích lịch sử; hiện tọa lạc tại thôn Tân Lập, xã Tân Trào, huyện Sơn Dương, tỉnh Tuyên Quang.",
-      "credit": "Bùi Thụy Đào Nguyên · CC BY-SA 4.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/%C4%90%C3%ACnh_T%C3%A2n_Tr%C3%A0o.jpg/1920px-%C4%90%C3%ACnh_T%C3%A2n_Tr%C3%A0o.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/tuyen-quang-2.jpg",
-      "caption": "duong Tan trao.minh xuan.tp Tuyen Quang.Vietnam",
-      "credit": "trungydang · CC BY 3.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Duong_Tan_trao.minh_xuan.tp_Tuyen_Quang.Vietnam_-_panoramio.jpg/1920px-Duong_Tan_trao.minh_xuan.tp_Tuyen_Quang.Vietnam_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/tuyen-quang-3.jpg",
-      "caption": "nga ba tan trao va duong Tinh uy.phan thiet.tp Tuyen quang.vn",
-      "credit": "trungydang · CC BY 3.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Nga_ba_tan_trao_va_duong_Tinh_uy.phan_thiet.tp_Tuyen_quang.vn_-_panoramio.jpg/1920px-Nga_ba_tan_trao_va_duong_Tinh_uy.phan_thiet.tp_Tuyen_quang.vn_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    }
-  ],
-  "12/64": [
-    {
-      "url": "/images/regions/thai-nguyen-1.jpg",
-      "caption": "Nui Coc Lake Tourist Area, Thai Nguyen, Viet Nam",
-      "credit": "Nguyen Hung Vu · CC BY 2.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/PPP_4894.jpg/1920px-PPP_4894.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/thai-nguyen-2.jpg",
-      "caption": "Nui Coc Lake Tourist Area, Thai Nguyen, Viet Nam",
-      "credit": "Nguyen Hung Vu · CC BY 2.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Nuicoclake.jpg/1920px-Nuicoclake.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/thai-nguyen-3.jpg",
-      "caption": "Nui Coc Lake, Thai Nguyen, Viet Nam",
-      "credit": "Nguyen Hung Vu · CC BY 2.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Nuicoclake2.jpg/1920px-Nuicoclake2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    }
-  ],
-  "13/64": [
-    {
-      "url": "/images/regions/phu-tho-1.jpg",
-      "caption": "Đền Thờ Hùng Vương - Suối Tiên — Phú Thọ",
-      "credit": "Xuannguyen1133 · CC BY-SA 4.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/%C4%90%E1%BB%81n_Th%E1%BB%9D_H%C3%B9ng_V%C6%B0%C6%A1ng_-_Su%E1%BB%91i_Ti%C3%AAn.jpg/1920px-%C4%90%E1%BB%81n_Th%E1%BB%9D_H%C3%B9ng_V%C6%B0%C6%A1ng_-_Su%E1%BB%91i_Ti%C3%AAn.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/phu-tho-2.jpg",
-      "caption": "Saint Tran Hung Dao temples in Ho Chi Minh City — Phú Thọ",
-      "credit": "Phương Huy · CC BY-SA 4.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/%C4%90%E1%BB%81n_th%E1%BB%9D_%C4%90%E1%BB%A9c_Th%C3%A1nh_Tr%E1%BA%A7n_%E1%BB%9F_T%C3%A2n_Ph%C3%BA_n2022_%28Ban_th%E1%BB%9D_ch%C3%A1nh%2C_b%C3%A0i_tr%C3%AD_th%E1%BB%9D%29_%283%29.jpg/1920px-%C4%90%E1%BB%81n_th%E1%BB%9D_%C4%90%E1%BB%A9c_Th%C3%A1nh_Tr%E1%BA%A7n_%E1%BB%9F_T%C3%A2n_Ph%C3%BA_n2022_%28Ban_th%E1%BB%9D_ch%C3%A1nh%2C_b%C3%A0i_tr%C3%AD_th%E1%BB%9D%29_%283%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/phu-tho-3.jpg",
-      "caption": "Clean weeds from tea garden - Flickr - Son Hoa Nguyen — Phú Thọ",
-      "credit": "Oliver Nguyen from Viet Nam · CC0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Clean_weeds_from_tea_garden_-_Flickr_-_Son_Hoa_Nguyen.jpg/1920px-Clean_weeds_from_tea_garden_-_Flickr_-_Son_Hoa_Nguyen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    }
-  ],
+  "07/64": [],
+  "08/64": [],
+  "09/64": [],
+  "10/64": [],
+  "11/64": [],
+  "12/64": [],
+  "13/64": [],
   "14/64": [
     {
-      "url": "/images/regions/quang-ninh-1.jpg",
-      "caption": "View of Ha Long Bay. — Quảng Ninh",
-      "credit": "Benoît Prieur · CC0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/View_of_Ha_Long_Bay_and_my_foot.jpg/1920px-View_of_Ha_Long_Bay_and_my_foot.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      "url": "/images/vinh-ha-long-day.jpg",
+      "caption": "Vịnh Hạ Long trong nắng sớm thủy mặc — Quảng Ninh",
+      "credit": "Lưu trữ gốc Trạm Du Hành"
     },
     {
-      "url": "/images/regions/quang-ninh-2.jpg",
-      "caption": "Ha Long Bay, Vietnam — Quảng Ninh",
-      "credit": "Pasztilla aka Attila Terbócs · CC BY-SA 4.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Ha_Long_Bay_2019-09_01.jpg/1920px-Ha_Long_Bay_2019-09_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      "url": "/images/vinh-ha-long-detail.jpg",
+      "caption": "Hệ thống tùng, áng đá vôi giữa vùng lõi vịnh — Quảng Ninh",
+      "credit": "Lưu trữ gốc Trạm Du Hành"
     },
     {
-      "url": "/images/regions/quang-ninh-3.jpg",
-      "caption": "Bai Tu Long Bay (Quảng Ninh province, Vietnam, close to Ha Long Bay)",
-      "credit": "Benjamin Smith · CC BY-SA 4.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/B%C3%A1i_T%E1%BB%AD_Long_Bay_-_08.jpg/1920px-B%C3%A1i_T%E1%BB%AD_Long_Bay_-_08.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      "url": "/images/vinh-ha-long-night.jpg",
+      "caption": "Hoàng hôn chàm thẫm trên vịnh Hạ Long — Quảng Ninh",
+      "credit": "Lưu trữ gốc Trạm Du Hành"
     }
   ],
-  "15/64": [
-    {
-      "url": "/images/regions/bac-giang-1.jpg",
-      "caption": "Tây Yên Tử & cao nguyên Đồng Cao — Bắc Giang",
-      "credit": "Bùi Thế Tâm · CC BY-SA 3.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/ThoHa_Chua2.JPG/1920px-ThoHa_Chua2.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/bac-giang-2.jpg",
-      "caption": "Province de Bac-Giang — Bắc Giang",
-      "credit": "Chabert-Ostland, Clément-Casimir de (1881-1915) Gall… · Public domain · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Province_de_Bac-Giang_%281909%29.jpg/1920px-Province_de_Bac-Giang_%281909%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/bac-giang-3.jpg",
-      "caption": "Bản đồ tỉnh Bắc Giang",
-      "credit": "Pham, van Thanh (18..-19..?). Auteur du texte · Public domain · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Bac_Giang_Province_1900.jpg/1920px-Bac_Giang_Province_1900.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    }
-  ],
-  "16/64": [
-    {
-      "url": "/images/regions/ha-noi-1.jpg",
-      "caption": "Thap Rua (Tottoise) Tower, Hoan Kiem Lake, Hanoi (1) — Hà Nội",
-      "credit": "Richard Mortel from Riyadh, Saudi Arabia · CC BY 2.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Thap_Rua_%28Tottoise%29_Tower%2C_Hoan_Kiem_Lake%2C_Hanoi_%281%29_%2838442367376%29.jpg/1920px-Thap_Rua_%28Tottoise%29_Tower%2C_Hoan_Kiem_Lake%2C_Hanoi_%281%29_%2838442367376%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/ha-noi-2.jpg",
-      "caption": "Thap Rua (Tottoise) Tower, Hoan Kiem Lake, Hanoi (2) — Hà Nội",
-      "credit": "Richard Mortel from Riyadh, Saudi Arabia · CC BY 2.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Thap_Rua_%28Tottoise%29_Tower%2C_Hoan_Kiem_Lake%2C_Hanoi_%282%29_%2838465802112%29.jpg/1920px-Thap_Rua_%28Tottoise%29_Tower%2C_Hoan_Kiem_Lake%2C_Hanoi_%282%29_%2838465802112%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/ha-noi-3.jpg",
-      "caption": "Main gate of the Temple of Literature, Hanoi, Vietnam. — Hà Nội",
-      "credit": "Daderot · CC0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Main_gate_-_Temple_of_Literature%2C_Hanoi_-_DSC04519.JPG/1920px-Main_gate_-_Temple_of_Literature%2C_Hanoi_-_DSC04519.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    }
-  ],
-  "17/64": [
-    {
-      "url": "/images/regions/vinh-phuc-1.jpg",
-      "caption": "TrucLam TayThien — Vĩnh Phúc",
-      "credit": "Bùi Thế Tâm · CC BY-SA 3.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/TrucLam_TayThien.JPG/1920px-TrucLam_TayThien.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/vinh-phuc-2.jpg",
-      "caption": "Su su được trồng nhiều ở Tam Đảo (Việt Nam). — Vĩnh Phúc",
-      "credit": "Bùi Thụy Đào Nguyên · CC BY-SA 3.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/V%C6%B0%E1%BB%9Dn_su_su_%E1%BB%9F_Tam_%C4%90%E1%BA%A3o.jpg/1920px-V%C6%B0%E1%BB%9Dn_su_su_%E1%BB%9F_Tam_%C4%90%E1%BA%A3o.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/vinh-phuc-3.jpg",
-      "caption": "Tháp Bình Sơn được xây vào thời nhà Trần ở Lập Thạch , Vĩnh Phúc",
-      "credit": "Viethavvh at Vietnamese Wikipedia · Public domain · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Binh_Son_tower.jpg/1920px-Binh_Son_tower.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    }
-  ],
-  "18/64": [
-    {
-      "url": "/images/regions/bac-ninh-1.jpg",
-      "caption": "Chùa Bút Tháp — Bắc Ninh",
-      "credit": "Daderot · CC0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Balustrade%2C_But_Thap_pagoda%2C_Bac_Ninh_province%2C_1647_AD%2C_stone_-_Vietnam_National_Museum_of_Fine_Arts_-_Hanoi%2C_Vietnam_-_DSC04947.JPG/1920px-Balustrade%2C_But_Thap_pagoda%2C_Bac_Ninh_province%2C_1647_AD%2C_stone_-_Vietnam_National_Museum_of_Fine_Arts_-_Hanoi%2C_Vietnam_-_DSC04947.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/bac-ninh-2.jpg",
-      "caption": "Chùa Bút Tháp — Bắc Ninh",
-      "credit": "Daderot · CC0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Unicorn%2C_But_Thap_pagoda%2C_Bac_Ninh_province%2C_1647_AD%2C_stone_-_Vietnam_National_Museum_of_Fine_Arts_-_Hanoi%2C_Vietnam_-_DSC04949.JPG/1920px-Unicorn%2C_But_Thap_pagoda%2C_Bac_Ninh_province%2C_1647_AD%2C_stone_-_Vietnam_National_Museum_of_Fine_Arts_-_Hanoi%2C_Vietnam_-_DSC04949.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/bac-ninh-3.jpg",
-      "caption": "Chùa Dâu thuộc huyện Thuận Thành, Bắc Ninh: nhìn tòan cảnh",
-      "credit": "Bùi Thế Tâm · CC BY-SA 3.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/ChuaDau_ToanCanh.JPG/1920px-ChuaDau_ToanCanh.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    }
-  ],
-  "19/64": [
-    {
-      "url": "/images/regions/hai-duong-1.jpg",
-      "caption": "Gate of Con Son Pagoda with a big pine tree in Chi Linh Town, Hai Duong Province",
-      "credit": "Hoangkid · CC BY-SA 4.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Cong_Chua_Con_Son.JPG/1920px-Cong_Chua_Con_Son.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/hai-duong-2.jpg",
-      "caption": "Việt Nam Quốc Tự, as seen from Ba Tháng Hai St — Hải Dương",
-      "credit": "Blueconcorde · CC0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Vi%E1%BB%87t_Nam_Qu%E1%BB%91c_T%E1%BB%B1%2C_as_seen_from_Ba_Th%C3%A1ng_Hai_St.jpg/1920px-Vi%E1%BB%87t_Nam_Qu%E1%BB%91c_T%E1%BB%B1%2C_as_seen_from_Ba_Th%C3%A1ng_Hai_St.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/hai-duong-3.jpg",
-      "caption": "​海陽站（2017年05月02日） — Hải Dương",
-      "credit": "Yhxc57082 · CC BY-SA 4.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Hai_Duong_Railway_Station_%28May_2%2C_2017%29.jpg/1920px-Hai_Duong_Railway_Station_%28May_2%2C_2017%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    }
-  ],
-  "20/64": [
-    {
-      "url": "/images/regions/hung-yen-1.jpg",
-      "caption": "Văn miếu Xích Đằng. — Hưng Yên",
-      "credit": "Nguyễn Thanh Quang · CC BY-SA 3.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/V%C4%83n_mi%E1%BA%BFu_X%C3%ADch_%C4%90%E1%BA%B1ng_02.JPG/1920px-V%C4%83n_mi%E1%BA%BFu_X%C3%ADch_%C4%90%E1%BA%B1ng_02.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/hung-yen-2.jpg",
-      "caption": "Văn miếu Xích Đằng. — Hưng Yên",
-      "credit": "Nguyễn Thanh Quang · CC BY-SA 3.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/V%C4%83n_mi%E1%BA%BFu_X%C3%ADch_%C4%90%E1%BA%B1ng_03.JPG/1920px-V%C4%83n_mi%E1%BA%BFu_X%C3%ADch_%C4%90%E1%BA%B1ng_03.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/hung-yen-3.jpg",
-      "caption": "Hữu vu (右廡) house inside the Temple of Literature, Hung Yen Province.",
-      "credit": "Nguyễn Thanh Quang · CC BY-SA 3.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/V%C4%83n_mi%E1%BA%BFu_X%C3%ADch_%C4%90%E1%BA%B1ng_05.JPG/1920px-V%C4%83n_mi%E1%BA%BFu_X%C3%ADch_%C4%90%E1%BA%B1ng_05.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    }
-  ],
-  "21/64": [
-    {
-      "url": "/images/regions/ha-nam-1.jpg",
-      "caption": "Tam Chuc Pagoda - Ha Nam",
-      "credit": "Milad Mosapoor · Attribution · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Tam_Chuc_Pagoda_-_Ha_Nam.jpg/1920px-Tam_Chuc_Pagoda_-_Ha_Nam.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/ha-nam-2.jpg",
-      "caption": "Incense in Vietnam — Hà Nam",
-      "credit": "Trantuanviet · CC BY-SA 4.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Incense_in_Vietnam.jpg/1920px-Incense_in_Vietnam.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/ha-nam-3.jpg",
-      "caption": "Ha Nam Province in the early 1900s",
-      "credit": "Unknown author Unknown author · Public domain · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Ban-do-hanh-chinh-tinh-Ha-Nam-S189.jpg/1920px-Ban-do-hanh-chinh-tinh-Ha-Nam-S189.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    }
-  ],
-  "22/64": [
-    {
-      "url": "/images/regions/nam-dinh-1.jpg",
-      "caption": "Facade of the Immaculate Conception church, Nhai Phú — Nam Định",
-      "credit": "Hoangvantoanajc · CC BY-SA 3.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/V%C6%B0%C6%A1ng_cung_th%C3%A1nh_%C4%91%C6%B0%E1%BB%9Dng_Ph%C3%BA_Nhai.JPG/1920px-V%C6%B0%C6%A1ng_cung_th%C3%A1nh_%C4%91%C6%B0%E1%BB%9Dng_Ph%C3%BA_Nhai.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/nam-dinh-2.jpg",
-      "caption": "Lăng lưu trữ hài cốt các thánh tử đạo tại Vương cung thánh đường Phú Nhai, Nam Định",
-      "credit": "Hoangvantoanajc · CC BY-SA 3.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/L%C4%83ng_h%C3%A0i_c%E1%BB%91t_t%E1%BB%AD_%C4%91%E1%BA%A1o_Ph%C3%BA_Nhai.JPG/1920px-L%C4%83ng_h%C3%A0i_c%E1%BB%91t_t%E1%BB%AD_%C4%91%E1%BA%A1o_Ph%C3%BA_Nhai.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/nam-dinh-3.jpg",
-      "caption": "Bên trong nhà thớ Phú Nhai — Nam Định",
-      "credit": "Hoangvantoanajc · CC BY-SA 3.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/N%E1%BB%99i_th%E1%BA%A5t_v%C6%B0%C6%A1ng_cung_th%C3%A1nh_%C4%91%C6%B0%E1%BB%9Dng_Ph%C3%BA_Nhai.JPG/1920px-N%E1%BB%99i_th%E1%BA%A5t_v%C6%B0%C6%A1ng_cung_th%C3%A1nh_%C4%91%C6%B0%E1%BB%9Dng_Ph%C3%BA_Nhai.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    }
-  ],
-  "23/64": [
-    {
-      "url": "/images/regions/thai-binh-1.jpg",
-      "caption": "Ta Keo Temple — Thái Bình",
-      "credit": "Mig Gilbert from Brighton · CC BY-SA 2.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Ta_Keo_Temple_%2840320756182%29.jpg/1920px-Ta_Keo_Temple_%2840320756182%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/thai-binh-2.jpg",
-      "caption": "Ta Keo Temple — Thái Bình",
-      "credit": "Mig Gilbert from Brighton · CC BY-SA 2.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Ta_Keo_Temple_%2826494984778%29.jpg/1920px-Ta_Keo_Temple_%2826494984778%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/thai-binh-3.jpg",
-      "caption": "House of Culture — Thái Bình",
-      "credit": "Daaé · Public domain · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Nha_Van_Hoa_Lao_Dong_Thai_Binh.jpg/1920px-Nha_Van_Hoa_Lao_Dong_Thai_Binh.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    }
-  ],
-  "24/64": [
-    {
-      "url": "/images/regions/hai-phong-1.jpg",
-      "caption": "Path to a temple on the shore of Cat Ba Island in Vietnam — Hải Phòng",
-      "credit": "Jakub Hałun · CC BY 4.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Droga_do_%C5%9Bwi%C4%85tyni_na_brzegu_wyspy_Cat_Ba_w_Wietnamie%2C_20240130_1403_4373.jpg/1920px-Droga_do_%C5%9Bwi%C4%85tyni_na_brzegu_wyspy_Cat_Ba_w_Wietnamie%2C_20240130_1403_4373.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/hai-phong-2.jpg",
-      "caption": "Little islands southeast of Cat Ba Island in Vietnam — Hải Phòng",
-      "credit": "Jakub Hałun · CC BY 4.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Islands_southeast_of_Cat_Ba_Island_in_Vietnam%2C_20240131_1433_4704.jpg/1920px-Islands_southeast_of_Cat_Ba_Island_in_Vietnam%2C_20240131_1433_4704.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/hai-phong-3.jpg",
-      "caption": "Baie de Lan Ha — Hải Phòng",
-      "credit": "Velvet · CC BY-SA 4.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Lan_Ha_bay_jonques.jpg/1920px-Lan_Ha_bay_jonques.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    }
-  ],
-  "25/64": [
-    {
-      "url": "/images/regions/ninh-binh-1.jpg",
-      "caption": "Trang An Landscape Complex, Ninh Binh Province, Vietnam",
-      "credit": "Jakub Hałun · CC BY 4.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Trang_An_Landscape_Complex%2C_Ninh_Binh_Province%2C_Vietnam%2C_20240202_1436_5288.jpg/1920px-Trang_An_Landscape_Complex%2C_Ninh_Binh_Province%2C_Vietnam%2C_20240202_1436_5288.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/ninh-binh-2.jpg",
-      "caption": "Trang An Landscape Complex, Ninh Binh Province, Vietnam",
-      "credit": "Jakub Hałun · CC BY 4.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Trang_An_Landscape_Complex%2C_Ninh_Binh_Province%2C_Vietnam%2C_20240202_1456_5313.jpg/1920px-Trang_An_Landscape_Complex%2C_Ninh_Binh_Province%2C_Vietnam%2C_20240202_1456_5313.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/ninh-binh-3.jpg",
-      "caption": "Boating route through Ninh Binh, Vietnam",
-      "credit": "Lishuilynn · CC BY-SA 4.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Ninh_Binh_cave_river_boating.jpg/1920px-Ninh_Binh_cave_river_boating.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    }
-  ],
-  "26/64": [
-    {
-      "url": "/images/regions/thanh-hoa-1.jpg",
-      "caption": "Cổng Nam Thành Nhà Hồ — Thanh Hóa",
-      "credit": "Cổng Nam Thành Nhà Hồ · CC BY-SA 3.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/C%E1%BB%95ng_Nam.jpg/1920px-C%E1%BB%95ng_Nam.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/thanh-hoa-2.jpg",
-      "caption": "Ho dynasty's citadel — Thanh Hóa",
-      "credit": "Loi Nguyen Duc · CC BY 2.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Ho_dynasty%27s_citadel%2C_Vietnam.jpg/1920px-Ho_dynasty%27s_citadel%2C_Vietnam.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/thanh-hoa-3.jpg",
-      "caption": "Trước cửa Kinh thành Huế — Thanh Hóa",
-      "credit": "Bùi Thụy Đào Nguyên · CC BY-SA 4.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Tr%C6%B0%E1%BB%9Bc_c%E1%BB%ADa_Kinh_th%C3%A0nh_Hu%E1%BA%BF.jpg/1920px-Tr%C6%B0%E1%BB%9Bc_c%E1%BB%ADa_Kinh_th%C3%A0nh_Hu%E1%BA%BF.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    }
-  ],
-  "27/64": [
-    {
-      "url": "/images/regions/nghe-an-1.jpg",
-      "caption": "Kim Liên Underpass — Nghệ An",
-      "credit": "Ltn12345 · CC BY-SA 4.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Kim_Li%C3%AAn_Underpass_12-Jun-22_03.jpg/1920px-Kim_Li%C3%AAn_Underpass_12-Jun-22_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/nghe-an-2.jpg",
-      "caption": "Kim Liên Underpass — Nghệ An",
-      "credit": "Ltn12345 · CC BY-SA 4.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Kim_Li%C3%AAn_Underpass_12-Jun-22_01.jpg/1920px-Kim_Li%C3%AAn_Underpass_12-Jun-22_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/nghe-an-3.jpg",
-      "caption": "Stilt house in Khe Ran village, Con Cuong, Nghe An, Vietnam",
-      "credit": "KoheiU · CC0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Outlook_of_stilt_house_in_Khe_Ran_village%2C_Con_Cuong%2C_Nghe_An%2C_Vietnam%E2%91%A0.jpg/1920px-Outlook_of_stilt_house_in_Khe_Ran_village%2C_Con_Cuong%2C_Nghe_An%2C_Vietnam%E2%91%A0.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    }
-  ],
-  "28/64": [
-    {
-      "url": "/images/regions/ha-tinh-1.jpg",
-      "caption": "Chùa Hương Tích, Hà Tĩnh",
-      "credit": "Dongson.vmvn ( thảo luận ) · CC BY-SA 3.0 · Wikimedia Commons",
-      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Ch%C3%B9a_H%C6%B0%C6%A1ng_T%C3%ADch%2C_H%C3%A0_T%C4%A9nh.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
-    },
-    {
-      "url": "/images/regions/ha-tinh-2.jpg",
-      "caption": "Bệnh viện Đa khoa huyện Thạch Hà — Hà Tĩnh",
-      "credit": "Linhcandng ( thảo luận ) · CC BY-SA 3.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/B%E1%BB%87nh_vi%E1%BB%87n_%C4%90a_khoa_huy%E1%BB%87n_Th%E1%BA%A1ch_H%C3%A0.jpeg/1920px-B%E1%BB%87nh_vi%E1%BB%87n_%C4%90a_khoa_huy%E1%BB%87n_Th%E1%BA%A1ch_H%C3%A0.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/ha-tinh-3.jpg",
-      "caption": "Công an tỉnh Hà Tĩnh",
-      "credit": "Linhcandng ( thảo luận ) · CC BY-SA 3.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/C%C3%B4ng_an_t%E1%BB%89nh_H%C3%A0_T%C4%A9nh.jpeg/1920px-C%C3%B4ng_an_t%E1%BB%89nh_H%C3%A0_T%C4%A9nh.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    }
-  ],
-  "29/64": [
-    {
-      "url": "/images/regions/quang-binh-1.jpg",
-      "caption": "Sông Son, đoạn nơi bến thuyền đi tham quan động phong Nha, thuộc huyện Bố Trạch, tỉnh Quảng Bình, Việt Nam.",
-      "credit": "Bùi Thụy Đào Nguyên · CC BY-SA 3.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/B%E1%BA%BFn_s%C3%B4ng_Son.jpg/1920px-B%E1%BA%BFn_s%C3%B4ng_Son.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/quang-binh-2.jpg",
-      "caption": "Sông Son chảy trong động Phong Nha, thuộc huyện Bố Trạch, Quảng Bình, Việt Nam.",
-      "credit": "Bùi Thụy Đào Nguyên · CC BY-SA 3.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/S%C3%B4ng_Son_ch%E1%BA%A3y_trong_hang.jpg/1920px-S%C3%B4ng_Son_ch%E1%BA%A3y_trong_hang.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/quang-binh-3.jpg",
-      "caption": "Son River, on road to Phong Nha cave, Quang Binh province, Vietnam",
-      "credit": "BacLuong · CC BY-SA 4.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Son_River-Quang_Binh_province.jpg/1920px-Son_River-Quang_Binh_province.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    }
-  ],
-  "30/64": [
-    {
-      "url": "/images/regions/quang-tri-1.jpg",
-      "caption": "Vinh Moc tunnels, Vietnam, Entry points on the hills — Quảng Trị",
-      "credit": "Vyacheslav Argenberg · CC BY 4.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Vinh_Moc_tunnels%2C_Vietnam%2C_Entry_points_on_the_hills.jpg/1920px-Vinh_Moc_tunnels%2C_Vietnam%2C_Entry_points_on_the_hills.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/quang-tri-2.jpg",
-      "caption": "Vinh Moc tunnels, Vietnam, Converted oil lamps 2 — Quảng Trị",
-      "credit": "Vyacheslav Argenberg · CC BY 4.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Vinh_Moc_tunnels%2C_Vietnam%2C_Converted_oil_lamps_2.jpg/1920px-Vinh_Moc_tunnels%2C_Vietnam%2C_Converted_oil_lamps_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/quang-tri-3.jpg",
-      "caption": "Vinh Moc tunnels, Vietnam, Converted oil lamps — Quảng Trị",
-      "credit": "Vyacheslav Argenberg · CC BY 4.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Vinh_Moc_tunnels%2C_Vietnam%2C_Converted_oil_lamps.jpg/1920px-Vinh_Moc_tunnels%2C_Vietnam%2C_Converted_oil_lamps.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    }
-  ],
+  "15/64": [],
+  "16/64": [],
+  "17/64": [],
+  "18/64": [],
+  "19/64": [],
+  "20/64": [],
+  "21/64": [],
+  "22/64": [],
+  "23/64": [],
+  "24/64": [],
+  "25/64": [],
+  "26/64": [],
+  "27/64": [],
+  "28/64": [],
+  "29/64": [],
+  "30/64": [],
   "31/64": [
     {
-      "url": "/images/regions/thanh-pho-hue-1.jpg",
-      "caption": "Ngo Mon Gate for entry to the Imperial Citadel, Hue (31654316702) — Thành phố Huế",
-      "credit": "shankar s. from Dubai, united arab emirates · CC BY 2.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Ngo_Mon_Gate_for_entry_to_the_Imperial_Citadel%2C_Hue_%2831654316702%29.jpg/1920px-Ngo_Mon_Gate_for_entry_to_the_Imperial_Citadel%2C_Hue_%2831654316702%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      "url": "/images/co-do-hue-day.jpg",
+      "caption": "Ngọ Môn soi bóng hào nước Kinh Thành — Thành phố Huế",
+      "credit": "Lưu trữ gốc Trạm Du Hành"
     },
     {
-      "url": "/images/regions/thanh-pho-hue-2.jpg",
-      "caption": "Meridian Gate, Hue Forbidden City — Thành phố Huế",
-      "credit": "Chainwit. · CC BY 4.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Hu%E1%BA%BF_%282024%29_-_Meridian_Gate_-_Ng%E1%BB%8D_M%C3%B4n_%28Ho%C3%A0ng_th%C3%A0nh_Hu%E1%BA%BF%29_-_img_02.jpg/1920px-Hu%E1%BA%BF_%282024%29_-_Meridian_Gate_-_Ng%E1%BB%8D_M%C3%B4n_%28Ho%C3%A0ng_th%C3%A0nh_Hu%E1%BA%BF%29_-_img_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      "url": "/images/co-do-hue-detail.jpg",
+      "caption": "Hành lang gỗ sơn son và tường gạch rêu phong Đại Nội — Thành phố Huế",
+      "credit": "Lưu trữ gốc Trạm Du Hành"
     },
     {
-      "url": "/images/regions/thanh-pho-hue-3.jpg",
-      "caption": "Thiên Mụ Pagoda, Huế — Thành phố Huế",
-      "credit": "Chainwit. · CC BY 4.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Ch%C3%B9a_Thi%C3%AAn_M%E1%BB%A5_-_Hu%E1%BA%BF_%282024%29_-_img_04.jpg/1920px-Ch%C3%B9a_Thi%C3%AAn_M%E1%BB%A5_-_Hu%E1%BA%BF_%282024%29_-_img_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      "url": "/images/co-do-hue-night.jpg",
+      "caption": "Lầu Ngũ Phụng trong ánh đèn đêm Hoàng thành — Thành phố Huế",
+      "credit": "Lưu trữ gốc Trạm Du Hành"
     }
   ],
-  "32/64": [
-    {
-      "url": "/images/regions/da-nang-1.jpg",
-      "caption": "Marble Mountains - Ngu Hanh Son District - South of Da Nang City - Vietnam",
-      "credit": "Muralikrishna m · CC BY-SA 4.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Marble_Mountains_-_Ngu_Hanh_Son_District_-_South_of_Da_Nang_City_-_Vietnam_%283%29.jpg/1920px-Marble_Mountains_-_Ngu_Hanh_Son_District_-_South_of_Da_Nang_City_-_Vietnam_%283%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/da-nang-2.jpg",
-      "caption": "Marble Mountain Hoi An, Da Nang",
-      "credit": "Andre Hospers · CC BY 4.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Marble_Mountain_Hoi_An%2C_Da_Nang_%2894455%29.jpg/1920px-Marble_Mountain_Hoi_An%2C_Da_Nang_%2894455%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/da-nang-3.jpg",
-      "caption": "The Hai Van Gate, Hải Vân Pass (\"ocean cloud pass\"), Vietnam (7090613449) — Đà Nẵng",
-      "credit": "David McKelvey from Brisbane, Australia · CC BY 2.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/The_Hai_Van_Gate%2C_H%E1%BA%A3i_V%C3%A2n_Pass_%28%22ocean_cloud_pass%22%29%2C_Vietnam_%287090613449%29.jpg/1920px-The_Hai_Van_Gate%2C_H%E1%BA%A3i_V%C3%A2n_Pass_%28%22ocean_cloud_pass%22%29%2C_Vietnam_%287090613449%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    }
-  ],
+  "32/64": [],
   "33/64": [
     {
-      "url": "/images/regions/quang-nam-1.jpg",
-      "caption": "Group B-C-D monuments of My Son world heritage site, Vietnam — Quảng Nam",
-      "credit": "Ms Sarah Welch · CC0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Group_B-C-D_monuments_of_My_Son_world_heritage_site%2C_Vietnam.jpg/1920px-Group_B-C-D_monuments_of_My_Son_world_heritage_site%2C_Vietnam.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      "url": "/images/pho-co-hoi-an-night.jpg",
+      "caption": "Đèn lồng lụa soi bóng sông Hoài phố cổ Hội An — Quảng Nam",
+      "credit": "Lưu trữ gốc Trạm Du Hành"
     },
     {
-      "url": "/images/regions/quang-nam-2.jpg",
-      "caption": "My Son Sanctuary Vietnam 06 — Quảng Nam",
-      "credit": "Philip Nalangan · CC BY 4.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/My_Son_Sanctuary_Vietnam_06.jpg/1920px-My_Son_Sanctuary_Vietnam_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      "url": "/images/pho-co-hoi-an-day.jpg",
+      "caption": "Tường vàng rêu cũ và mái ngói âm dương Hội An — Quảng Nam",
+      "credit": "Lưu trữ gốc Trạm Du Hành"
     },
     {
-      "url": "/images/regions/quang-nam-3.jpg",
-      "caption": "Mỹ Sơn Sanctuary Kalan E7 — Quảng Nam",
-      "credit": "Chainwit. · CC BY 4.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/2024_-_M%E1%BB%B9_S%C6%A1n_Sanctuary_Temple_E7_-_img_01.jpg/1920px-2024_-_M%E1%BB%B9_S%C6%A1n_Sanctuary_Temple_E7_-_img_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      "url": "/images/pho-co-hoi-an-detail.jpg",
+      "caption": "Chùa Cầu — biểu tượng giao thoa kiến trúc Hội An — Quảng Nam",
+      "credit": "Lưu trữ gốc Trạm Du Hành"
     }
   ],
-  "34/64": [
-    {
-      "url": "/images/regions/quang-ngai-1.jpg",
-      "caption": "Ly Son Island_24 — Quảng Ngãi",
-      "credit": "Kim Yong Soo/Doosan … · CC BY 3.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Ly_Son_Island_24_-_panoramio.jpg/1920px-Ly_Son_Island_24_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/quang-ngai-2.jpg",
-      "caption": "Ly Son Island_07 — Quảng Ngãi",
-      "credit": "Kim Yong Soo/Doosan … · CC BY 3.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Ly_Son_Island_07_-_panoramio.jpg/1920px-Ly_Son_Island_07_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/quang-ngai-3.jpg",
-      "caption": "Pacific Partnership 2024-2 in Quang Ngai, Vietnam (8634252)",
-      "credit": "U.S. Navy photo by Petty Officer 1st Class Ryan McLe… · Public domain · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Pacific_Partnership_2024-2_in_Quang_Ngai%2C_Vietnam_%288634252%29.jpg/1920px-Pacific_Partnership_2024-2_in_Quang_Ngai%2C_Vietnam_%288634252%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    }
-  ],
-  "35/64": [
-    {
-      "url": "/images/regions/binh-dinh-1.jpg",
-      "caption": "0040323 Thap Banh It complex, Nhon Hoa, Binh Dinh Vietnam 001",
-      "credit": "Ms Sarah Welch · CC0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/0040323_Thap_Banh_It_complex%2C_Nhon_Hoa%2C_Binh_Dinh_Vietnam_001.jpg/1920px-0040323_Thap_Banh_It_complex%2C_Nhon_Hoa%2C_Binh_Dinh_Vietnam_001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/binh-dinh-2.jpg",
-      "caption": "0040323 Thap Banh It complex, Nhon Hoa, Binh Dinh Vietnam 118",
-      "credit": "Ms Sarah Welch · CC0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/0040323_Thap_Banh_It_complex%2C_Nhon_Hoa%2C_Binh_Dinh_Vietnam_118.jpg/1920px-0040323_Thap_Banh_It_complex%2C_Nhon_Hoa%2C_Binh_Dinh_Vietnam_118.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/binh-dinh-3.jpg",
-      "caption": "Phường Bình Định, TX.An Nhơn",
-      "credit": "vi:User:NDS · CC BY-SA 3.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Ph%C6%B0%E1%BB%9Dng_B%C3%ACnh_%C4%90%E1%BB%8Bnh%2C_TX.An_Nh%C6%A1n.JPG/1920px-Ph%C6%B0%E1%BB%9Dng_B%C3%ACnh_%C4%90%E1%BB%8Bnh%2C_TX.An_Nh%C6%A1n.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    }
-  ],
-  "36/64": [
-    {
-      "url": "/images/regions/phu-yen-1.jpg",
-      "caption": "Gành Đá Đĩa - Phú Yên",
-      "credit": "Đông Hồ · CC BY-SA 2.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/G%C3%A0nh_%C4%90%C3%A1_%C4%90%C4%A9a_-_Ph%C3%BA_Y%C3%AAn.jpg/1920px-G%C3%A0nh_%C4%90%C3%A1_%C4%90%C4%A9a_-_Ph%C3%BA_Y%C3%AAn.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/phu-yen-2.jpg",
-      "caption": "Gành Đá Đĩa, Phú Yên, Vietnam in 2010",
-      "credit": "son do · CC BY 2.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Ganh_Da_Dia_in_2010.jpg/1920px-Ganh_Da_Dia_in_2010.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/phu-yen-3.jpg",
-      "caption": "Thap Nhan Hindu temple, Tuy Hoa, Phu Yen province, Vietnam 23",
-      "credit": "Ms Sarah Welch · CC0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Thap_Nhan_Hindu_temple%2C_Tuy_Hoa%2C_Phu_Yen_province%2C_Vietnam_23.jpg/1920px-Thap_Nhan_Hindu_temple%2C_Tuy_Hoa%2C_Phu_Yen_province%2C_Vietnam_23.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    }
-  ],
-  "37/64": [
-    {
-      "url": "/images/regions/khanh-hoa-1.jpg",
-      "caption": "Nha Trang, Vietnam — Khánh Hòa",
-      "credit": "Erwin Verbruggen from Amsterdam, The Netherlands · CC BY-SA 2.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Inside_the_Po_Nagar_Cham_Towers_%2814449703300%29.jpg/1920px-Inside_the_Po_Nagar_Cham_Towers_%2814449703300%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/khanh-hoa-2.jpg",
-      "caption": "Nha Trang, Vietnam — Khánh Hòa",
-      "credit": "Erwin Verbruggen from Amsterdam, The Netherlands · CC BY-SA 2.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Po_Nagar_Cham_Towers_fa%C3%A7ade_%2814636082242%29.jpg/1920px-Po_Nagar_Cham_Towers_fa%C3%A7ade_%2814636082242%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/khanh-hoa-3.jpg",
-      "caption": "Quang cảnh thành phố Nha Trang nhìn từ trên cao — Khánh Hòa",
-      "credit": "Leonid · CC BY-SA 2.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Nha_Trang%2C_Vietnam_-_53119835087.jpg/1920px-Nha_Trang%2C_Vietnam_-_53119835087.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    }
-  ],
-  "38/64": [
-    {
-      "url": "/images/regions/ninh-thuan-1.jpg",
-      "caption": "Tháp Po Klong Garai Phan Rang — Ninh Thuận",
-      "credit": "Lam Tr Th · CC BY-SA 3.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Th%C3%A1p_Po_Klong_Garai_Phan_Rang_-_panoramio.jpg/1920px-Th%C3%A1p_Po_Klong_Garai_Phan_Rang_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/ninh-thuan-2.jpg",
-      "caption": "Po Klong Garai, Champa Hindu temples complex 04 — Ninh Thuận",
-      "credit": "Ms Sarah Welch · CC0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Po_Klong_Garai%2C_Champa_Hindu_temples_complex_04.jpg/1920px-Po_Klong_Garai%2C_Champa_Hindu_temples_complex_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/ninh-thuan-3.jpg",
-      "caption": "Vĩnh Hy Bay, Ninh Thuận, Vietnam",
-      "credit": "Karel Bilek · CC BY-SA 4.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Vinh_hy_bay.jpg/1920px-Vinh_hy_bay.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    }
-  ],
-  "39/64": [
-    {
-      "url": "/images/regions/binh-thuan-1.jpg",
-      "caption": "Well-travelled sand dunes in Mui Ne, Binh Thuan province, Vietnam.",
-      "credit": "Dragfyre · CC BY-SA 3.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Mui_Ne_rough_dunes.JPG/1920px-Mui_Ne_rough_dunes.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/binh-thuan-2.jpg",
-      "caption": "Ke Ga Lighthouse in early morning of Phan Thiet, Binh Thuan, Vietnam",
-      "credit": "Vietnam Photo Tours | An Bui · CC BY 2.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Ke_Ga_Lighthouse_in_early_morning_of_Phan_Thiet%2C_Binh_Thuan%2C_Vietnam.jpg/1920px-Ke_Ga_Lighthouse_in_early_morning_of_Phan_Thiet%2C_Binh_Thuan%2C_Vietnam.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/binh-thuan-3.jpg",
-      "caption": "Hải đăng Kê Gà (nhìn từ xa) — Bình Thuận",
-      "credit": "Bùi Thụy Đào Nguyên · CC BY-SA 4.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/H%E1%BA%A3i_%C4%91%C4%83ng_K%C3%AA_G%C3%A0_%28nh%C3%ACn_t%E1%BB%AB_xa%29.jpg/1920px-H%E1%BA%A3i_%C4%91%C4%83ng_K%C3%AA_G%C3%A0_%28nh%C3%ACn_t%E1%BB%AB_xa%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    }
-  ],
-  "40/64": [
-    {
-      "url": "/images/regions/kon-tum-1.jpg",
-      "caption": "A wooden church of Nguyen hue, Kon Tum, Vietnam, which was built in 1918.",
-      "credit": "Bùi Thụy Đào Nguyên · CC BY-SA 4.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Nh%C3%A0_th%E1%BB%9D_g%E1%BB%97_Kon_Tum.jpg/1920px-Nh%C3%A0_th%E1%BB%9D_g%E1%BB%97_Kon_Tum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/kon-tum-2.jpg",
-      "caption": "Bên trong nhà thờ gỗ ở Kon Tum, Việt Nam.",
-      "credit": "Bùi Thụy Đào Nguyên · CC BY-SA 4.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/B%C3%AAn_trong_nh%C3%A0_th%E1%BB%9D_g%E1%BB%97_%E1%BB%9F_Kon_Tum.jpg/1920px-B%C3%AAn_trong_nh%C3%A0_th%E1%BB%9D_g%E1%BB%97_%E1%BB%9F_Kon_Tum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/kon-tum-3.jpg",
-      "caption": "Indochinese Green-Magpie ( Cissa hypoleuca ssp. chauleti ), Mang Den, Kon Plong District, Vietnam. — Kon Tum",
-      "credit": "JJ Harrison · CC BY-SA 4.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Indochinese_Green-Magpie_%28ssp._chauleti%29_0A2A6044.jpg/1920px-Indochinese_Green-Magpie_%28ssp._chauleti%29_0A2A6044.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    }
-  ],
-  "41/64": [
-    {
-      "url": "/images/regions/gia-lai-1.jpg",
-      "caption": "Biển Hồ - Pleiku, Gia Lai, Việt Nam (cropped)",
-      "credit": "Pxchanh · CC0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Bi%E1%BB%83n_H%E1%BB%93_-_Pleiku%2C_Gia_Lai%2C_Vi%E1%BB%87t_Nam_%28cropped%29.jpg/1920px-Bi%E1%BB%83n_H%E1%BB%93_-_Pleiku%2C_Gia_Lai%2C_Vi%E1%BB%87t_Nam_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/gia-lai-2.jpg",
-      "caption": "T'Nung lake in Pleiku, Gia Lai, Vietnam",
-      "credit": "Phó Nháy · CC BY-SA 3.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Ho_T%27Nung_%282%29.jpg/1920px-Ho_T%27Nung_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/gia-lai-3.jpg",
-      "caption": "Bundesglasfaser 0029 — Gia Lai",
-      "credit": "This image is a work by Wikipedia and Wikimedia Comm… · CC BY-SA 4.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Bundesglasfaser_0029.jpg/1920px-Bundesglasfaser_0029.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    }
-  ],
-  "42/64": [
-    {
-      "url": "/images/regions/dak-lak-1.jpg",
-      "caption": "Mnong mahout near Lăk Lake in Đắk Lắk, Vietnam - ISO code VN-E-DL",
-      "credit": "Rdavout · CC BY-SA 3.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Mnong_mahout.jpg/1920px-Mnong_mahout.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/dak-lak-2.jpg",
-      "caption": "Bao Dai villa, near Lak lake — Đắk Lắk",
-      "credit": "Daaé · Public domain · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Biet_thu_Bao_Dai_1.JPG/1920px-Biet_thu_Bao_Dai_1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/dak-lak-3.jpg",
-      "caption": "Ea Nhái lake — Đắk Lắk",
-      "credit": "Daaé · Public domain · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/H%E1%BB%93_Ea_Nh%C3%A1i.JPG/1920px-H%E1%BB%93_Ea_Nh%C3%A1i.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    }
-  ],
-  "43/64": [
-    {
-      "url": "/images/regions/dak-nong-1.jpg",
-      "caption": "Đray Sáp Fall, Đắk Nông Province",
-      "credit": "Dotuanhungdaklak at Vietnamese Wikipedia · CC BY-SA 3.0 · Wikimedia Commons",
-      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Draysap02.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
-    },
-    {
-      "url": "/images/regions/dak-nong-2.jpg",
-      "caption": "Dray Sap Waterfalls — Đắk Nông",
-      "credit": "Dotuanhungdaklak at Vietnamese Wikipedia · CC BY-SA 3.0 · Wikimedia Commons",
-      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/7/75/Draysap03.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
-    },
-    {
-      "url": "/images/regions/dak-nong-3.jpg",
-      "caption": "Pair of undescribed Orestes species from Dak Nong in Vietnam",
-      "credit": "Drägü · CC BY-SA 4.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Orestes_sp._%27Dak_Nong%27.jpg/1920px-Orestes_sp._%27Dak_Nong%27.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    }
-  ],
-  "44/64": [
-    {
-      "url": "/images/regions/lam-dong-1.jpg",
-      "caption": "Xuan Huong Lake, situated right in the center of Da Lat, Vietnam — Lâm Đồng",
-      "credit": "P. Hughes · CC BY 4.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Da_Lat_-_Xuan_Huong_Lake.jpg/1920px-Da_Lat_-_Xuan_Huong_Lake.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/lam-dong-2.jpg",
-      "caption": "Xuan Huong Lake in Da Lat — Lâm Đồng",
-      "credit": "Le Anh Tuan · Public domain · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Xuan_Huong_Lake_in_Da_Lat_%2828219543381%29.jpg/1920px-Xuan_Huong_Lake_in_Da_Lat_%2828219543381%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/lam-dong-3.jpg",
-      "caption": "Coffee plantation, near Da Lat, Vietnam — Lâm Đồng",
-      "credit": "P. Hughes · CC BY 4.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Vietnam_-_coffee_plantation.jpg/1920px-Vietnam_-_coffee_plantation.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    }
-  ],
-  "45/64": [
-    {
-      "url": "/images/regions/binh-phuoc-1.jpg",
-      "caption": "Đỉnh núi Bà Rá — Bình Phước",
-      "credit": "Lam Tr Th · CC BY-SA 3.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/%C4%90%E1%BB%89nh_n%C3%BAi_B%C3%A0_R%C3%A1_-_panoramio.jpg/1920px-%C4%90%E1%BB%89nh_n%C3%BAi_B%C3%A0_R%C3%A1_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/binh-phuoc-2.jpg",
-      "caption": "Đỉnh núi Bà Rá — Bình Phước",
-      "credit": "Lam Tr Th · CC BY-SA 3.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/%C4%90%E1%BB%89nh_n%C3%BAi_B%C3%A0_R%C3%A1_-_panoramio_%282%29.jpg/1920px-%C4%90%E1%BB%89nh_n%C3%BAi_B%C3%A0_R%C3%A1_-_panoramio_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/binh-phuoc-3.jpg",
-      "caption": "Đỉnh núi Bà Rá — Bình Phước",
-      "credit": "Lam Tr Th · CC BY-SA 3.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/%C4%90%E1%BB%89nh_n%C3%BAi_B%C3%A0_R%C3%A1_-_panoramio_%283%29.jpg/1920px-%C4%90%E1%BB%89nh_n%C3%BAi_B%C3%A0_R%C3%A1_-_panoramio_%283%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    }
-  ],
-  "46/64": [
-    {
-      "url": "/images/regions/tay-ninh-1.jpg",
-      "caption": "Ba Den Station in Tay Ninh",
-      "credit": "MinhVN123 · CC BY-SA 4.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Ba_Den_Station.jpg/1920px-Ba_Den_Station.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/tay-ninh-2.jpg",
-      "caption": "Museum on Black Virgin Mountain in Tay Ninh, Vietnam.",
-      "credit": "Prenn · CC BY-SA 3.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/B%E1%BA%A3o_t%C3%A0ng_L%E1%BB%8Bch_s%E1%BB%AD_N%C3%BAi_B%C3%A0_%C4%90en_T%C3%A2y_Ninh%2C_KDL_N%C3%BAi_B%C3%A0_%C4%90en.JPG/1920px-B%E1%BA%A3o_t%C3%A0ng_L%E1%BB%8Bch_s%E1%BB%AD_N%C3%BAi_B%C3%A0_%C4%90en_T%C3%A2y_Ninh%2C_KDL_N%C3%BAi_B%C3%A0_%C4%90en.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/tay-ninh-3.jpg",
-      "caption": "Cao Dai Temple in Tay Ninh",
-      "credit": "Dominik Tefert · Public domain · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Cao_Dai_Temple_Tay_Ninh.JPG/1920px-Cao_Dai_Temple_Tay_Ninh.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    }
-  ],
-  "47/64": [
-    {
-      "url": "/images/regions/binh-duong-1.jpg",
-      "caption": "Hoi Khanh Pagoda in Thu Dau Mot in Binh Duong",
-      "credit": "Nhoxleminhtien · CC BY 4.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Hoi_Khanh_Pagoda_in_Binh_Duong.jpg/1920px-Hoi_Khanh_Pagoda_in_Binh_Duong.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/binh-duong-2.jpg",
-      "caption": "Artwork on the roof of the Thien Hau Temple in Ho Chi Minh City. — Bình Dương",
-      "credit": "Balon Greyjoy · CC0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/20190923_Thien_Hau_Temple_temple_roof-1.jpg/1920px-20190923_Thien_Hau_Temple_temple_roof-1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/binh-duong-3.jpg",
-      "caption": "Artwork on the roof of the Thien Hau Temple in Ho Chi Minh City. — Bình Dương",
-      "credit": "Balon Greyjoy · CC0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/20190923_Thien_Hau_Temple_temple_roof-2.jpg/1920px-20190923_Thien_Hau_Temple_temple_roof-2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    }
-  ],
-  "48/64": [
-    {
-      "url": "/images/regions/dong-nai-1.jpg",
-      "caption": "Abbott's Babbler, Dong Nai Vietnam",
-      "credit": "Michael Hurben · CC BY-SA 4.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Abbott%27s_Babbler%2C_Dong_Nai_Vietnam.jpg/1920px-Abbott%27s_Babbler%2C_Dong_Nai_Vietnam.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/dong-nai-2.jpg",
-      "caption": "Red Junglefowl, nominate subspecies Gallus gallus gallus , Cát Tiên National Park, Tân Phú District, Đồng Nai, Vietnam.",
-      "credit": "epopov · CC BY 4.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Gallus_gallus_gallus%2C_C%C3%A1t_Ti%C3%AAn_NP%2C_T%C3%A2n_Ph%C3%BA_District%2C_%C4%90%E1%BB%93ng_Nai%2C_Vietnam.jpg/1920px-Gallus_gallus_gallus%2C_C%C3%A1t_Ti%C3%AAn_NP%2C_T%C3%A2n_Ph%C3%BA_District%2C_%C4%90%E1%BB%93ng_Nai%2C_Vietnam.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/dong-nai-3.jpg",
-      "caption": "Unnamed2 - panoramio (3295) — Đồng Nai",
-      "credit": "Lam Tr Th · CC BY-SA 3.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Unnamed2_-_panoramio_%283295%29.jpg/1920px-Unnamed2_-_panoramio_%283295%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    }
-  ],
-  "49/64": [
-    {
-      "url": "/images/regions/ba-ria-vung-tau-1.jpg",
-      "caption": "Côn Đảo, Bà Rịa - Vũng Tàu, Vietnam — Bà Rịa – Vũng Tàu",
-      "credit": "Lam Tr Th · CC BY-SA 3.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/C%C3%B4n_%C4%90%E1%BA%A3o%2C_B%C3%A0_R%E1%BB%8Ba_-_V%C5%A9ng_T%C3%A0u%2C_Vietnam_-_panoramio_%2810%29.jpg/1920px-C%C3%B4n_%C4%90%E1%BA%A3o%2C_B%C3%A0_R%E1%BB%8Ba_-_V%C5%A9ng_T%C3%A0u%2C_Vietnam_-_panoramio_%2810%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/ba-ria-vung-tau-2.jpg",
-      "caption": "Con Dao National Park in Vietnam (Copernicus 2024-01-25) — Bà Rịa – Vũng Tàu",
-      "credit": "European Union, Copernicus Sentinel-2 imagery · Attribution · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Con_Dao_National_Park_in_Vietnam_%28Copernicus_2024-01-25%29.jpg/1920px-Con_Dao_National_Park_in_Vietnam_%28Copernicus_2024-01-25%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/ba-ria-vung-tau-3.jpg",
-      "caption": "Long Hải, Long Điền, Ba Ria - Vung Tau, Vietnam — Bà Rịa – Vũng Tàu",
-      "credit": "Lam Tr Th · CC BY-SA 3.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Long_H%E1%BA%A3i%2C_Long_%C4%90i%E1%BB%81n%2C_Ba_Ria_-_Vung_Tau%2C_Vietnam_-_panoramio.jpg/1920px-Long_H%E1%BA%A3i%2C_Long_%C4%90i%E1%BB%81n%2C_Ba_Ria_-_Vung_Tau%2C_Vietnam_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    }
-  ],
-  "50/64": [
-    {
-      "url": "/images/regions/tp-ho-chi-minh-1.jpg",
-      "caption": "Ho Chi Minh City/Saigon. Complete indexed photo collection at WorldHistoryPics.com. — TP. Hồ Chí Minh",
-      "credit": "Gary Todd from Xinzheng, China · CC0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Building_next_to_Notre_Dame_Cathedral_%289981991365%29.jpg/1920px-Building_next_to_Notre_Dame_Cathedral_%289981991365%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/tp-ho-chi-minh-2.jpg",
-      "caption": "La poste centrale (Hô Chi Minh Ville) (6762161795) — TP. Hồ Chí Minh",
-      "credit": "Jean-Pierre Dalbéra from Paris, France · CC BY 2.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/La_poste_centrale_%28H%C3%B4_Chi_Minh_Ville%29_%286762161795%29.jpg/1920px-La_poste_centrale_%28H%C3%B4_Chi_Minh_Ville%29_%286762161795%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/tp-ho-chi-minh-3.jpg",
-      "caption": "Conference hall, Reunification Palace, Ho Chi Minh City, Vietnam — TP. Hồ Chí Minh",
-      "credit": "Diego Delso · CC BY-SA 3.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Palacio_de_la_Reunificaci%C3%B3n%2C_Ciudad_Ho_Chi_Minh%2C_Vietnam%2C_2013-08-14%2C_DD_33.JPG/1920px-Palacio_de_la_Reunificaci%C3%B3n%2C_Ciudad_Ho_Chi_Minh%2C_Vietnam%2C_2013-08-14%2C_DD_33.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    }
-  ],
-  "51/64": [
-    {
-      "url": "/images/regions/long-an-1.jpg",
-      "caption": "Earth from Space- Halong Bay, Vietnam ESA507338 — Long An",
-      "credit": "European Space Agency · Attribution · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Earth_from_Space-_Halong_Bay%2C_Vietnam_ESA507338.jpg/1920px-Earth_from_Space-_Halong_Bay%2C_Vietnam_ESA507338.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/long-an-2.jpg",
-      "caption": "Hanoi, Vietnam: Thang Long Water Puppet Theatre — Long An",
-      "credit": "CEphoto, Uwe Aranas · CC BY-SA 3.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Hanoi_Vietnam_Thang-Long-Water-Puppet-Theatre-01.jpg/1920px-Hanoi_Vietnam_Thang-Long-Water-Puppet-Theatre-01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/long-an-3.jpg",
-      "caption": "Spectacular Ha Long Bay (Halong Bay) in North Vietnam, a UNESCO World Heritage Site. — Long An",
-      "credit": "Vyacheslav Argenberg · CC BY 4.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Ha_Long_Bay%2C_Vietnam%2C_Islands.jpg/1920px-Ha_Long_Bay%2C_Vietnam%2C_Islands.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    }
-  ],
-  "52/64": [
-    {
-      "url": "/images/regions/tien-giang-1.jpg",
-      "caption": "Vinh Trang Pagoda in My Tho, Tien Giang, Vietnam",
-      "credit": "GiaoThong2013 · CC BY-SA 4.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/T%C6%B0%E1%BB%A3ng_ph%E1%BA%ADt_ch%C3%B9a_V%C4%A9nh_Tr%C3%A0ng_%2801%29.jpg/1920px-T%C6%B0%E1%BB%A3ng_ph%E1%BA%ADt_ch%C3%B9a_V%C4%A9nh_Tr%C3%A0ng_%2801%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/tien-giang-2.jpg",
-      "caption": "Vinh Trang Pagoda in My Tho, Tien Giang, Vietnam",
-      "credit": "GiaoThong2013 · CC BY-SA 4.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/T%C6%B0%E1%BB%A3ng_ph%E1%BA%ADt_ch%C3%B9a_V%C4%A9nh_Tr%C3%A0ng.jpg/1920px-T%C6%B0%E1%BB%A3ng_ph%E1%BA%ADt_ch%C3%B9a_V%C4%A9nh_Tr%C3%A0ng.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/tien-giang-3.jpg",
-      "caption": "Cái Bè District, Tien Giang, Vietnam",
-      "credit": "Adriaan Castermans · CC BY-SA 3.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/C%C3%A1i_B%C3%A8_District%2C_Tien_Giang%2C_Vietnam_-_panoramio_%281%29.jpg/1920px-C%C3%A1i_B%C3%A8_District%2C_Tien_Giang%2C_Vietnam_-_panoramio_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    }
-  ],
-  "53/64": [
-    {
-      "url": "/images/regions/ben-tre-1.jpg",
-      "caption": "A tourism boat on the Ben Tre River in the Mekong Delta.",
-      "credit": "Balon Greyjoy · CC0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/20190924_Ben_Tre_river_tourist_boat-13.jpg/1920px-20190924_Ben_Tre_river_tourist_boat-13.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/ben-tre-2.jpg",
-      "caption": "The view from a boat in the Ben Tre River in the Mekong Delta.",
-      "credit": "Balon Greyjoy · CC0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/20190924_Ben_Tre_river_boat_view-5.jpg/1920px-20190924_Ben_Tre_river_boat_view-5.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/ben-tre-3.jpg",
-      "caption": "A river boat in the Ben Tre River in the Mekong Delta.",
-      "credit": "Balon Greyjoy · CC0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/20190924_Ben_Tre_river_boat-1.jpg/1920px-20190924_Ben_Tre_river_boat-1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    }
-  ],
+  "34/64": [],
+  "35/64": [],
+  "36/64": [],
+  "37/64": [],
+  "38/64": [],
+  "39/64": [],
+  "40/64": [],
+  "41/64": [],
+  "42/64": [],
+  "43/64": [],
+  "44/64": [],
+  "45/64": [],
+  "46/64": [],
+  "47/64": [],
+  "48/64": [],
+  "49/64": [],
+  "50/64": [],
+  "51/64": [],
+  "52/64": [],
+  "53/64": [],
   "54/64": [
     {
-      "url": "/images/regions/tra-vinh-1.jpg",
-      "caption": "Đại Cổ Thụ đẹp nhất Việt Nam... — Trà Vinh",
-      "credit": "Huykhanhthai · CC BY-SA 3.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/%C4%90%E1%BA%A1i_C%E1%BB%95_Th%E1%BB%A5_%C4%91%E1%BA%B9p_nh%E1%BA%A5t_Vi%E1%BB%87t_Nam....jpg/1920px-%C4%90%E1%BA%A1i_C%E1%BB%95_Th%E1%BB%A5_%C4%91%E1%BA%B9p_nh%E1%BA%A5t_Vi%E1%BB%87t_Nam....jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      "url": "/images/ao-ba-om-day.jpg",
+      "caption": "Ao Bà Om soi bóng rừng dầu cổ thụ trăm tuổi — Trà Vinh",
+      "credit": "Lưu trữ gốc Trạm Du Hành"
     },
     {
-      "url": "/images/regions/tra-vinh-2.jpg",
-      "caption": "Đại Cổ Thụ đẹp của Việt Nam... — Trà Vinh",
-      "credit": "Huykhanhthai · CC BY-SA 3.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/%C4%90%E1%BA%A1i_C%E1%BB%95_Th%E1%BB%A5_%C4%91%E1%BA%B9p_c%E1%BB%A7a_Vi%E1%BB%87t_Nam....jpg/1920px-%C4%90%E1%BA%A1i_C%E1%BB%95_Th%E1%BB%A5_%C4%91%E1%BA%B9p_c%E1%BB%A7a_Vi%E1%BB%87t_Nam....jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      "url": "/images/chua-hang-day.jpg",
+      "caption": "Cổng vòm cổ kính Chùa Hang dưới tán rừng sao — Trà Vinh",
+      "credit": "Lưu trữ gốc Trạm Du Hành"
     },
     {
-      "url": "/images/regions/tra-vinh-3.jpg",
-      "caption": "Bên ao Bà Om là chùa Âng (chùa Angkorajaborey). Đây là ngôi chùa Khmer cổ ở Trà Vinh (Việt Nam).",
-      "credit": "Bùi Thụy Đào Nguyên · CC BY-SA 3.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Ch%C3%B9a_%C3%82ng.jpg/1920px-Ch%C3%B9a_%C3%82ng.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      "url": "/images/ao-ba-om-night.jpg",
+      "caption": "Chạng vạng yên tĩnh bên mặt nước Ao Bà Om — Trà Vinh",
+      "credit": "Lưu trữ gốc Trạm Du Hành"
     }
   ],
-  "55/64": [
-    {
-      "url": "/images/regions/vinh-long-1.jpg",
-      "caption": "Brick kiln in Vinh Long, Vietnam",
-      "credit": "Trantuonglam · CC BY-SA 4.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Brick_making_village_in_Mang_Thit%2C_Vinh_Long%2C_Vietnam.jpg/1920px-Brick_making_village_in_Mang_Thit%2C_Vinh_Long%2C_Vietnam.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/vinh-long-2.jpg",
-      "caption": "A woman is working at a brick kiln in Vinh Long, Vietnam. Photo taken by Tuong Lam Photos",
-      "credit": "Trantuonglam · CC BY-SA 4.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Woman_working_in_a_brick_kiln_in_Mang_Thit%2C_Vinh_Long%2C_Vietnam.jpg/1920px-Woman_working_in_a_brick_kiln_in_Mang_Thit%2C_Vinh_Long%2C_Vietnam.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/vinh-long-3.jpg",
-      "caption": "An older colonial building at the mouth of one of the estuaries. — Vĩnh Long",
-      "credit": "Jame Healy · CC BY-SA 2.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Tr%C6%B0%E1%BB%9Dng_V%C4%83n_h%C3%B3a_ngh%E1%BB%87_thu%E1%BA%ADt%2C_V%C4%A9nh_Long.jpg/1920px-Tr%C6%B0%E1%BB%9Dng_V%C4%83n_h%C3%B3a_ngh%E1%BB%87_thu%E1%BA%ADt%2C_V%C4%A9nh_Long.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    }
-  ],
-  "56/64": [
-    {
-      "url": "/images/regions/dong-thap-1.jpg",
-      "caption": "Nhà cổ Huỳnh Thủy Lê ở nội ô thành phố Sa Đéc, tỉnh Đồng Tháp, Việt Nam.",
-      "credit": "Bùi Thụy Đào Nguyên · CC BY-SA 3.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Nha_co_1.jpg/1920px-Nha_co_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/dong-thap-2.jpg",
-      "caption": "Vật dụng trong Nhà Cổ Huỳnh Thủy Lê ở thị xã Sa Đéc, tỉnh Đồng Tháp, Việt Nam.",
-      "credit": "Bùi Thụy Đào Nguyên · CC BY-SA 3.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/V%E1%BA%ADt_d%E1%BB%A5ng_trong_Nh%C3%A0_C%E1%BB%95_Hu%E1%BB%B3nh_Th%E1%BB%A7y_L%C3%AA_%282%29.jpg/1920px-V%E1%BA%ADt_d%E1%BB%A5ng_trong_Nh%C3%A0_C%E1%BB%95_Hu%E1%BB%B3nh_Th%E1%BB%A7y_L%C3%AA_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/dong-thap-3.jpg",
-      "caption": "White lotus (Nelumbo lutea) in Tram Chim National Park, Dong Thap Province, Vietnam",
-      "credit": "Hungda · CC BY-SA 3.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Nelumbo_lutea_in_Tram_Chim%2C_Vietnam.JPG/1920px-Nelumbo_lutea_in_Tram_Chim%2C_Vietnam.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    }
-  ],
-  "57/64": [
-    {
-      "url": "/images/regions/an-giang-1.jpg",
-      "caption": "Tra Su Cajuput Forest, An Giang, Viet Nam",
-      "credit": "Namhoainguyen Nam · CC BY-SA 4.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Tra_Su_Cajuput_Forest%2C_An_Giang%2C_Viet_Nam.jpg/1920px-Tra_Su_Cajuput_Forest%2C_An_Giang%2C_Viet_Nam.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/an-giang-2.jpg",
-      "caption": "Shrine of the Sam Mountain Goddess, Nui Sam ward, Chau Doc City, An Giang Provinve, Vietnam",
-      "credit": "Bùi Thụy Đào Nguyên · CC BY-SA 3.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Mi%E1%BA%BFu_B%C3%A0_Ch%C3%BAa_X%E1%BB%A9_N%C3%BAi_Sam.jpg/1920px-Mi%E1%BA%BFu_B%C3%A0_Ch%C3%BAa_X%E1%BB%A9_N%C3%BAi_Sam.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/an-giang-3.jpg",
-      "caption": "Mỹ Bình, Long Xuyên, An Giang Province, Vietnam",
-      "credit": "trungydang · CC BY 3.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/M%E1%BB%B9_B%C3%ACnh%2C_Long_Xuy%C3%AAn%2C_An_Giang_Province%2C_Vietnam_-_panoramio_%281%29.jpg/1920px-M%E1%BB%B9_B%C3%ACnh%2C_Long_Xuy%C3%AAn%2C_An_Giang_Province%2C_Vietnam_-_panoramio_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    }
-  ],
-  "58/64": [
-    {
-      "url": "/images/regions/kien-giang-1.jpg",
-      "caption": "Sunset on the Long Beach in Phu Quoc Island, Vietnam — Kiên Giang",
-      "credit": "Alexey Komarov · CC BY-SA 4.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Sunset_on_the_Long_Beach_in_Phu_Quoc_Island%2C_Vietnam%2C_5_March_2019.jpg/1920px-Sunset_on_the_Long_Beach_in_Phu_Quoc_Island%2C_Vietnam%2C_5_March_2019.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/kien-giang-2.jpg",
-      "caption": "Kiss of the Sea fireworks show Sunset Town Sun World Phu Quoc night Vietnam — Kiên Giang",
-      "credit": "Vivu Vietnam · CC BY-SA 4.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Kiss_of_the_Sea_fireworks_show_Sunset_Town_Sun_World_Phu_Quoc_night_Vietnam.jpg/1920px-Kiss_of_the_Sea_fireworks_show_Sunset_Town_Sun_World_Phu_Quoc_night_Vietnam.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/kien-giang-3.jpg",
-      "caption": "Phu Quoc, Vietnam — Kiên Giang",
-      "credit": "Christopher James Scheller cjscheller · CC0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Phu_Quoc%2C_Vietnam_%28Unsplash%29.jpg/1920px-Phu_Quoc%2C_Vietnam_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    }
-  ],
-  "59/64": [
-    {
-      "url": "/images/regions/can-tho-1.jpg",
-      "caption": "Cai Rang floating market, Can Tho",
-      "credit": "Isabell Schulz · CC BY-SA 2.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Cai_Rang_floating_market%2C_Can_Tho_%2846061353692%29.jpg/1920px-Cai_Rang_floating_market%2C_Can_Tho_%2846061353692%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/can-tho-2.jpg",
-      "caption": "Cần Thơ, Vietnam. Can Tho floating market early in the morning (Cái Răng).",
-      "credit": "Vyacheslav Argenberg · CC BY 4.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Can_Tho%2C_Vietnam%2C_Floating_Market.jpg/1920px-Can_Tho%2C_Vietnam%2C_Floating_Market.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/can-tho-3.jpg",
-      "caption": "Cần Thơ, Vietnam.",
-      "credit": "Vyacheslav Argenberg · CC BY 4.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Can_Tho%2C_Vietnam%2C_Bridge.jpg/1920px-Can_Tho%2C_Vietnam%2C_Bridge.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    }
-  ],
-  "60/64": [
-    {
-      "url": "/images/regions/hau-giang-1.jpg",
-      "caption": "Xáng Xà No Canal in Vị Thanh City, Hậu Giang Province, Việt Nam. The canal connects Hậu River and Hà Tiên Bay.",
-      "credit": "vi:user:Nguyễn Đông Sơn · CC BY-SA 3.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Trung_tam_TP_Vi_Thanh.jpg/1920px-Trung_tam_TP_Vi_Thanh.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/hau-giang-2.jpg",
-      "caption": "Vàm Cái Sắn — Hậu Giang",
-      "credit": "Bùi Thụy Đào Nguyên · CC BY-SA 3.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/V%C3%A0m_C%C3%A1i_S%E1%BA%AFn.jpg/1920px-V%C3%A0m_C%C3%A1i_S%E1%BA%AFn.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/hau-giang-3.jpg",
-      "caption": "River at Ngã Bảy city, Hậu Giang province, Vietnam, April 2023",
-      "credit": "TUIBAJAVE · CC BY-SA 4.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/River_at_Ng%C3%A3_B%E1%BA%A3y_city%2C_H%E1%BA%ADu_Giang%2C_Vietnam_%281%29.jpg/1920px-River_at_Ng%C3%A3_B%E1%BA%A3y_city%2C_H%E1%BA%ADu_Giang%2C_Vietnam_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    }
-  ],
-  "61/64": [
-    {
-      "url": "/images/regions/soc-trang-1.jpg",
-      "caption": "Chua soc trang",
-      "credit": "Bùi Thụy Đào Nguyên · CC BY-SA 3.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Chua_soc_trang.jpg/1920px-Chua_soc_trang.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/soc-trang-2.jpg",
-      "caption": "Chùa Chén Kiểu — Sóc Trăng",
-      "credit": "Bùi Thụy Đào Nguyên · CC BY-SA 3.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Ch%C3%B9a_Ch%C3%A9n_Ki%E1%BB%83u.jpg/1920px-Ch%C3%B9a_Ch%C3%A9n_Ki%E1%BB%83u.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/soc-trang-3.jpg",
-      "caption": "Chùa Khléang — Sóc Trăng",
-      "credit": "Bùi Thụy Đào Nguyên · CC BY-SA 3.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Ch%C3%B9a_Khl%C3%A9ang.jpg/1920px-Ch%C3%B9a_Khl%C3%A9ang.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    }
-  ],
-  "62/64": [
-    {
-      "url": "/images/regions/bac-lieu-1.jpg",
-      "caption": "Bạc Liêu windpower farm, Vietnam",
-      "credit": "[Tycho] talk , http://shansov.net · CC BY-SA 3.0 · Wikimedia Commons",
-      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/d/df/B%E1%BA%A1c_Li%C3%AAu_windpower_farm_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
-    },
-    {
-      "url": "/images/regions/bac-lieu-2.jpg",
-      "caption": "Bạc Liêu windpower farm, Vietnam",
-      "credit": "[Tycho] talk , http://shansov.net · CC BY-SA 3.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/B%E1%BA%A1c_Li%C3%AAu_windpower_farm.jpg/1920px-B%E1%BA%A1c_Li%C3%AAu_windpower_farm.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/bac-lieu-3.jpg",
-      "caption": "Bản đồ hạt Bạc Liêu năm 1896",
-      "credit": "E. Dufrénoy (Paris). Fonction indéterminée · Public domain · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Bac_Lieu_Province_1896.jpg/1920px-Bac_Lieu_Province_1896.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    }
-  ],
-  "63/64": [
-    {
-      "url": "/images/regions/ca-mau-1.jpg",
-      "caption": "afforestation on Dat Mui mudflats — Cà Mau",
-      "credit": "Alphama · CC BY 4.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Mudflats_in_Dat_Mui.jpg/1920px-Mudflats_in_Dat_Mui.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/ca-mau-2.jpg",
-      "caption": "Khoảng trời trên tán lá — Cà Mau",
-      "credit": "Hoangthuviet · CC BY-SA 4.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Tree_on_C%C3%A0_Mau_Cape.jpg/1920px-Tree_on_C%C3%A0_Mau_Cape.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/ca-mau-3.jpg",
-      "caption": "The gate to the temple of Ho Chi Minh, Ca Mau city, Ca Mau province",
-      "credit": "NKSRDJ · CC BY-SA 4.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Temple_of_Ho_Chi_Minh%2C_Ca_Mau_province_20190710.jpg/1920px-Temple_of_Ho_Chi_Minh%2C_Ca_Mau_province_20190710.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    }
-  ],
-  "64/64": [
-    {
-      "url": "/images/regions/hoang-sa-truong-sa-1.jpg",
-      "caption": "Took this on my flight from Hong Kong to Singapore — Hoàng Sa & Trường Sa",
-      "credit": "Crescent_Group,_Paracel_Islands,_2007-08-11.jpg : Sw… · CC BY 2.0 · Wikimedia Commons",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Crescent_Group%2C_Paracel_Islands%2C_2007-08-11_retouched.jpg/1920px-Crescent_Group%2C_Paracel_Islands%2C_2007-08-11_retouched.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-      "url": "/images/regions/hoang-sa-truong-sa-2.jpg",
-      "caption": "NASA MODIS image of the Paracel Islands in the South China Sea — Hoàng Sa & Trường Sa",
-      "credit": "MODIS Rapid Response Project, NASA/Goddard Space Fli… · Public domain · Wikimedia Commons",
-      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Paracel_Islands_Panorama_labelled.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
-    },
-    {
-      "url": "/images/regions/hoang-sa-truong-sa-3.jpg",
-      "caption": "The panoramic image of Paracel Islands — Hoàng Sa & Trường Sa",
-      "credit": "NASA - MODIS rapid response project at NASA/goddard… · Public domain · Wikimedia Commons",
-      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Paracel_panoramic_image.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
-    }
-  ]
+  "55/64": [],
+  "56/64": [],
+  "57/64": [],
+  "58/64": [],
+  "59/64": [],
+  "60/64": [],
+  "61/64": [],
+  "62/64": [],
+  "63/64": [],
+  "64/64": []
 }

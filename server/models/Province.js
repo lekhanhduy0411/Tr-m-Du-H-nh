@@ -57,7 +57,19 @@ const provinceSchema = new mongoose.Schema(
       time: { type: String, default: '', trim: true },
       description: { type: String, default: '', trim: true },
     },
-    coverImage: { type: String, required: true, trim: true },
+    coverImage: { type: String, default: '', trim: true },
+    coverDestinationSlug: {
+      type: String,
+      default: '',
+      trim: true,
+      lowercase: true,
+    },
+    imageStatus: {
+      type: String,
+      enum: ['verified', 'missing'],
+      default: 'missing',
+      index: true,
+    },
     images: {
       type: [provinceImageSchema],
       default: [],

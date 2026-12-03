@@ -4,9 +4,14 @@ import cors from 'cors';
 import helmet from 'helmet';
 import compression from 'compression';
 import dotenv from 'dotenv';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import destinationsRouter from './routes/destinations.js';
 import provincesRouter from './routes/provinces.js';
 import { seedIfEmpty } from './seed.js';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 dotenv.config();
 
@@ -52,12 +57,13 @@ app.use(
       }
       return callback(new Error(`Origin không được phép bởi CORS: ${origin}`));
     },
-    methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'x-admin-pin'],
   })
 );
 
 app.use(express.json({ limit: '5mb' }));
+app.use('/images', express.static(path.resolve(__dirname, '../client/public/images')));
 
 app.get('/api/health', (_req, res) => {
   res.json({
@@ -72,6 +78,13 @@ app.use('/api/destinations', destinationsRouter);
 
 // Global error handler
 app.use((err, _req, res, _next) => {
+  if (err?.name === 'MulterError') {
+    const msg =
+      err.code === 'LIMIT_FILE_SIZE'
+        ? 'Tệp ảnh vượt quá giới hạn tối đa 15MB.'
+        : `Lỗi tải ảnh lên: ${err.message}`;
+    return res.status(400).json({ error: msg });
+  }
   if (err?.name === 'ValidationError') {
     const details = Object.values(err.errors).map((e) => e.message);
     return res.status(400).json({ error: 'Dữ liệu không hợp lệ.', details });

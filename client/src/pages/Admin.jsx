@@ -9,6 +9,8 @@ import {
   Plus,
   Save,
   Search,
+  ShieldCheck,
+  Star,
   Trash2,
   Upload,
   X,
@@ -28,6 +30,7 @@ import {
   createDestination,
   deleteDestination,
   importDestinations,
+  setProvinceCover,
   updateDestination,
   verifyAdminPin,
 } from '../services/api';
@@ -35,6 +38,8 @@ import CurtainTransition from '../components/CurtainTransition';
 import DestinationCard from '../components/DestinationCard';
 import VietnamAtlas from '../components/VietnamAtlas';
 import RegionImagesVault from '../components/admin/RegionImagesVault';
+import ImageReviewTab from '../components/admin/ImageReviewTab';
+import ProvinceCoverPanel from '../components/admin/ProvinceCoverPanel';
 
 const ADMIN_SESSION_KEY = 'editorial-admin-pin';
 
@@ -52,15 +57,6 @@ function slugifyVietnamese(str) {
 }
 
 function createEmptyForm(defaultProvince = null) {
-  const localCover =
-    defaultProvince?.coverImage ||
-    defaultProvince?.images?.[0]?.url ||
-    '/images/ao-ba-om-day.jpg';
-  const localNight =
-    defaultProvince?.images?.[1]?.url ||
-    defaultProvince?.coverImage ||
-    '/images/ao-ba-om-night.jpg';
-
   return {
     _id: null,
     slug: '',
@@ -82,13 +78,15 @@ function createEmptyForm(defaultProvince = null) {
     bestMonths: [2, 3, 4, 5],
     moods: ['Sông nước & Thiên nhiên'],
     soundscapeType: defaultProvince?.soundscapeType || 'heritage',
-    heroImage: localCover,
-    dayImage: localCover,
-    nightImage: localNight,
+    heroImage: '',
+    dayImage: '',
+    nightImage: '',
+    imageStatus: 'missing',
+    imageSourceNote: '',
     quote: '',
     summary: '',
     story: [''],
-    gallery: [{ url: localCover, caption: '', cameraSpec: '', credit: 'Lưu trữ Trạm Du Hành' }],
+    gallery: [{ url: '', caption: '', cameraSpec: '', credit: '' }],
     localTips: [{ title: '', detail: '' }],
     landmarks: [],
     signatureExperience: '',
@@ -124,6 +122,8 @@ function mapDestinationToForm(dest) {
     heroImage: dest.heroImage || '',
     dayImage: dest.dayImage || '',
     nightImage: dest.nightImage || '',
+    imageStatus: dest.imageStatus || (dest.heroImage ? (dest.isFeatured ? 'verified' : 'pending_review') : 'missing'),
+    imageSourceNote: dest.imageSourceNote || '',
     quote: dest.quote || '',
     summary: dest.summary || '',
     story: Array.isArray(dest.story) && dest.story.length ? [...dest.story] : [''],
@@ -179,19 +179,44 @@ export default function Admin() {
   const [authBusy, setAuthBusy] = useState(false);
 
   const [selectedSlug, setSelectedSlug] = useState(null);
-  const [activeTab, setActiveTab] = useState('dossiers'); // 'dossiers' | 'images64'
+  const [activeTab, setActiveTab] = useState('dossiers'); // 'dossiers' | 'imageReview' | 'images64'
   const [listFilter, setListFilter] = useState('all'); // 'all' | 'featured' | 'regional'
   const [provinceFilter, setProvinceFilter] = useState('all'); // 'all' | province.slug
   const [listQuery, setListQuery] = useState('');
   const [form, setForm] = useState(() => createEmptyForm());
   const [saving, setSaving] = useState(false);
   const [deleting, setDeleting] = useState(false);
+  const [settingCoverSlug, setSettingCoverSlug] = useState('');
+  const [coverCacheMap, setCoverCacheMap] = useState({});
   const [statusMsg, setStatusMsg] = useState({ type: '', text: '' });
 
   const fileInputRef = useRef(null);
 
+  const provinceBySlug = useMemo(
+    () => new Map(provinces.map((p) => [p.slug, p])),
+    [provinces]
+  );
+
+  const activeCoverProvince = useMemo(() => {
+    if (provinceFilter !== 'all') {
+      return provinceBySlug.get(provinceFilter) || null;
+    }
+    if (form.provinceSlug) {
+      return provinceBySlug.get(form.provinceSlug) || null;
+    }
+    return null;
+  }, [provinceFilter, form.provinceSlug, provinceBySlug]);
+
   const featuredCount = useMemo(
     () => destinations.filter((d) => d.isFeatured === true).length,
+    [destinations]
+  );
+
+  const imageNeedsAttentionCount = useMemo(
+    () =>
+      destinations.filter(
+        (d) => d.imageStatus !== 'verified' || !String(d.heroImage || '').trim()
+      ).length,
     [destinations]
   );
 
@@ -204,11 +229,6 @@ export default function Admin() {
     });
     return map;
   }, [destinations]);
-
-  const selectedProvinceObj = useMemo(
-    () => provinces.find((p) => p.slug === form.provinceSlug) || null,
-    [provinces, form.provinceSlug]
-  );
 
   const filteredAdminDestinations = useMemo(() => {
     const q = slugifyVietnamese(listQuery).replace(/-/g, ' ');
@@ -287,6 +307,39 @@ export default function Admin() {
     }
   };
 
+  const handleCoverUpdated = async (provSlug, cacheTs = Date.now()) => {
+    if (provSlug) {
+      setCoverCacheMap((prev) => ({ ...prev, [provSlug]: cacheTs }));
+    }
+    await refreshDestinations();
+  };
+
+  const handleSetDestinationAsProvinceCover = async (dest) => {
+    if (!dest?.provinceSlug || !String(dest?.heroImage || '').trim() || settingCoverSlug) return;
+    setSettingCoverSlug(dest.slug);
+    try {
+      const res = await setProvinceCover(
+        dest.provinceSlug,
+        { destinationSlug: dest.slug, destinationId: dest._id },
+        pin
+      );
+      await handleCoverUpdated(dest.provinceSlug, Date.now());
+      showStatus(
+        'success',
+        res?.message || `Đã đặt "${dest.name}" làm ảnh bìa chính thức cho ${dest.provinceName || dest.provinceSlug}.`
+      );
+    } catch (err) {
+      if (err?.status === 401) {
+        handleLogout();
+        setAuthError('Phiên mã PIN đã hết hạn hoặc không hợp lệ.');
+      } else {
+        showStatus('error', err?.message || 'Không thể đặt làm ảnh bìa tỉnh.');
+      }
+    } finally {
+      setSettingCoverSlug('');
+    }
+  };
+
   const handleSelectExisting = (dest) => {
     setSelectedSlug(dest.slug);
     setForm(mapDestinationToForm(dest));
@@ -310,8 +363,6 @@ export default function Admin() {
         return { ...prev, provinceSlug: '', provinceName: '' };
       }
       const isCreating = selectedSlug === '__new__';
-      const provCover = prov.coverImage || prov.images?.[0]?.url || prev.heroImage;
-      const provNight = prov.images?.[1]?.url || provCover;
 
       return {
         ...prev,
@@ -329,9 +380,6 @@ export default function Admin() {
                 : prev.mapPosition,
               soundscapeType: prov.soundscapeType || prev.soundscapeType,
               bestSeason: prov.bestSeason || prev.bestSeason,
-              heroImage: provCover,
-              dayImage: provCover,
-              nightImage: provNight,
             }
           : {}),
       };
@@ -402,6 +450,10 @@ export default function Admin() {
         heroImage: form.heroImage.trim(),
         dayImage: form.dayImage.trim() || form.heroImage.trim(),
         nightImage: form.nightImage.trim() || form.heroImage.trim(),
+        imageStatus: form.heroImage.trim()
+          ? form.imageStatus || (form.isFeatured ? 'verified' : 'pending_review')
+          : 'missing',
+        imageSourceNote: (form.imageSourceNote || '').trim(),
         quote: form.quote.trim(),
         summary: form.summary.trim(),
         story: form.story.map((s) => s.trim()).filter(Boolean),
@@ -654,7 +706,7 @@ export default function Admin() {
           </div>
         )}
 
-        {/* Workspace Mode Tabs: Featured Dossiers vs 64-Region Image Vault */}
+        {/* Workspace Mode Tabs: Featured Dossiers vs Image Review vs 64-Region Image Vault */}
         <div
           role="tablist"
           aria-label="Khu vực quản trị"
@@ -678,6 +730,32 @@ export default function Admin() {
           <button
             type="button"
             role="tab"
+            aria-selected={activeTab === 'imageReview'}
+            onClick={() => setActiveTab('imageReview')}
+            className={`inline-flex min-h-[44px] items-center gap-2 border px-4 text-xs tracking-[0.12em] uppercase transition-colors ${
+              activeTab === 'imageReview'
+                ? 'border-[#C9A66B] bg-[#C9A66B] font-medium text-[#0B0A09]'
+                : 'border-[var(--border-hairline)] text-[var(--text-secondary)] hover:border-[#C9A66B] hover:text-[#EDE8DF]'
+            }`}
+          >
+            <ShieldCheck className="h-4 w-4" strokeWidth={1.5} />
+            <span>Kiểm duyệt ảnh</span>
+            {imageNeedsAttentionCount > 0 && (
+              <span
+                className={`tabular-meta px-1.5 py-0.5 text-[10px] ${
+                  activeTab === 'imageReview'
+                    ? 'bg-[#0B0A09]/20 text-[#0B0A09]'
+                    : 'bg-[#8C3B2B]/35 text-[#E07A5F]'
+                }`}
+              >
+                {imageNeedsAttentionCount}
+              </span>
+            )}
+          </button>
+
+          <button
+            type="button"
+            role="tab"
             aria-selected={activeTab === 'images64'}
             onClick={() => setActiveTab('images64')}
             className={`inline-flex min-h-[44px] items-center gap-2 border px-4 text-xs tracking-[0.12em] uppercase transition-colors ${
@@ -691,7 +769,21 @@ export default function Admin() {
           </button>
         </div>
 
-        {activeTab === 'images64' ? (
+        {activeTab === 'imageReview' ? (
+          <ImageReviewTab
+            destinations={destinations}
+            provinces={provinces}
+            pin={pin}
+            coverCacheMap={coverCacheMap}
+            onCoverUpdated={handleCoverUpdated}
+            onRefresh={refreshDestinations}
+            onStatus={showStatus}
+            onAuthExpired={() => {
+              handleLogout();
+              setAuthError('Phiên mã PIN đã hết hạn hoặc không hợp lệ.');
+            }}
+          />
+        ) : activeTab === 'images64' ? (
           <RegionImagesVault onStatus={showStatus} />
         ) : (
           <>
@@ -762,37 +854,70 @@ export default function Admin() {
 
           <div
             data-lenis-prevent
-            className="noir-thin-scroll flex max-h-[188px] flex-wrap gap-2 overflow-y-auto pr-2"
+            className="noir-thin-scroll flex max-h-[212px] flex-wrap gap-2 overflow-y-auto pr-2"
           >
             {filteredAdminDestinations.map((dest) => {
               const active = selectedSlug === dest.slug;
+              const parentProv = provinceBySlug.get(dest.provinceSlug);
+              const isProvCover = Boolean(
+                parentProv && parentProv.coverDestinationSlug === dest.slug
+              );
+              const hasPhoto = Boolean(String(dest.heroImage || '').trim());
+              const canPinCover = hasPhoto && Boolean(dest.provinceSlug);
+
               return (
-                <button
+                <div
                   key={dest.slug}
-                  type="button"
-                  onClick={() => handleSelectExisting(dest)}
-                  className={`flex min-h-[40px] items-center gap-2 border px-3 text-xs transition-colors ${
+                  className={`flex min-h-[40px] items-stretch border transition-colors ${
                     active
-                      ? 'border-[var(--accent)] bg-[var(--bg-surface)] font-medium text-[var(--text-primary)]'
+                      ? 'border-[var(--accent)] bg-[var(--bg-surface)] text-[var(--text-primary)]'
                       : 'border-[var(--border-hairline)] text-[var(--text-secondary)] hover:border-[var(--border-strong)]'
                   }`}
                 >
-                  <span
-                    className="h-2 w-2 shrink-0 rounded-full"
-                    style={{ backgroundColor: dest.isFeatured ? '#C9A66B' : dest.accentColor }}
-                  />
-                  <span>{dest.name}</span>
-                  {dest.provinceName && (
-                    <span className="text-[10px] text-[var(--text-muted)]">
-                      · {dest.provinceName}
-                    </span>
+                  <button
+                    type="button"
+                    onClick={() => handleSelectExisting(dest)}
+                    className={`flex items-center gap-2 px-3 py-1.5 text-xs ${
+                      active ? 'font-medium text-[var(--text-primary)]' : ''
+                    }`}
+                  >
+                    <span
+                      className="h-2 w-2 shrink-0 rounded-full"
+                      style={{ backgroundColor: dest.isFeatured ? '#C9A66B' : dest.accentColor }}
+                    />
+                    <span>{dest.name}</span>
+                    {dest.provinceName && (
+                      <span className="text-[10px] text-[var(--text-muted)]">
+                        · {dest.provinceName}
+                      </span>
+                    )}
+                    {dest.isFeatured && (
+                      <span className="bg-[#C9A66B]/20 px-1.5 py-0.5 text-[9px] tracking-[0.08em] text-[#C9A66B] uppercase">
+                        Chuyên sâu
+                      </span>
+                    )}
+                    {isProvCover && (
+                      <span className="inline-flex items-center gap-0.5 bg-[#C9A66B] px-1.5 py-0.5 text-[9px] font-medium tracking-[0.04em] text-[#0B0A09] uppercase">
+                        ★ Ảnh bìa tỉnh
+                      </span>
+                    )}
+                  </button>
+
+                  {canPinCover && !isProvCover && (
+                    <button
+                      type="button"
+                      onClick={() => handleSetDestinationAsProvinceCover(dest)}
+                      disabled={Boolean(settingCoverSlug)}
+                      title={`Đặt "${dest.name}" làm ảnh bìa tỉnh ${dest.provinceName || ''}`}
+                      className="inline-flex items-center gap-1 border-l border-[var(--border-hairline)] px-2.5 text-[10px] text-[#C9A66B] transition-colors hover:bg-[#C9A66B] hover:text-[#0B0A09] disabled:opacity-45"
+                    >
+                      <Star className="h-3 w-3 shrink-0" strokeWidth={1.6} />
+                      <span className="hidden sm:inline">
+                        {settingCoverSlug === dest.slug ? 'Đang đặt...' : 'Đặt làm ảnh bìa tỉnh'}
+                      </span>
+                    </button>
                   )}
-                  {dest.isFeatured && (
-                    <span className="bg-[#C9A66B]/20 px-1.5 py-0.5 text-[9px] tracking-[0.08em] text-[#C9A66B] uppercase">
-                      Chuyên sâu
-                    </span>
-                  )}
-                </button>
+                </div>
               );
             })}
             {filteredAdminDestinations.length === 0 && (
@@ -802,6 +927,23 @@ export default function Admin() {
             )}
           </div>
         </div>
+
+        {/* Province AI Cover Studio Panel for the filtered or currently edited province */}
+        {activeCoverProvince && (
+          <div className="mt-6">
+            <ProvinceCoverPanel
+              province={activeCoverProvince}
+              pin={pin}
+              coverCacheTs={coverCacheMap[activeCoverProvince.slug] || 0}
+              onCoverUpdated={handleCoverUpdated}
+              onStatus={showStatus}
+              onAuthExpired={() => {
+                handleLogout();
+                setAuthError('Phiên mã PIN đã hết hạn hoặc không hợp lệ.');
+              }}
+            />
+          </div>
+        )}
 
         {/* SPLIT-SCREEN WORKSPACE: Editor Form (Left 7 cols) + Live Card Preview (Right 5 cols) */}
         <div className="mt-8 grid grid-cols-1 items-start gap-10 xl:grid-cols-12">
@@ -1157,66 +1299,85 @@ export default function Admin() {
                 Hình ảnh cục bộ & Nội dung kể chuyện
               </legend>
 
-              <div className="border-l-2 border-[#C9A66B]/60 bg-[var(--bg-canvas)] px-3.5 py-2.5 text-[11px] leading-relaxed text-[var(--text-secondary)]">
-                Hỗ trợ đường dẫn ảnh cục bộ không lỗi CORS trong{' '}
-                <code className="text-[#C9A66B]">/images/...</code> và{' '}
-                <code className="text-[#C9A66B]">/images/regions/...</code>.
-                {selectedProvinceObj?.images?.length > 0 && (
-                  <div className="mt-2 flex flex-wrap items-center gap-1.5">
-                    <span className="text-[10px] text-[var(--text-muted)]">
-                      Chọn nhanh ảnh của {selectedProvinceObj.name}:
-                    </span>
-                    {selectedProvinceObj.images.map((img, idx) => (
-                      <button
-                        key={`${img.url}-${idx}`}
-                        type="button"
-                        onClick={() => {
-                          updateField('heroImage', img.url);
-                          updateField('dayImage', img.url);
-                        }}
-                        className="border border-[var(--border-hairline)] px-2 py-0.5 font-mono text-[10px] text-[#EDE8DF] transition-colors hover:border-[#C9A66B] hover:text-[#C9A66B]"
-                      >
-                        Ảnh {idx + 1} (Ngày/Hero)
-                      </button>
-                    ))}
-                  </div>
-                )}
+              <div className="flex flex-wrap items-center justify-between gap-2 border-l-2 border-[#C9A66B]/60 bg-[var(--bg-canvas)] px-3.5 py-2.5 text-[11px] leading-relaxed text-[var(--text-secondary)]">
+                <span>
+                  Chỉ sử dụng ảnh đúng thực tế địa danh trong{' '}
+                  <code className="text-[#C9A66B]">/images/...</code> hoặc{' '}
+                  <code className="text-[#C9A66B]">/images/regions/...</code>. Nếu chưa có ảnh chuẩn,
+                  để trống (hệ thống sẽ hiển thị khung Noir Heritage chờ biên tập).
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('imageReview')}
+                  className="shrink-0 border border-[#C9A66B]/60 px-2.5 py-1 text-[10.5px] text-[#C9A66B] transition-colors hover:bg-[#C9A66B] hover:text-[#0B0A09]"
+                >
+                  Mở tab Kiểm duyệt &amp; Tải ảnh
+                </button>
               </div>
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                 <div>
                   <label className="mb-1.5 block text-xs text-[var(--text-secondary)]">
-                    Ảnh chính (heroImage) *
+                    Ảnh chính (heroImage)
                   </label>
                   <input
                     type="text"
-                    required
                     value={form.heroImage}
                     onChange={(e) => updateField('heroImage', e.target.value)}
+                    placeholder="Để trống nếu chưa có ảnh chuẩn"
                     className="min-h-[44px] w-full border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 text-xs focus:border-[var(--accent)] focus:outline-none"
                   />
                 </div>
                 <div>
                   <label className="mb-1.5 block text-xs text-[var(--text-secondary)]">
-                    Ảnh ban ngày (dayImage) *
+                    Ảnh ban ngày (dayImage)
                   </label>
                   <input
                     type="text"
-                    required
                     value={form.dayImage}
                     onChange={(e) => updateField('dayImage', e.target.value)}
+                    placeholder="Tùy chọn"
                     className="min-h-[44px] w-full border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 text-xs focus:border-[var(--accent)] focus:outline-none"
                   />
                 </div>
                 <div>
                   <label className="mb-1.5 block text-xs text-[var(--text-secondary)]">
-                    Ảnh về đêm (nightImage) *
+                    Ảnh về đêm (nightImage)
                   </label>
                   <input
                     type="text"
-                    required
                     value={form.nightImage}
                     onChange={(e) => updateField('nightImage', e.target.value)}
+                    placeholder="Tùy chọn"
+                    className="min-h-[44px] w-full border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 text-xs focus:border-[var(--accent)] focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                <div>
+                  <label className="mb-1.5 block text-xs text-[var(--text-secondary)]">
+                    Trạng thái kiểm duyệt ảnh
+                  </label>
+                  <select
+                    value={form.heroImage.trim() ? form.imageStatus || 'pending_review' : 'missing'}
+                    onChange={(e) => updateField('imageStatus', e.target.value)}
+                    className="min-h-[44px] w-full border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 text-xs text-[#EDE8DF] focus:border-[var(--accent)] focus:outline-none"
+                  >
+                    <option value="verified">Đã chuẩn xác (verified)</option>
+                    <option value="pending_review">Chờ duyệt (pending_review)</option>
+                    <option value="missing">Thiếu ảnh (missing)</option>
+                  </select>
+                </div>
+                <div className="sm:col-span-2">
+                  <label className="mb-1.5 block text-xs text-[var(--text-secondary)]">
+                    Nguồn gốc ảnh (imageSourceNote)
+                  </label>
+                  <input
+                    type="text"
+                    value={form.imageSourceNote}
+                    onChange={(e) => updateField('imageSourceNote', e.target.value)}
+                    placeholder="Vd: Wikipedia (vi): Chùa Thiên Mụ hoặc Ảnh tải lên trực tiếp"
                     className="min-h-[44px] w-full border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 text-xs focus:border-[var(--accent)] focus:outline-none"
                   />
                 </div>
@@ -1596,6 +1757,33 @@ export default function Admin() {
               </div>
 
               <DestinationCard destination={form} previewOnly index={0} />
+
+              {selectedSlug !== '__new__' && form.provinceSlug && String(form.heroImage || '').trim() && (
+                <div className="mt-4">
+                  {provinceBySlug.get(form.provinceSlug)?.coverDestinationSlug === form.slug ? (
+                    <div className="flex min-h-[42px] items-center justify-center gap-2 border border-[#C9A66B] bg-[#C9A66B]/15 px-4 text-xs font-medium tracking-[0.08em] text-[#C9A66B] uppercase">
+                      <Star className="h-3.5 w-3.5 fill-current" strokeWidth={1.6} />
+                      <span>
+                        ★ Ảnh bìa tỉnh {provinceBySlug.get(form.provinceSlug)?.name || form.provinceName}
+                      </span>
+                    </div>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => handleSetDestinationAsProvinceCover(form)}
+                      disabled={Boolean(settingCoverSlug)}
+                      className="inline-flex min-h-[42px] w-full items-center justify-center gap-2 border border-[#C9A66B]/65 bg-[#0B0A09] px-4 text-xs font-medium tracking-[0.08em] text-[#C9A66B] uppercase transition-colors hover:bg-[#C9A66B] hover:text-[#0B0A09] disabled:opacity-50"
+                    >
+                      <Star className="h-3.5 w-3.5" strokeWidth={1.6} />
+                      <span>
+                        {settingCoverSlug === form.slug
+                          ? 'Đang đặt làm ảnh bìa tỉnh...'
+                          : `Đặt làm ảnh bìa tỉnh ${provinceBySlug.get(form.provinceSlug)?.name || form.provinceName}`}
+                      </span>
+                    </button>
+                  )}
+                </div>
+              )}
 
               {/* Live Quote Preview Strip */}
               <div

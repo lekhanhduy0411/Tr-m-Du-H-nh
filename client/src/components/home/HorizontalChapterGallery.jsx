@@ -34,6 +34,9 @@ function ChapterMuseumCard({ dest, originalIndex }) {
   const roman = toRoman(originalIndex + 1);
   const culturalRegion = inferCulturalRegion(dest);
 
+  const isImageVerified =
+    dest.imageStatus === 'verified' && Boolean(String(dest.heroImage || '').trim());
+
   return (
     <article
       data-chapter-card
@@ -47,13 +50,14 @@ function ChapterMuseumCard({ dest, originalIndex }) {
         className="relative block h-full w-full focus:outline-none focus-visible:ring-1 focus-visible:ring-[#C9A66B]"
       >
         <SmartImage
-          src={dest.heroImage}
+          src={isImageVerified ? dest.heroImage : ''}
+          imageStatus={isImageVerified ? 'verified' : dest.imageStatus || 'missing'}
+          coordinates={dest.coordinates}
           alt={dest.name}
           fallbackTitle={dest.name}
           fallbackSubtitle={dest.location}
           aspectClass="h-full w-full"
-          hoverZoom
-          blendEdges
+          hoverZoom={isImageVerified}
         />
 
         <div

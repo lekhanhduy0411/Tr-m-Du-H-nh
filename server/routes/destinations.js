@@ -1,8 +1,14 @@
 import express from 'express';
 import mongoose from 'mongoose';
+import multer from 'multer';
+import fs from 'node:fs';
+import fsp from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import Destination, {
   CULTURAL_REGIONS,
   DESTINATION_CATEGORIES,
+  IMAGE_STATUSES,
   MOODS,
   REGIONS,
   SOUNDSCAPE_TYPES,
@@ -10,6 +16,96 @@ import Destination, {
 import Province from '../models/Province.js';
 import adminAuth from '../middleware/adminAuth.js';
 import { SEED_DESTINATIONS, SEED_PROVINCES } from '../seed.js';
+import { syncProvinceCoverBySlug } from '../utils/provinceCoverSync.js';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const REGIONS_IMAGES_DIR = path.resolve(__dirname, '../../client/public/images/regions');
+
+/**
+ * Safely deletes local image files strictly inside client/public/images/regions/
+ * (NEVER touches the 18 original featured files in client/public/images/ or any path outside regions/).
+ */
+async function deleteUnreferencedRegionFiles(urls, excludeId = null) {
+  const uniqueUrls = [...new Set((urls || []).map((u) => String(u || '').trim()).filter(Boolean))];
+  const deleted = [];
+
+  for (const url of uniqueUrls) {
+    if (!url.startsWith('/images/regions/')) continue;
+    const relName = url.slice('/images/regions/'.length);
+    if (!relName || relName.includes('/') || relName.includes('\\') || relName.includes('..')) {
+      continue;
+    }
+
+    const absPath = path.resolve(REGIONS_IMAGES_DIR, relName);
+    if (!absPath.startsWith(`${REGIONS_IMAGES_DIR}${path.sep}`)) continue;
+
+    // Never unlink if another destination in MongoDB still references this exact URL
+    if (mongoose.connection.readyState === 1) {
+      const refFilter = {
+        $or: [{ heroImage: url }, { dayImage: url }, { nightImage: url }, { 'gallery.url': url }],
+      };
+      if (excludeId && mongoose.Types.ObjectId.isValid(excludeId)) {
+        refFilter._id = { $ne: excludeId };
+      }
+      const otherCount = await Destination.countDocuments(refFilter);
+      if (otherCount > 0) continue;
+    }
+
+    try {
+      await fsp.unlink(absPath);
+      deleted.push(relName);
+    } catch (err) {
+      if (err?.code !== 'ENOENT') {
+        console.warn(`[ImageCleanup] Không thể xóa ${relName}:`, err.message);
+      }
+    }
+  }
+
+  return deleted;
+}
+
+const ALLOWED_UPLOAD_MIMES = new Set(['image/jpeg', 'image/jpg', 'image/webp']);
+const ALLOWED_UPLOAD_EXTS = new Set(['.jpg', '.jpeg', '.webp']);
+
+function detectAllowedImageExt(buffer) {
+  if (!buffer || buffer.length < 16) return null;
+  // JPEG magic: FF D8 FF
+  if (buffer[0] === 0xff && buffer[1] === 0xd8 && buffer[2] === 0xff) {
+    return 'jpg';
+  }
+  // WebP magic: RIFF....WEBP
+  if (
+    buffer[0] === 0x52 &&
+    buffer[1] === 0x49 &&
+    buffer[2] === 0x46 &&
+    buffer[3] === 0x46 &&
+    buffer[8] === 0x57 &&
+    buffer[9] === 0x45 &&
+    buffer[10] === 0x42 &&
+    buffer[11] === 0x50
+  ) {
+    return 'webp';
+  }
+  return null;
+}
+
+const uploadImage = multer({
+  storage: multer.memoryStorage(),
+  limits: {
+    fileSize: 15 * 1024 * 1024, // 15 MB max
+  },
+  fileFilter(_req, file, cb) {
+    const ext = path.extname(file.originalname || '').toLowerCase();
+    const mime = String(file.mimetype || '').toLowerCase();
+    if (!ALLOWED_UPLOAD_MIMES.has(mime) && !ALLOWED_UPLOAD_EXTS.has(ext)) {
+      const err = new Error('Chỉ chấp nhận tệp ảnh chuẩn định dạng .jpg, .jpeg hoặc .webp.');
+      err.status = 400;
+      return cb(err);
+    }
+    return cb(null, true);
+  },
+});
 
 const router = express.Router();
 
@@ -64,8 +160,8 @@ function sanitizeDestinationPayload(body, parentProvince = null) {
 
   const bestMonths = Array.isArray(body.bestMonths)
     ? body.bestMonths
-        .map((m) => Number(m))
-        .filter((m) => Number.isInteger(m) && m >= 1 && m <= 12)
+      .map((m) => Number(m))
+      .filter((m) => Number.isInteger(m) && m >= 1 && m <= 12)
     : [];
 
   const moods = Array.isArray(body.moods)
@@ -78,31 +174,31 @@ function sanitizeDestinationPayload(body, parentProvince = null) {
 
   const gallery = Array.isArray(body.gallery)
     ? body.gallery
-        .map((g) => ({
-          url: String(g?.url || '').trim(),
-          caption: String(g?.caption || '').trim(),
-          cameraSpec: String(g?.cameraSpec || '').trim(),
-          credit: String(g?.credit || '').trim(),
-        }))
-        .filter((g) => g.url && g.caption)
+      .map((g) => ({
+        url: String(g?.url || '').trim(),
+        caption: String(g?.caption || '').trim(),
+        cameraSpec: String(g?.cameraSpec || '').trim(),
+        credit: String(g?.credit || '').trim(),
+      }))
+      .filter((g) => g.url && g.caption)
     : [];
 
   const localTips = Array.isArray(body.localTips)
     ? body.localTips
-        .map((t) => ({
-          title: String(t?.title || '').trim(),
-          detail: String(t?.detail || '').trim(),
-        }))
-        .filter((t) => t.title && t.detail)
+      .map((t) => ({
+        title: String(t?.title || '').trim(),
+        detail: String(t?.detail || '').trim(),
+      }))
+      .filter((t) => t.title && t.detail)
     : [];
 
   const landmarks = Array.isArray(body.landmarks)
     ? body.landmarks
-        .map((lm) => ({
-          name: String(lm?.name || '').trim(),
-          searchQuery: String(lm?.searchQuery || '').trim(),
-        }))
-        .filter((lm) => lm.name)
+      .map((lm) => ({
+        name: String(lm?.name || '').trim(),
+        searchQuery: String(lm?.searchQuery || '').trim(),
+      }))
+      .filter((lm) => lm.name)
     : [];
 
   const goldenMoment = {
@@ -120,16 +216,16 @@ function sanitizeDestinationPayload(body, parentProvince = null) {
 
   const nearbyDestinations = Array.isArray(body.nearbyDestinations)
     ? body.nearbyDestinations
-        .map((n) => ({
-          name: String(n?.name || '').trim(),
-          slug: String(n?.slug || '')
-            .trim()
-            .toLowerCase(),
-          provinceCode: String(n?.provinceCode || '').trim(),
-          distanceKm: Math.max(0, Number(n?.distanceKm) || 0),
-          travelNote: String(n?.travelNote || '').trim(),
-        }))
-        .filter((n) => n.name)
+      .map((n) => ({
+        name: String(n?.name || '').trim(),
+        slug: String(n?.slug || '')
+          .trim()
+          .toLowerCase(),
+        provinceCode: String(n?.provinceCode || '').trim(),
+        distanceKm: Math.max(0, Number(n?.distanceKm) || 0),
+        travelNote: String(n?.travelNote || '').trim(),
+      }))
+      .filter((n) => n.name)
     : [];
 
   const provinceSlug = parentProvince?.slug || String(body.provinceSlug || '').trim().toLowerCase();
@@ -142,6 +238,21 @@ function sanitizeDestinationPayload(body, parentProvince = null) {
     ? body.culturalRegion
     : parentProvince?.culturalRegion || '';
   const category = DESTINATION_CATEGORIES.includes(body.category) ? body.category : 'Di sản';
+
+  const heroImage = String(body.heroImage || '').trim();
+  const dayImage = String(body.dayImage || heroImage || '').trim();
+  const nightImage = String(body.nightImage || heroImage || '').trim();
+  let imageStatus = IMAGE_STATUSES.includes(body.imageStatus)
+    ? body.imageStatus
+    : body.isFeatured && heroImage
+      ? 'verified'
+      : heroImage
+        ? 'pending_review'
+        : 'missing';
+  if (!heroImage) {
+    imageStatus = 'missing';
+  }
+  const imageSourceNote = String(body.imageSourceNote || '').trim();
 
   return {
     slug,
@@ -168,13 +279,15 @@ function sanitizeDestinationPayload(body, parentProvince = null) {
     soundscapeType: SOUNDSCAPE_TYPES.includes(body.soundscapeType)
       ? body.soundscapeType
       : parentProvince?.soundscapeType || 'heritage',
-    heroImage: String(body.heroImage || parentProvince?.coverImage || '').trim(),
-    dayImage: String(body.dayImage || body.heroImage || parentProvince?.coverImage || '').trim(),
-    nightImage: String(body.nightImage || body.heroImage || parentProvince?.coverImage || '').trim(),
+    heroImage: imageStatus === 'missing' ? '' : heroImage,
+    dayImage: imageStatus === 'missing' ? '' : dayImage,
+    nightImage: imageStatus === 'missing' ? '' : nightImage,
+    imageStatus,
+    imageSourceNote,
     quote: String(body.quote || '').trim(),
     summary: String(body.summary || '').trim(),
     story,
-    gallery,
+    gallery: imageStatus === 'missing' ? [] : gallery,
     localTips,
     landmarks,
     signatureExperience: String(body.signatureExperience || '').trim(),
@@ -185,10 +298,10 @@ function sanitizeDestinationPayload(body, parentProvince = null) {
 }
 
 // Public: GET /api/destinations
-// Supports ?provinceSlug=..., ?featured=true|false, ?region=..., ?mood=..., ?month=..., ?category=..., ?search=...
+// Supports ?provinceSlug=..., ?featured=true|false, ?region=..., ?mood=..., ?month=..., ?category=..., ?imageStatus=..., ?search=...
 router.get('/', async (req, res, next) => {
   try {
-    const { region, mood, month, featured, provinceSlug, category, search } = req.query;
+    const { region, mood, month, featured, provinceSlug, category, imageStatus, search } = req.query;
 
     if (!isDbConnected()) {
       let list = [...memoryStore];
@@ -203,6 +316,9 @@ router.get('/', async (req, res, next) => {
       }
       if (category && DESTINATION_CATEGORIES.includes(category)) {
         list = list.filter((d) => d.category === category);
+      }
+      if (imageStatus && IMAGE_STATUSES.includes(imageStatus)) {
+        list = list.filter((d) => (d.imageStatus || 'missing') === imageStatus);
       }
       if (mood && MOODS.includes(mood)) {
         list = list.filter((d) => d.moods.includes(mood));
@@ -229,6 +345,7 @@ router.get('/', async (req, res, next) => {
     if (featured === 'false') filter.isFeatured = false;
     if (region && REGIONS.includes(region)) filter.region = region;
     if (category && DESTINATION_CATEGORIES.includes(category)) filter.category = category;
+    if (imageStatus && IMAGE_STATUSES.includes(imageStatus)) filter.imageStatus = imageStatus;
     if (mood && MOODS.includes(mood)) filter.moods = mood;
     if (month) {
       const mNum = Number(month);
@@ -404,6 +521,9 @@ router.post('/', adminAuth, async (req, res, next) => {
     }
 
     const created = await Destination.create(payload);
+    if (created.provinceSlug) {
+      await syncProvinceCoverBySlug(created.provinceSlug);
+    }
     return res.status(201).json(created);
   } catch (err) {
     if (err?.code === 11000) {
@@ -444,6 +564,7 @@ router.put('/:id', adminAuth, async (req, res, next) => {
     }
 
     const query = mongoose.Types.ObjectId.isValid(id) ? { _id: id } : { slug: id };
+    const beforeUpdate = await Destination.findOne(query, { provinceSlug: 1 }).lean();
     const updated = await Destination.findOneAndUpdate(
       query,
       { $set: payload },
@@ -453,11 +574,243 @@ router.put('/:id', adminAuth, async (req, res, next) => {
     if (!updated) {
       return res.status(404).json({ error: 'Không tìm thấy địa danh cần cập nhật.' });
     }
+    if (beforeUpdate?.provinceSlug && beforeUpdate.provinceSlug !== updated.provinceSlug) {
+      await syncProvinceCoverBySlug(beforeUpdate.provinceSlug);
+    }
+    if (updated.provinceSlug) {
+      await syncProvinceCoverBySlug(updated.provinceSlug);
+    }
     return res.json(updated);
   } catch (err) {
     if (err?.code === 11000) {
       return res.status(409).json({ error: 'Slug địa danh này đã tồn tại.' });
     }
+    return next(err);
+  }
+});
+
+// Protected: POST /api/destinations/:id/upload-image
+// Uploads a verified .jpg/.webp image directly to client/public/images/regions/,
+// updates MongoDB paths, and transitions imageStatus -> 'verified'.
+router.post('/:id/upload-image', adminAuth, uploadImage.single('image'), async (req, res, next) => {
+  try {
+    const { id } = req.params;
+    if (!req.file || !req.file.buffer) {
+      return res.status(400).json({ error: 'Vui lòng chọn một tệp ảnh (.jpg hoặc .webp) để tải lên.' });
+    }
+
+    const detectedExt = detectAllowedImageExt(req.file.buffer);
+    if (!detectedExt) {
+      return res.status(400).json({
+        error: 'Nội dung tệp không phải ảnh JPEG (.jpg) hoặc WebP (.webp) hợp lệ.',
+      });
+    }
+
+    let existing = null;
+    let memIdx = -1;
+    if (!isDbConnected()) {
+      memIdx = memoryStore.findIndex((d) => d._id === id || d.slug === id);
+      existing = memIdx >= 0 ? memoryStore[memIdx] : null;
+    } else {
+      const query = mongoose.Types.ObjectId.isValid(id) ? { _id: id } : { slug: id };
+      existing = await Destination.findOne(query).lean();
+    }
+
+    if (!existing) {
+      return res.status(404).json({ error: 'Không tìm thấy địa danh cần cập nhật ảnh.' });
+    }
+
+    if (!fs.existsSync(REGIONS_IMAGES_DIR)) {
+      await fsp.mkdir(REGIONS_IMAGES_DIR, { recursive: true });
+    }
+
+    const safeSlug = String(existing.slug || 'dia-danh')
+      .toLowerCase()
+      .replace(/[^a-z0-9-]+/g, '-')
+      .replace(/(^-|-$)+/g, '');
+    const fileName = `${safeSlug}.${detectedExt}`;
+    const absTarget = path.join(REGIONS_IMAGES_DIR, fileName);
+    const tmpTarget = `${absTarget}.tmp`;
+    await fsp.writeFile(tmpTarget, req.file.buffer);
+    await fsp.rename(tmpTarget, absTarget);
+
+    const publicUrl = `/images/regions/${fileName}`;
+
+    // Remove stale unverified region files previously linked to this destination (except the newly saved file)
+    const oldUrls = [
+      existing.heroImage,
+      existing.dayImage,
+      existing.nightImage,
+      ...(Array.isArray(existing.gallery) ? existing.gallery.map((g) => g?.url) : []),
+    ].filter((u) => u && u !== publicUrl);
+
+    const sourceNote =
+      String(req.body?.imageSourceNote || '').trim() ||
+      `Ảnh chuẩn tải lên trực tiếp (${req.file.originalname || fileName})`;
+    const caption =
+      String(req.body?.caption || '').trim() ||
+      `${existing.name}${existing.provinceName ? ` — ${existing.provinceName}` : ''}`;
+
+    const newGalleryEntry = {
+      url: publicUrl,
+      caption,
+      cameraSpec: 'Tư liệu kiểm duyệt chuẩn xác · Trạm Du Hành',
+      credit: 'Lưu trữ biên tập Trạm Du Hành',
+    };
+
+    const appendMode = req.body?.mode === 'append';
+    const nextGallery =
+      appendMode && existing.imageStatus === 'verified' && Array.isArray(existing.gallery)
+        ? [newGalleryEntry, ...existing.gallery.filter((g) => g?.url && g.url !== publicUrl)].slice(0, 6)
+        : [newGalleryEntry];
+
+    const updateFields = {
+      heroImage: publicUrl,
+      dayImage: publicUrl,
+      nightImage: publicUrl,
+      gallery: nextGallery,
+      imageStatus: 'verified',
+      imageSourceNote: sourceNote,
+    };
+
+    if (!isDbConnected()) {
+      memoryStore[memIdx] = {
+        ...memoryStore[memIdx],
+        ...updateFields,
+        updatedAt: new Date().toISOString(),
+      };
+      if (!appendMode && oldUrls.length > 0) {
+        await deleteUnreferencedRegionFiles(oldUrls, existing._id);
+      }
+      return res.json({
+        message: `Đã tải ảnh chuẩn cho "${existing.name}" (${fileName}) và đánh dấu Đã chuẩn xác.`,
+        imageUrl: publicUrl,
+        destination: memoryStore[memIdx],
+      });
+    }
+
+    const updated = await Destination.findByIdAndUpdate(
+      existing._id,
+      { $set: updateFields },
+      { new: true, runValidators: true }
+    ).lean();
+
+    if (!appendMode && oldUrls.length > 0) {
+      await deleteUnreferencedRegionFiles(oldUrls, existing._id);
+    }
+    if (existing.provinceSlug) {
+      await syncProvinceCoverBySlug(existing.provinceSlug);
+    }
+
+    return res.json({
+      message: `Đã tải ảnh chuẩn cho "${existing.name}" (${fileName}) và đánh dấu Đã chuẩn xác.`,
+      imageUrl: publicUrl,
+      destination: updated,
+    });
+  } catch (err) {
+    return next(err);
+  }
+});
+
+// Protected: PATCH /api/destinations/:id/image-review
+// Quick moderation actions: { action: 'verify' | 'reject', imageSourceNote?: string }
+router.patch('/:id/image-review', adminAuth, async (req, res, next) => {
+  try {
+    const { id } = req.params;
+    const action = String(req.body?.action || '').trim().toLowerCase();
+    if (action !== 'verify' && action !== 'reject') {
+      return res.status(400).json({
+        error: 'Hành động kiểm duyệt không hợp lệ (chỉ chấp nhận "verify" hoặc "reject").',
+      });
+    }
+
+    let existing = null;
+    let memIdx = -1;
+    if (!isDbConnected()) {
+      memIdx = memoryStore.findIndex((d) => d._id === id || d.slug === id);
+      existing = memIdx >= 0 ? memoryStore[memIdx] : null;
+    } else {
+      const query = mongoose.Types.ObjectId.isValid(id) ? { _id: id } : { slug: id };
+      existing = await Destination.findOne(query).lean();
+    }
+
+    if (!existing) {
+      return res.status(404).json({ error: 'Không tìm thấy địa danh cần kiểm duyệt ảnh.' });
+    }
+
+    let updateFields;
+    let urlsToDelete = [];
+    if (action === 'verify') {
+      if (!String(existing.heroImage || '').trim()) {
+        return res.status(400).json({
+          error: 'Không thể duyệt chuẩn địa danh đang thiếu ảnh. Hãy tải ảnh chuẩn từ máy lên trước.',
+        });
+      }
+      updateFields = {
+        imageStatus: 'verified',
+        ...(req.body?.imageSourceNote !== undefined
+          ? { imageSourceNote: String(req.body.imageSourceNote || '').trim() }
+          : {}),
+      };
+    } else {
+      urlsToDelete = [
+        existing.heroImage,
+        existing.dayImage,
+        existing.nightImage,
+        ...(Array.isArray(existing.gallery) ? existing.gallery.map((g) => g?.url) : []),
+      ];
+      updateFields = {
+        heroImage: '',
+        dayImage: '',
+        nightImage: '',
+        gallery: [],
+        imageStatus: 'missing',
+        imageSourceNote:
+          String(req.body?.imageSourceNote || '').trim() ||
+          'Đã xóa ảnh chưa chuẩn — chờ bổ sung tư liệu thực tế',
+      };
+    }
+
+    if (!isDbConnected()) {
+      const deletedFiles =
+        action === 'reject' ? await deleteUnreferencedRegionFiles(urlsToDelete, existing._id) : [];
+      memoryStore[memIdx] = {
+        ...memoryStore[memIdx],
+        ...updateFields,
+        updatedAt: new Date().toISOString(),
+      };
+      return res.json({
+        message:
+          action === 'verify'
+            ? `Đã xác nhận ảnh chuẩn cho "${existing.name}".`
+            : `Đã xóa ảnh sai${deletedFiles.length ? ` (${deletedFiles.length} tệp)` : ''} và đưa "${existing.name}" về trạng thái Thiếu ảnh.`,
+        deletedFiles,
+        destination: memoryStore[memIdx],
+      });
+    }
+
+    const updated = await Destination.findByIdAndUpdate(
+      existing._id,
+      { $set: updateFields },
+      { new: true, runValidators: true }
+    ).lean();
+
+    const deletedFiles =
+      action === 'reject' ? await deleteUnreferencedRegionFiles(urlsToDelete, existing._id) : [];
+
+    if (existing.provinceSlug) {
+      await syncProvinceCoverBySlug(existing.provinceSlug);
+    }
+
+    return res.json({
+      message:
+        action === 'verify'
+          ? `Đã xác nhận ảnh chuẩn cho "${existing.name}".`
+          : `Đã xóa ảnh sai${deletedFiles.length ? ` (${deletedFiles.length} tệp)` : ''} và đưa "${existing.name}" về trạng thái Thiếu ảnh.`,
+      deletedFiles,
+      destination: updated,
+    });
+  } catch (err) {
     return next(err);
   }
 });
@@ -480,6 +833,9 @@ router.delete('/:id', adminAuth, async (req, res, next) => {
     const deleted = await Destination.findOneAndDelete(query);
     if (!deleted) {
       return res.status(404).json({ error: 'Không tìm thấy địa danh cần xóa.' });
+    }
+    if (deleted.provinceSlug) {
+      await syncProvinceCoverBySlug(deleted.provinceSlug);
     }
     return res.json({ deleted: true, slug: deleted.slug });
   } catch (err) {

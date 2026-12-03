@@ -21,16 +21,20 @@ export default function DestinationCard({
   const roman = toRoman(index + 1);
   const culturalRegion = inferCulturalRegion(destination);
 
+  const isImageVerified =
+    destination.imageStatus === 'verified' && Boolean(String(destination.heroImage || '').trim());
+
   const frameContent = (
     <div className="lacquer-sheen relative aspect-[3/4] w-full overflow-hidden border border-[var(--border-brass)] bg-[#161412] transition-colors duration-700 group-hover:border-[var(--border-brass-strong)]">
       <SmartImage
-        src={destination.heroImage}
+        src={isImageVerified ? destination.heroImage : ''}
+        imageStatus={isImageVerified ? 'verified' : destination.imageStatus || 'missing'}
+        coordinates={destination.coordinates}
         alt={destination.name}
         fallbackTitle={destination.name || 'Tên địa danh'}
         fallbackSubtitle={destination.location}
         aspectClass="h-full w-full"
-        hoverZoom={!previewOnly}
-        blendEdges
+        hoverZoom={!previewOnly && isImageVerified}
       />
 
       {/* Nocturnal bottom gradient */}

@@ -26,8 +26,9 @@ export default function EditorialIntro({ destinations = [] }) {
   const leftPhotoY = useTransform(scrollYProgress, [0, 1], [-22, 22]);
   const rightPhotoY = useTransform(scrollYProgress, [0, 1], [34, -34]);
 
-  const detailDest = destinations[2] || destinations[0];
-  const archDest = destinations[5] || destinations[3] || destinations[0];
+  const verifiedFeatured = destinations.filter((d) => d.imageStatus === 'verified' && d.heroImage);
+  const detailDest = verifiedFeatured[2] || verifiedFeatured[0] || null;
+  const archDest = verifiedFeatured[5] || verifiedFeatured[3] || verifiedFeatured[0] || null;
 
   const detailSrc = detailDest?.gallery?.[1]?.url || '/images/co-do-hue-detail.jpg';
   const archSrc = archDest?.nightImage || archDest?.heroImage || '/images/pho-co-hoi-an-night.jpg';
@@ -81,10 +82,11 @@ export default function EditorialIntro({ destinations = [] }) {
                 <div className="border border-[var(--border-brass)] bg-[#161412]">
                   <SmartImage
                     src={detailSrc}
+                    imageStatus="verified"
+                    coordinates={detailDest?.coordinates || ''}
                     alt={detailDest?.name || t.introDetailCaption}
                     fallbackTitle={detailDest?.name || 'Di sản Việt Nam'}
                     aspectClass="aspect-[4/3]"
-                    blendEdges
                   />
                 </div>
               </HoiVanCornerFrame>
@@ -110,10 +112,11 @@ export default function EditorialIntro({ destinations = [] }) {
               <div className="border border-[var(--border-brass)] bg-[#161412]">
                 <SmartImage
                   src={archSrc}
+                  imageStatus="verified"
+                  coordinates={archDest?.coordinates || ''}
                   alt={archDest?.name || t.introArchCaption}
                   fallbackTitle={archDest?.name || 'Kiến trúc Di sản'}
                   aspectClass="aspect-[3/4]"
-                  blendEdges
                 />
               </div>
               <figcaption className="mt-4 flex items-center justify-between gap-4 border-t border-[var(--border-brass)] pt-3.5">

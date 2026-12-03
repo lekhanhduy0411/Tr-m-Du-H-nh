@@ -19,6 +19,8 @@ const MAX = 98;
 export default function DayNightSlider({
   dayImage,
   nightImage,
+  imageStatus,
+  coordinates = '',
   name,
   compact = false,
 }) {
@@ -80,6 +82,31 @@ export default function DayNightSlider({
     }
   };
 
+  const isVerifiedBoth =
+    imageStatus === 'verified' &&
+    (Boolean(String(dayImage || '').trim()) || Boolean(String(nightImage || '').trim()));
+
+  if (!isVerifiedBoth) {
+    return (
+      <div className={compact ? 'space-y-2.5' : 'space-y-4'}>
+        <div
+          className={`relative w-full overflow-hidden border border-[var(--border-brass)] bg-[#161412] ${
+            compact ? 'aspect-[16/9]' : 'aspect-[4/3] md:aspect-[16/9]'
+          }`}
+        >
+          <SmartImage
+            src=""
+            imageStatus="missing"
+            alt={name}
+            fallbackTitle={name}
+            coordinates={coordinates}
+            aspectClass="h-full w-full"
+          />
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className={compact ? 'space-y-2.5' : 'space-y-4'}>
       <div
@@ -105,6 +132,8 @@ export default function DayNightSlider({
         <div className="pointer-events-none absolute inset-0">
           <SmartImage
             src={nightImage}
+            imageStatus="verified"
+            coordinates={coordinates}
             alt={`${name} — ${t.nightLabel}`}
             fallbackTitle={`${name} — ${t.nightLabel}`}
             aspectClass="h-full w-full"
@@ -115,6 +144,8 @@ export default function DayNightSlider({
         <motion.div className="pointer-events-none absolute inset-0" style={{ clipPath: clip }}>
           <SmartImage
             src={dayImage}
+            imageStatus="verified"
+            coordinates={coordinates}
             alt={`${name} — ${t.dayLabel}`}
             fallbackTitle={`${name} — ${t.dayLabel}`}
             aspectClass="h-full w-full"

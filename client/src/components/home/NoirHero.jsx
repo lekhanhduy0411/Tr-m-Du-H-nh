@@ -40,7 +40,7 @@ export default function NoirHero({ destinations = [] }) {
 
   useEffect(() => {
     destinations.forEach((dest) => {
-      if (dest.heroImage) {
+      if (dest.imageStatus === 'verified' && dest.heroImage) {
         const img = new Image();
         img.decoding = 'async';
         img.src = dest.heroImage;
@@ -123,7 +123,9 @@ export default function NoirHero({ destinations = [] }) {
               className="h-full w-full will-change-transform"
             >
               <SmartImage
-                src={active.heroImage}
+                src={active.imageStatus === 'verified' ? active.heroImage : ''}
+                imageStatus={active.imageStatus === 'verified' ? 'verified' : active.imageStatus || 'missing'}
+                coordinates={active.coordinates}
                 alt={active.name}
                 fallbackTitle={active.name}
                 fallbackSubtitle={active.location}

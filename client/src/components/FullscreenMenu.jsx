@@ -296,10 +296,21 @@ export default function FullscreenMenu({ open, onClose }) {
                               className="absolute inset-0"
                             >
                               <SmartImage
-                                src={previewDest.nightImage || previewDest.heroImage}
+                                src={
+                                  previewDest.imageStatus === 'verified'
+                                    ? previewDest.nightImage || previewDest.heroImage
+                                    : ''
+                                }
+                                imageStatus={
+                                  previewDest.imageStatus === 'verified'
+                                    ? 'verified'
+                                    : previewDest.imageStatus || 'missing'
+                                }
+                                coordinates={previewDest.coordinates}
                                 alt={previewDest.name}
                                 fallbackTitle={previewDest.name}
                                 aspectClass="h-full w-full"
+                                compact
                                 instantReveal
                               />
                             </motion.div>
