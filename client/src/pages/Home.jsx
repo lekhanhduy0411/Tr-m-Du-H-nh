@@ -6,6 +6,7 @@ import { useLanguage } from '../context/LanguageContext';
 import CurtainTransition from '../components/CurtainTransition';
 import NoirHero from '../components/home/NoirHero';
 import EditorialIntro from '../components/home/EditorialIntro';
+import HeritageCinemaSection from '../components/home/HeritageCinemaSection';
 import Vietnam64AtlasSection from '../components/home/Vietnam64AtlasSection';
 import HorizontalChapterGallery from '../components/home/HorizontalChapterGallery';
 import NoirFooter from '../components/home/NoirFooter';
@@ -63,6 +64,9 @@ export default function Home() {
 
         {/* Section 2: Prologue & Wanderlust Reflection */}
         <EditorialIntro destinations={featuredDestinations} />
+
+        {/* Section 2.5: 3D Heritage Globe, 4 Curated Journeys & Autopilot Documentary Cinema */}
+        <HeritageCinemaSection provinces={provinces} destinations={destinations} />
 
         {/* Section 3: 64 Heritage Lands & Sea Islands Interactive Atlas (2-Tier Province -> 3-4 Landmarks) */}
         <Vietnam64AtlasSection provinces={provinces} destinations={destinations} />

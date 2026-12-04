@@ -104,8 +104,9 @@ export default function FullscreenMenu({ open, onClose }) {
   const rooms = [
     { id: '#cong-mo', num: '00', label: t.menuSectionHero },
     { id: '#loi-tu-su', num: '01', label: t.menuSectionIntro },
-    { id: '#ban-do-64', num: '02', label: t.menuSectionMap },
-    { id: '#tuyen-tap', num: '03', label: t.menuSectionChapters },
+    { id: '#hanh-trinh-3d', num: '02', label: t.menuSectionCinema },
+    { id: '#ban-do-64', num: '03', label: t.menuSectionMap },
+    { id: '#tuyen-tap', num: '04', label: t.menuSectionChapters },
   ];
 
   const showQuickFilter = destinations.length > 6;

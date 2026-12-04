@@ -13,7 +13,8 @@ export default defineConfig({
       output: {
         manualChunks: {
           vendor: ['react', 'react-dom', 'react-router-dom'],
-          motion: ['framer-motion', 'lenis'],
+          motion: ['framer-motion', 'lenis', 'gsap'],
+          three: ['three'],
           icons: ['lucide-react'],
           regions: ['./src/data/vietnam64Regions.js', './src/data/vietnam64Images.json'],
         },

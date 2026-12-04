@@ -1,5 +1,11 @@
-import { createContext, useCallback, useContext, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { noirAudio, normalizeSoundType } from '../utils/noirAudio';
+import {
+  setTactileAudioEnabled,
+  setTactileAudioVolume,
+  stopAllTactileAudio,
+  unlockTactileAudio,
+} from '../utils/tactileAudio';
 
 const SoundContext = createContext(null);
 
@@ -9,15 +15,27 @@ export function SoundProvider({ children }) {
   const [activeType, setActiveType] = useState('heritage');
   const [volume, setVolumeState] = useState(0.52);
 
+  useEffect(() => {
+    setTactileAudioEnabled(enabled);
+  }, [enabled]);
+
+  useEffect(() => {
+    setTactileAudioVolume(volume);
+  }, [volume]);
+
   const playRegionalSoundscape = useCallback(async (rawType) => {
     const normalized = normalizeSoundType(rawType);
     setActiveType(normalized);
     setEnabled(true);
+    setTactileAudioEnabled(true);
+    unlockTactileAudio();
     await noirAudio.playRegional(normalized);
   }, []);
 
   const stopSoundscape = useCallback(() => {
     setEnabled(false);
+    setTactileAudioEnabled(false);
+    stopAllTactileAudio();
     noirAudio.stopAll();
   }, []);
 
